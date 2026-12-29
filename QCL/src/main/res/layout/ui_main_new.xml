@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ui_main" android:visibility="invisible" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/q2_landscape">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <FrameLayout android:id="@+id/account_model_container" android:layout_gravity="end|center_vertical"
+            android:layout_width="220dp" android:layout_height="match_parent" android:layout_marginEnd="22dp">
+            <LinearLayout android:id="@+id/account_model_view" android:layout_gravity="center"
+                android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"/>
+        </FrameLayout>
+        <ScrollView android:id="@+id/q2_focus" android:layout_width="380dp" android:layout_height="match_parent"
+            android:layout_marginStart="34dp" android:fillViewport="true" android:overScrollMode="ifContentScrolls" android:scrollbars="none">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingVertical="8dp" android:gravity="center_vertical|start">
+                <LinearLayout android:id="@+id/q2_eyebrow" android:layout_width="wrap_content" android:layout_height="22dp" android:orientation="horizontal" android:gravity="center_vertical">
+                    <View android:layout_width="22dp" android:layout_height="3dp" android:background="@drawable/q2_dot"/>
+                    <TextView style="@style/Q2Caption" android:text="JAVA EDITION" android:textSize="11dp" android:textColor="#9FF8D8" android:layout_marginStart="9dp" android:letterSpacing="0.21"/>
+                </LinearLayout>
+                <TextView android:id="@+id/q2_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Minecraft" android:textSize="47dp" android:textColor="#FFFFFF" android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-black" android:letterSpacing="-0.012" android:singleLine="true"/>
+                <LinearLayout android:id="@+id/launch_version_row" style="@style/Q2Tap" android:layout_width="wrap_content"
+                    android:minWidth="106dp" android:layout_height="46dp" android:gravity="start|center_vertical" android:paddingHorizontal="0dp">
+                    <ImageView android:id="@+id/launch_version_icon" android:layout_width="19dp" android:layout_height="19dp"
+                        android:importantForAccessibility="no" android:background="@drawable/qcl_line_box"/>
+                    <TextView android:id="@+id/launch_version_text" style="@style/Q2Caption" android:layout_width="0dp"
+                        android:layout_weight="1" android:layout_marginStart="9dp" android:textSize="15sp" android:text="@string/q2_select"/>
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_marginStart="8dp"
+                        android:importantForAccessibility="no" android:src="@drawable/q2_chevron"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/q2_actions" android:orientation="horizontal" android:baselineAligned="false"
+                    android:layout_marginTop="14dp" android:layout_width="match_parent" android:layout_height="54dp">
+                    <LinearLayout android:id="@+id/launcher_play_button" style="@style/Q2Tap" android:layout_width="0dp"
+                        android:layout_weight="1.10" android:paddingHorizontal="5dp" android:foreground="?android:attr/selectableItemBackground"
+                        android:background="@drawable/q2_launch" android:contentDescription="@string/q2_get">
+                        <ImageView android:id="@+id/launch_arrow" android:layout_width="21dp" android:layout_height="21dp" android:importantForAccessibility="no"
+                            android:src="@drawable/qcl_line_download" android:tint="#0D3536"/>
+                        <TextView android:id="@+id/launch_label" style="@style/Q2Caption" android:text="@string/q2_get"
+                            android:textColor="#0A3035" android:textStyle="bold" android:textSize="17sp"
+                            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="11dp" android:autoSizeMaxTextSize="17sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_migrate" style="@style/Q2Tap" android:layout_width="0dp"
+                        android:layout_weight="1" android:layout_marginStart="10dp" android:paddingHorizontal="5dp"
+                        android:background="@drawable/q2_minor" android:foreground="?android:attr/selectableItemBackground" android:contentDescription="@string/q2_migrate">
+                        <ImageView android:layout_width="19dp" android:layout_height="19dp" android:importantForAccessibility="no" android:src="@drawable/q2_move"/>
+                        <TextView android:id="@+id/q2_migrate_label" style="@style/Q2Caption" android:text="@string/q2_migrate"
+                            android:textSize="14sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="11dp" android:autoSizeMaxTextSize="14sp"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+    <LinearLayout android:id="@+id/q2_foot" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="13dp"
+        android:layout_width="match_parent" android:layout_height="54dp">
+        <LinearLayout android:id="@+id/q2_news" style="@style/Q2Tap" android:contentDescription="@string/q2_news">
+            <ImageView android:layout_width="17dp" android:layout_height="17dp" android:importantForAccessibility="no" android:src="@drawable/q2_bell"/>
+            <TextView android:id="@+id/q2_channel" style="@style/Q2Caption" android:text="@string/q2_build_version"
+                android:textColor="#CBDFE1" android:textSize="12sp"/>
+        </LinearLayout>
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        <LinearLayout style="@style/Q2Tap" android:id="@+id/start_ui_game_manager" android:contentDescription="@string/q2_manage">
+            <ImageView android:id="@+id/current_version_icon" android:importantForAccessibility="no" android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/qcl_line_box"/>
+            <TextView style="@style/Q2Caption" android:tag="q2_caption" android:text="@string/q2_manage"/>
+        </LinearLayout>
+        <LinearLayout style="@style/Q2Tap" android:id="@+id/start_ui_jar_launch" android:contentDescription="@string/q2_java">
+            <ImageView android:id="@+id/jar_launch_icon" android:importantForAccessibility="no" android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/qcl_line_jar"/>
+            <TextView style="@style/Q2Caption" android:tag="q2_caption" android:text="@string/q2_java"/>
+        </LinearLayout>
+        <LinearLayout style="@style/Q2Tap" android:id="@+id/start_ui_last_log" android:contentDescription="@string/q2_logs">
+            <ImageView android:id="@+id/last_log_icon" android:importantForAccessibility="no" android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/qcl_line_log"/>
+            <TextView style="@style/Q2Caption" android:tag="q2_caption" android:text="@string/q2_logs"/>
+        </LinearLayout>
+        <LinearLayout style="@style/Q2Tap" android:id="@+id/start_ui_lab" android:contentDescription="@string/q2_lab">
+            <ImageView android:id="@+id/lab_icon" android:importantForAccessibility="no" android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/qcl_line_lab"/>
+            <TextView style="@style/Q2Caption" android:tag="q2_caption" android:text="@string/q2_lab"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_source">QCL 1 or CE game folder</string>
+    <string name="q2_pick">Choose folder</string>
+    <string name="q2_dest">Destination: %1$s</string>
+    <string name="q2_migration_policy">Close the game first. Files are copied, not moved. Existing worlds and versions are skipped. Sign in again; accounts, logs and launcher settings are not copied. Only import versions and mods from a source you trust.</string>
+    <string name="q2_transfer_saves">Worlds (including isolated instances)</string>
+    <string name="q2_transfer_game">Versions, libraries and assets</string>
+    <string name="q2_transfer_extras">Mods, packs, screenshots and game options</string>
+    <string name="q2_preview">Check files</string>
+    <string name="q2_copy">Copy</string>
+    <string name="q2_choice">Select at least one group.</string>
+    <string name="q2_none">Nothing new to import. Check the source folder, file selection and existing items.</string>
+    <string name="q2_missing">No game folder found. Select the .minecraft folder that contains saves or versions.</string>
+    <string name="q2_summary">%1$d files · %2$s\n%3$d items skipped or excluded</string>
+    <string name="q2_relocated">%1$d isolated worlds will go to shared saves with the version name appended.</string>
+    <string name="q2_space">Not enough free space. Leave at least 32 MiB free after copying.</string>
+    <string name="q2_copying">Copying and verifying</string>
+    <string name="q2_published">%1$d items copied and verified. Original files are unchanged.</string>
+    <string name="q2_cancelled">Copy cancelled. %1$d verified items kept.</string>
+    <string name="q2_failed">Copy interrupted. %1$d items verified. Close both launchers and the game, check storage, then retry.</string>
+    <string name="q2_changed">Files changed while copying. Recheck after the game has closed.</string>
+    <string name="q2_source_error">Cannot use this folder. Check access and avoid overlapping paths or symbolic links.</string>
+    <string name="q2_default_only">Import goes to the QCL 2 default folder. Switch back to that folder in Versions to play.</string>
+    <string name="q2_active">Installed worlds</string>
+    <string name="q2_snapshots">Snapshots</string>
+    <string name="q2_save_snapshot">Create snapshot</string>
+    <string name="q2_restore_copy">Restore as a new world</string>
+    <string name="q2_restore_note">A separate copy will be added to shared saves. No original is overwritten.</string>
+    <string name="q2_no_worlds">No worlds or snapshots in this folder.</string>
+    <string name="q2_shared">Shared</string>
+    <string name="q2_map">Overworld · %1$d regions · %2$d chunks</string>
+    <string name="q2_map_note">Region density around spawn coordinates (0, 0). Brighter cells have more saved chunks.</string>
+    <string name="q2_map_bad">%1$d region headers were unreadable.</string>
+    <string name="q2_total">Total</string>
+    <string name="q2_world_bytes">Worlds</string>
+    <string name="q2_mods">Mods</string>
+    <string name="q2_packs">Resource and shader packs</string>
+    <string name="q2_runtime_files">Libraries and assets</string>
+    <string name="q2_game_files">Version files</string>
+    <string name="q2_other">Other</string>
+    <string name="q2_skipped">Skipped %1$d unreadable entries or links.</string>
+    <string name="q2_snapshot_note">Close your world before creating a snapshot. Each snapshot uses the full size of the save.</string>
+    <string name="q2_invalid_version">Use a short version name without path separators or special characters.</string>
+    <string name="q2_catalog_cached">Showing the last saved version list. Reconnect to download.</string>
+    <string name="q2_catalog_offline">Version servers unavailable. Only built-in entries are shown.</string>
+</resources>

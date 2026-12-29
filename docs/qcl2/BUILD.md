@@ -1,0 +1,60 @@
+# QCL 2 · 开发与复核
+
+## 版本与隔离
+
+| 项 | 值 |
+| --- | --- |
+| 应用名 / 版本 | QCL 2 / Alpha 1.0.0（versionCode 1） |
+| Android 安装包名 | `com.qcl.launcher.v2` |
+| Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
+| 最低 / 目标 API | 26 / 34 |
+| 源码基线 | `0582c674432d29cb70467cdec49b5ab2cdc05cef` |
+| 输入与渲染基线 | QCL 1.7.6 · `6f9dbdc4ad808afae0e7b3fc9d396cb54af776d1` |
+| CE 资料 | `f02b4350cbb2e5c6df4295f07e2a61ae1140dc9a` 的本地索引和可读取对象，非完整检出 |
+
+一代工作树只读。二代游戏默认目录为共享存储的 `QCL2/.minecraft`，或应用专属目录下的同名子目录。没有复用一代的签名、更新清单或 OAuth 注册。公开测试版使用独立的二代签名；请勿把测试机的调试包当成发布包。
+
+## 常规源码构建 / Build from source
+
+JDK 17、Gradle 7.3.3（项目 wrapper）、Android SDK Platform 34、Build Tools 34.0.0、NDK 27.3.13750724。Windows 建议把源码解压至较短的英文目录，设置好本机 `JAVA_HOME` 和 `ANDROID_HOME`。在解压后的项目根目录执行：
+
+```powershell
+.\gradlew.bat --no-daemon -Darch=arm64 :QCL:assembleRelease
+```
+
+在 Linux 使用 `sh ./gradlew --no-daemon -Darch=arm64 :QCL:assembleRelease`。架构参数可选 `arm64`、`arm`、`x86_64`、`x86`、`all`；最后一个产物标为 `universal`。APK 在 `QCL/build_alt/outputs/apk/release/`。运行库已在源码内；首次构建仍可能需要下载 Gradle 依赖。未提供签名材料时，本地 Alpha 构建默认使用开发机的调试证书，与公开 APK 不同。`-Pqcl2Unsigned=true` 输出未签名包，供独立签名流程使用。正式包请按[发布检查表](../releases/README.md)复核。
+
+**发布构建。** 公开 APK 在独立工作目录中从本版源码构建，锁定的输入和渲染库对应 QCL 1.7.6 正式包。已编译的原生库逐文件核对后再打包，Gradle 输出未签名包，最后由二代专用密钥签名。普通 NDK 重建的 GNU Build ID 可能不同，开发机也没有公开版的私钥，因此不能直接比较整包哈希来判断重建结果。
+
+根项目仍沿用 AGP 7.2.2 与 Kotlin 1.8.22。旧版 lint 在处理新 Kotlin 元数据时会输出版本不匹配，且会提示 compileSdk 34 超出旧插件的测试范围。构建退出码、APK 签名、资源及运行时测试另有记录，这些结果不等于消除了 lint 兼容性问题。
+
+## 无网络复核 / Offline verification
+
+Python 3.9+、JDK 17。`check_alpha.py` 优先使用 Gradle 缓存中本项目已使用的 Gson 2.10.1，也可以显式传入 `--gson 文件路径`。无需模拟器、真实账户或网络。示例中把 APK 路径替换为实际文件：
+
+```powershell
+python -B -X utf8 tools/verify_input.py
+python -B -X utf8 tools/check_alpha.py
+python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.0-arm64.apk
+```
+
+- `verify_input.py` 核对输入与渲染锁中的 530 个文件以及 5 个仅作路径或品牌调整的适配文件。提供 APK 时还核对相应 ABI 的原生库、Java、LWJGL、触控资源与注入组件。锁文件为 `tools/input-1.7.6.json`。
+- `check_alpha.py` 运行存档迁移、版本清单、更新选择、模拟登录、运行环境检查及下载测试。传入本次交付 APK 时，还会用应用自己的更新验证器离线流式核对包的大小和 SHA-256。输入应是原文件名的本次产物，自行重新签名的 APK 不应通过这一步。
+- 本机另执行 Robolectric Android 14 界面和安装测试。一代原生输入桥用宿主 JNI 测试桩回放；运行库测试在 Windows 上用 JDK 8 unpack200 解包并检查链接目标。没有把这些结果当作实体手机上的 ELF、鼠标或 GPU 运行结果。`home-en.png` 中的版本与账户为测试数据，`launcher.png` 为无账户的首页。
+
+## 旧版文字与手动选档
+
+- [玩家指南](中文补丁与手动选档.md) 与 [JVMTI 入口和编译方式](../../tools/qcl2zh/README.md)。四个 ABI 的桥和 Java 8 资源已随源码提供，Gradle 不会另行下载或修改旧游戏包。
+- `python -B -X utf8 tools/check_alpha.py --classic-only` 运行 600 个断言，检查 174 个配置、选档边界、中文字形和合成存档。完整的 `check_alpha.py` 同样包含此组。
+- 复核内置组件：`python -B -X utf8 tools/qcl2zh/build.py --check`。需先设置 JAVA_HOME 和 ANDROID_NDK_HOME，或显式传入 --java 及 --ndk。该步骤只在临时目录重建并比对，不会重写现有组件。
+- 真实客户端样本不随项目分发。离线跨进程回归从原版暂停菜单的按钮回调进入选档页，使用原版选档绘制入口和地图读写器，桌面 JVM 与 Android 14 Robolectric 面板通信；显示切换和进度绘制由测试桩接收。不能据此宣称手机 GPU 或整场游戏已经实测。
+
+## 登录与更新
+
+- 登录走外部浏览器的 [Microsoft 设备代码流程](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)。正式接入需要项目自己的获批公共应用 ID。可以在构建环境提供 `QCL2_OAUTH_CLIENT_ID`。空值构建只在 Alpha 显示应用 ID 输入；不要把账号密码或客户端密钥放入源码。
+- [二代版本清单](../releases/qcl2_version.json)记录各通道最新版的版本号、说明及每个架构的字节数和 SHA-256。`tools/qcl2_version.example.json` 是与此源码版本对应的测试快照。两者在 Alpha 1.0.0 首发时相同。后续先公开 Release，再更新主分支清单；不要把未发布的候选文件当成可下载版本。
+- 图标是独立的矢量暂定稿，见 `qcl2-preview.svg`。更换正式标识时须同步普通、自适应和单色图层，不要改动游戏触控实现。
+
+## 安装验证边界
+
+在同一个新库中用小型测试文件验证原版、Fabric 与 Quilt 的下载、校验、合并、写入和版本识别；模拟镜像失败以及校验不通过。未下载或随包提供游戏客户端。Forge、NeoForge 等沿用一代路径，仍需分别联调。首次真实设备验收应依次检查安装、冷启动、权限选择、存档副本、空库与已有版本、游戏首帧、鼠标锁定/释放、按键焦点、触控多指、恢复前后台和不同渲染器。

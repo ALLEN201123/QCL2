@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_boot">Set up QCL 2</string>
+    <string name="q2_boot_check">Checking components…</string>
+    <string name="q2_boot_wait">Runtime components are bundled in this APK. No extra downloads are needed.</string>
+    <string name="q2_boot_ready">Runtime components</string>
+    <string name="q2_boot_progress">%1$d of %2$d ready</string>
+    <string name="q2_boot_install">Install components</string>
+    <string name="q2_boot_retry">Retry</string>
+    <string name="q2_boot_installing">Installing…</string>
+    <string name="q2_boot_go">Open launcher</string>
+    <string name="q2_boot_done">Ready</string>
+    <string name="q2_boot_skip">Not available on x86</string>
+    <string name="q2_boot_todo">To install</string>
+    <string name="q2_boot_error">Could not finish setup. Check free space and app storage access, then try again.</string>
+    <string name="q2_boot_files">Some components could not be verified: %1$s</string>
+    <string name="q2_boot_stop">Installation in progress</string>
+    <string name="q2_boot_stop_detail">If you leave now, incomplete components will be checked at the next start.</string>
+    <string name="q2_boot_exit">Exit</string>
+    <string name="q2_boot_stay">Continue</string>
+    <string name="q2_access_title">Choose storage</string>
+    <string name="q2_access_body">Shared storage uses the QCL2 folder and needs file access for migration. App-only files need no permission but are removed when you uninstall.</string>
+    <string name="q2_access">Allow file access</string>
+    <string name="q2_access_private">Use app-only storage</string>
+    <string name="q2_access_again">File access not granted. You can retry when ready.</string>
+    <string name="q2_access_migrate">To read an existing game directory, allow file access. No files will be copied until you review the selection.</string>
+    <string name="q2_access_restore">Allow file access to open your existing QCL 2 library. You can exit now and try again later.</string>
+    <string name="q2_access_unavailable">Cannot open system settings. Grant access in Android app settings or use app-only storage.</string>
+    <string name="q2_boot_unsupported">No compatible Java runtime in this APK. Install the universal build or the correct architecture.</string>
+    <string name="q2_boot_storage">Game directory</string>
+</resources>

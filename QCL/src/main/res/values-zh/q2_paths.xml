@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_private_prefix">应用专属</string>
+    <string name="q2_shared_prefix">共享存储</string>
+</resources>

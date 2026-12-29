@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_update_offline">Cannot check for QCL 2 updates. Check your connection and try again.</string>
+    <string name="q2_update_unpublished">The QCL 2 update feed has not been published yet.</string>
+    <string name="q2_update_fetch">Download update</string>
+    <string name="q2_update_skip">Skip this version</string>
+    <string name="q2_update_permission">To install this update, allow installs from QCL 2 in Android settings, then check again. Android will ask for your confirmation.</string>
+    <string name="q2_update_verify">Downloading and verifying the APK</string>
+    <string name="q2_update_failed">Could not download, verify or open the update. Your current app was not changed.</string>
+    <string name="q2_update_auto">Check for QCL 2 updates at startup</string>
+    <string name="q2_update_about">Update preferences</string>
+</resources>

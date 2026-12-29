@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_boot">準備執行環境</string>
+    <string name="q2_boot_check">正在檢查執行元件…</string>
+    <string name="q2_boot_wait">下列元件已隨安裝包提供，安裝時無需連線。</string>
+    <string name="q2_boot_ready">執行元件</string>
+    <string name="q2_boot_progress">已就緒 %1$d / %2$d</string>
+    <string name="q2_boot_install">安裝執行環境</string>
+    <string name="q2_boot_retry">重試</string>
+    <string name="q2_boot_installing">正在安裝…</string>
+    <string name="q2_boot_go">開啟啟動器</string>
+    <string name="q2_boot_done">已就緒</string>
+    <string name="q2_boot_skip">x86 不適用</string>
+    <string name="q2_boot_todo">待安裝</string>
+    <string name="q2_boot_error">未完成安裝，請檢查可用空間與儲存權限後重試。</string>
+    <string name="q2_boot_files">下列元件未通過驗證：%1$s</string>
+    <string name="q2_boot_stop">正在準備執行環境</string>
+    <string name="q2_boot_stop_detail">現在離開，下次啟動會重新檢查未完成的元件。</string>
+    <string name="q2_boot_exit">離開</string>
+    <string name="q2_boot_stay">繼續安裝</string>
+    <string name="q2_access_title">選擇儲存位置</string>
+    <string name="q2_access_body">共用目錄使用 QCL2 資料夾，移轉舊存檔需要檔案存取權限。應用程式專屬目錄無需授權，解除安裝時會一併清除。</string>
+    <string name="q2_access">允許檔案存取</string>
+    <string name="q2_access_private">使用應用程式專屬目錄</string>
+    <string name="q2_access_again">尚未授權檔案存取，可稍後重試。</string>
+    <string name="q2_access_migrate">讀取舊遊戲目錄需要檔案存取權限。預覽並確認選擇後才會複製檔案。</string>
+    <string name="q2_access_restore">需要恢復檔案存取權限才能開啟已有的二代遊戲目錄。可以先離開，稍後重試。</string>
+    <string name="q2_access_unavailable">無法開啟系統授權頁，請到系統設定中授權，或使用應用程式專屬目錄。</string>
+    <string name="q2_boot_unsupported">此安裝包未包含適用於目前架構的 Java，請使用通用套件或對應架構的套件。</string>
+    <string name="q2_boot_storage">遊戲目錄</string>
+</resources>

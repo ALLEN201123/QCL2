@@ -1,0 +1,71 @@
+package com.qcl.launcher.update;
+
+import java.io.*;
+import java.net.URI;
+import java.security.MessageDigest;
+import java.util.*;
+import java.nio.charset.StandardCharsets;
+
+public class UpdateTest {
+    static int count;
+    static void ok(boolean b){if(!b)throw new AssertionError(count+1);count++;}
+    interface Step{void run()throws Exception;}
+    static void bad(Step s)throws Exception{try{s.run();}catch(IOException expected){count++;return;}throw new AssertionError("accepted "+(count+1));}
+    static LauncherVersion pick(String raw)throws IOException{
+        return UpdateJSON.select(raw,UpdateJSON.APPLICATION,"arm64",1,"Alpha 1.0.0");
+    }
+    public static void main(String[] args)throws Exception{
+        byte[] bytes="QCL2".getBytes(StandardCharsets.UTF_8);
+        String sha=LauncherVersion.hex(MessageDigest.getInstance("SHA-256").digest(bytes));
+        String item="{\"versionCode\":2,\"versionName\":\"Alpha 1.0.1\",\"channel\":\"alpha\","
+            +"\"notes\":\"preview\",\"artifacts\":{\"arm64\":{\"bytes\":4,\"sha256\":\""+sha+"\"}}}";
+        String data="{\"schema\":2,\"packageName\":\"com.qcl.launcher.v2\",\"releases\":["+item+"]}";
+        LauncherVersion v=pick(data);
+        ok(v!=null && v.versionCode==2 && v.sha256.equals(sha) && v.notes.equals("preview"));
+        ok(v.url().equals("https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.1/QCL2-Alpha-1.0.1-arm64.apk"));
+        ok(LauncherVersion.allowed(URI.create(v.url())));
+        for(String invalid:new String[]{v.url().replace("https:","http:"),v.url().replace("github.com/","github.com.example.org/"),
+                "https://a@objects.githubusercontent.com/key",v.url().replace("/QCL2/","/Quanta-Craft-Launcher/"),"https://github.com/other/r/download/x",
+                "file:///tmp/untrusted","https://objects.githubusercontent.com:4444/file"})
+            ok(!LauncherVersion.allowed(URI.create(invalid)));
+        ok(LauncherVersion.allowed(URI.create("https://release-assets.githubusercontent.com/a?x=42")));
+        bad(()->pick(data.replace("launcher.v2","launcher")));
+        bad(()->pick("{\"latestRelease\":{\"versionCode\":378}}"));
+        bad(()->pick(data.replace("\"schema\":2","\"schema\":1")));
+        bad(()->pick(data.replace(":2,",":2.1,")));
+        bad(()->pick(data.replace("Code\":2","Code\":2147483659")));
+        bad(()->pick(data.replace(sha,"abcd")));
+        bad(()->pick(data.replace(":4,",":900000000,")));
+        bad(()->pick(data.replace("Alpha 1.0.1","..%2f1.0.1")));
+        bad(()->pick("not a feed"));
+        bad(()->pick(new String(new char[65537])));
+        bad(()->UpdateJSON.read(new ByteArrayInputStream(new byte[65537])));
+        bad(()->UpdateJSON.select(data,"com.qcl.launcher","arm64",1,"Alpha 1.0.0"));
+        ok(pick(data.replace("Code\":2","Code\":1"))==null);
+        ok(pick(data.replace("arm64","x86"))==null);
+        ok(pick(data.replace("alpha","stable"))==null);
+        ok(UpdateJSON.select(data,UpdateJSON.APPLICATION,"arm64",1,"1.0.0")==null);
+        ok(UpdateJSON.select(data,UpdateJSON.APPLICATION,"arm64",4,"Alpha 1.0.0")==null);
+        ok(UpdateJSON.select(data.replace("arm64","universal"),UpdateJSON.APPLICATION,"all",1,"Alpha 1.0.0").abi.equals("universal"));
+        String latest=item.replace("Code\":2","Code\":3").replace("Alpha ","").replace("alpha","stable");
+        ok(pick(data.replace(item,latest+","+item)).versionCode==3);
+        String beta=item.replace("Code\":2","Code\":3").replace("Alpha 1.0.1","Beta 1.1.0").replace("alpha","beta");
+        String stable=latest.replace("Code\":3","Code\":4").replace("1.0.1","1.1.0");
+        String base="https://github.com/ALLEN201123/QCL2/releases/download/";
+        ok(pick(data.replace(item,beta+","+item)).url().equals(base+"qcl2-beta-1.1.0/QCL2-Beta-1.1.0-arm64.apk"));
+        ok(pick(data.replace(item,item+","+stable+","+beta)).url().equals(base+"qcl2-1.1.0/QCL2-1.1.0-arm64.apk"));
+        ok(UpdateJSON.select(data,UpdateJSON.APPLICATION,"arm64",1,"Beta 1.0.0")==null);
+        ok(UpdateJSON.select(data.replace(item,beta),UpdateJSON.APPLICATION,"arm64",1,"1.0.0")==null);
+        ok(UpdateJSON.select(data.replace(item,stable),UpdateJSON.APPLICATION,"arm64",3,"Beta 1.1.0").versionCode==4);
+        ok(UpdateJSON.select(data.replace(item,stable),UpdateJSON.APPLICATION,"arm64",4,"1.1.0")==null);
+        ok(UpdateJSON.select(data.replace(item,stable),UpdateJSON.APPLICATION,"arm64",2,"1.0.1").versionCode==4);
+        bad(()->UpdateJSON.select(data,UpdateJSON.APPLICATION,"riscv64",1,"Alpha 1.0.0"));
+        ByteArrayOutputStream out=new ByteArrayOutputStream();List<Integer> events=new ArrayList<>();
+        v.copy(new ByteArrayInputStream(bytes),out,()->false,events::add);
+        ok(Arrays.equals(out.toByteArray(),bytes) && events.get(events.size()-1)==100);
+        for(int size:new int[]{2,4,5}) bad(()->v.copy(new ByteArrayInputStream(new byte[size]),out,()->false,i->{}));
+        bad(()->v.copy(new ByteArrayInputStream(bytes),out,()->true,i->{}));
+        ok(UpdateJSON.read(new ByteArrayInputStream(data.getBytes(StandardCharsets.UTF_8))).equals(data));
+        System.out.println("PASS "+count+" update checks: package, schema, version, channels, arch, redirects, lengths, SHA-256, cancellation");
+    }
+}

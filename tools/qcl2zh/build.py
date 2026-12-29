@@ -1,0 +1,86 @@
+"""Reproducible offline build. JDK 17 and NDK r27 required. Does not read or open a game JAR."""
+import argparse, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, zipfile
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+OUT=HERE.parents[1]/"QCL/src/main/assets/qcl2zh"
+ABIS={"arm64-v8a":"aarch64","armeabi-v7a":"armv7a","x86_64":"x86_64","x86":"i686"}
+def digest(b):return hashlib.sha256(b).hexdigest()
+def run(args,where):
+    print('>',subprocess.list2cmdline(list(map(str,args))),flush=True)
+    subprocess.run(args,cwd=where,check=True)
+def pack(path,files):
+    with zipfile.ZipFile(path,'w',allowZip64=False) as jar:
+        for name,data in sorted(files.items()):
+            item=zipfile.ZipInfo(name,(2000,1,1,0,0,0))
+            item.create_system=3;item.external_attr=0o100644<<16
+            jar.writestr(item,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    with zipfile.ZipFile(path) as jar:
+        assert sorted(files)==jar.namelist() and jar.testzip() is None
+        for n,v in files.items(): assert jar.read(n)==v
+def write_or_check(path,data,check):
+    if not check:
+        path.parent.mkdir(exist_ok=True,parents=True)
+        path.write_bytes(data)
+    assert path.read_bytes()==data,path
+    print(path.name,len(data),digest(data))
+def build(jdk,ndk,temp,check=False,host=None):
+    windows=sys.platform.startswith('win')
+    platform='windows-x86_64' if windows else 'darwin-x86_64' if sys.platform=='darwin' else 'linux-x86_64'
+    exe='.exe' if windows else ''
+    gcc=ndk/'toolchains/llvm/prebuilt'/platform/'bin'
+    clang=gcc/('clang'+exe)
+    source=HERE/'native/zh.c'
+    common=['-O2','-fno-ident','-ffunction-sections','-fdata-sections','-std=c11','-Wall','-Wextra','-Werror']
+    if host is not None:
+        if not windows:raise SystemExit('The optional JNI fixture target needs Windows.')
+        # clang's freestanding Windows target uses only JVM function tables; no CRT.
+        (temp/'stdio.h').write_bytes(b'/* The JNI headers use no stdio interfaces here. */\n')
+        run([clang,'--target=x86_64-pc-windows-msvc',*common,'-ffreestanding','-fno-stack-protector',
+             '-I.','-I'+str(jdk/'include'),'-I'+str(jdk/'include/win32'),'-c',source,'-o','zh.obj'],temp)
+        run([gcc/'ld.lld.exe','-flavor','link','/dll','/noentry','/nodefaultlib','/timestamp:0','/out:zh.dll','zh.obj'],temp)
+        write_or_check(host,(temp/'zh.dll').read_bytes(),False)
+        (temp/'stdio.h').unlink()
+    # Use the JDK's portable JVMTI table with the NDK's Android-specific jni.h.
+    shutil.copyfile(jdk/'include/jvmti.h',temp/'jvmti.h')
+    original=source.read_bytes()
+    for abi,cpu in ABIS.items():
+        lib=temp/('qcl2zh-'+abi+'.so')
+        run([clang,'--target='+cpu+'-linux-android'+('eabi' if cpu=='armv7a' else '')+'26',
+            *common,'-I.','-fvisibility=hidden','-fPIC','-shared','-nostdlib','-fno-stack-protector',
+            '-Wl,-z,max-page-size=16384,-z,relro,-z,now,-z,noexecstack,--no-undefined,--gc-sections,--build-id=sha1',
+            '-Wl,-soname,libqcl2zh.so','-s',source,'-o',lib.name],temp)
+        data=lib.read_bytes()
+        assert data[:4]==b'\x7fELF' and b'Agent_OnLoad\0' in data
+        write_or_check(OUT/abi/'libqcl2zh.so',data,check)
+    assert source.read_bytes()==original
+    classes=temp/'classes';classes.mkdir()
+    java=sorted((HERE/'java').rglob('*.java'))
+    run([jdk/'bin'/('javac'+exe),'-J-Xmx128m','-J-XX:+UseSerialGC','-J-Dfile.encoding=UTF-8',
+        '--release','8','-g:none','-proc:none','-encoding','UTF-8','-d',classes,*java],temp)
+    files={p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob('*.class')}
+    assert 'dev/qcl2/zh/Bridge.class' in files
+    assert all(n.startswith('dev/qcl2/zh/')and v[:8]==b'\xca\xfe\xba\xbe\0\0\0\x34'for n,v in files.items())
+    for name in ('book.tsv','glyphs.qf'):
+        files['dev/qcl2/zh/'+name]=(HERE/'data'/name).read_bytes()
+    files['META-INF/MANIFEST.MF']=b'Manifest-Version: 1.0\r\nImplementation-Title: QCL 2 Chinese text bridge\r\nImplementation-Version: 1\r\n\r\n'
+    pack(temp/'bridge.jar',files)
+    write_or_check(OUT/'bridge.jar',(temp/'bridge.jar').read_bytes(),check)
+    entries=['bridge.jar']+[abi+'/libqcl2zh.so' for abi in ABIS]
+    lines=['package com.qcl.launcher.localization;','','// Derived from the built-in assets by tools/qcl2zh/build.py.',
+        'final class Payload {','    private Payload() {}','    static String sha(String name) {','        switch(name) {']
+    for path in entries:
+        lines.append('            case "'+path+'": return "'+digest((OUT/path).read_bytes())+'";')
+    lines+=['            default: throw new IllegalArgumentException("Unknown QCL2 language resource");','        }','    }','}','']
+    write_or_check(OUT.parents[1]/'java/com/qcl/launcher/localization/Payload.java','\n'.join(lines).encode('ascii'),check)
+if __name__=='__main__':
+    if not __debug__:raise SystemExit('Run Python without -O')
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--java',default=os.environ.get('JAVA_HOME'))
+    ap.add_argument('--ndk',default=os.environ.get('ANDROID_NDK_HOME') or str(Path(os.environ.get('ANDROID_HOME',''))/'ndk/27.3.13750724'))
+    ap.add_argument('--check',action='store_true')
+    ap.add_argument('--host',type=Path)
+    ap.add_argument('--work',type=Path)
+    args=ap.parse_args()
+    if not args.java:raise SystemExit('Specify --java or JAVA_HOME')
+    with tempfile.TemporaryDirectory(prefix='zh-',dir=args.work) as tmp:
+        build(Path(args.java).resolve(),Path(args.ndk).resolve(),Path(tmp).resolve(),args.check,args.host)

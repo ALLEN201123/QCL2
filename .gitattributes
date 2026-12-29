@@ -1,0 +1,2 @@
+# QCL 2 packages byte-pinned runtimes and input files. Never convert line endings on checkout.
+* -text

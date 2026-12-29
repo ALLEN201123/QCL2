@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:id="@+id/q2_boot_root" android:background="@drawable/qcl_bg_day" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal"
+        android:paddingHorizontal="18dp" android:paddingVertical="14dp" android:background="@drawable/q2_landscape"
+        android:baselineAligned="false">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1.08" android:layout_height="match_parent"
+            android:gravity="center_vertical" android:orientation="vertical" android:paddingHorizontal="10dp" android:paddingVertical="4dp"
+            android:layout_marginEnd="12dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="38dp" android:gravity="center_vertical">
+                <ImageView android:layout_width="35dp" android:layout_height="35dp" android:src="@drawable/q2_mark" android:importantForAccessibility="no"/>
+                <TextView style="@style/Q2Caption" android:text="QCL 2" android:textStyle="bold" android:textSize="18dp" android:letterSpacing="0.05"/>
+                <TextView style="@style/Q2Caption" android:layout_marginStart="12dp" android:text="@string/q2_build_version" android:textColor="#9EF3D6" android:textSize="13dp"/>
+            </LinearLayout>
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:fillViewport="true" android:overScrollMode="ifContentScrolls">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+                    android:paddingTop="10dp" android:paddingBottom="12dp" android:orientation="vertical">
+                    <View android:layout_width="28dp" android:layout_height="3dp" android:background="@drawable/q2_dot"/>
+                    <TextView android:id="@+id/q2_boot_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="#FFFFFF" android:fontFamily="sans-serif-black" android:layout_marginTop="9dp" android:textStyle="bold"
+                        android:text="@string/q2_boot" android:textSize="29dp" android:includeFontPadding="false"/>
+                    <TextView android:id="@+id/q2_boot_summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp" android:textColor="#E6F2F4" android:textSize="14sp" android:lineSpacingExtra="3dp"
+                        android:text="@string/q2_boot_check"/>
+                    <LinearLayout android:id="@+id/qcl_prepare_layout" android:orientation="vertical" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="10dp" android:visibility="gone">
+                        <ProgressBar android:id="@+id/loading_progress_bar" style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent" android:layout_height="8dp" android:max="100"
+                            android:progressTint="#95F7D4" android:progressBackgroundTint="#42616C"/>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <TextView android:id="@+id/loading_text" style="@style/Q2Caption" android:layout_marginStart="0dp"
+                                android:layout_width="0dp" android:layout_weight="1" android:textColor="#C0DDD8"/>
+                            <TextView android:id="@+id/loading_progress_text" style="@style/Q2Caption" android:textColor="#95F7D4"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+            <Button android:id="@+id/qcl_runtime_install" android:layout_width="match_parent" android:layout_height="48dp"
+                android:background="@drawable/q2_launch" android:stateListAnimator="@null" android:foreground="?android:attr/selectableItemBackground"
+                android:singleLine="true" android:textAllCaps="false" android:textStyle="bold" android:textColor="#0C3033"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12dp" android:autoSizeMaxTextSize="16sp"
+                android:paddingHorizontal="6dp" android:text="@string/q2_boot_install"/>
+            <Button android:id="@+id/q2_app_storage" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="6dp"
+                android:background="@drawable/q2_minor" android:stateListAnimator="@null" android:foreground="?android:attr/selectableItemBackground"
+                android:singleLine="true" android:textAllCaps="false" android:textColor="#F2F8F9" android:paddingHorizontal="6dp"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="11dp" android:autoSizeMaxTextSize="14sp"
+                android:text="@string/q2_access_private" android:visibility="gone"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+            android:orientation="vertical" android:background="@drawable/q2_tile" android:paddingHorizontal="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+                <TextView style="@style/Q2Caption" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="0dp"
+                    android:text="@string/q2_boot_ready" android:textStyle="bold" android:textSize="15sp" android:textColor="#F2F9FF"/>
+                <TextView android:id="@+id/q2_boot_count" style="@style/Q2Caption" android:textColor="#95F7D4" android:textSize="12sp"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#303DAFA6"/>
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:layout_marginBottom="9dp" android:layout_marginTop="3dp" android:scrollbars="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <LinearLayout android:id="@+id/q2_row_java8" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_java8_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_java8_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="Java 8" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_java8_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_row_java17" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_java17_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_java17_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="Java 17" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_java17_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_row_java21" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_java21_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_java21_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="Java 21" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_java21_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_row_java25" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_java25_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_java25_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="Java 25" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_java25_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_row_lwjgl" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_lwjgl_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_lwjgl_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="LWJGL" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_lwjgl_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_row_cacio" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_cacio_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_cacio_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="Cacio 8" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_cacio_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_row_cacio17" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_cacio17_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_cacio17_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="Cacio 17+" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_cacio17_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_row_jna" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_jna_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_jna_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="JNA" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_jna_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/q2_row_sdl" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="3dp">
+                        <ImageView android:id="@+id/qcl_sdl_state" android:layout_width="20dp" android:layout_height="20dp"
+                            android:src="@drawable/qcl_line_download" android:tint="#89ADA9" android:importantForAccessibility="no"/>
+                        <ProgressBar android:id="@+id/qcl_sdl_progress" style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp" android:layout_height="20dp" android:indeterminateTint="#95F7D4" android:visibility="gone"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp" android:text="SDL 3" android:textColor="#FFFFFF" android:textSize="14sp"
+                            android:fontFamily="sans-serif-medium" android:includeFontPadding="false"/>
+                        <TextView android:id="@+id/qcl_sdl_detail" android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:gravity="end" android:text="@string/q2_boot_todo"
+                            android:ellipsize="middle" android:singleLine="true" android:textColor="#ACCCC8" android:textSize="12sp"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

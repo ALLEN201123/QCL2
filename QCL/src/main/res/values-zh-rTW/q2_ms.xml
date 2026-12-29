@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_msa_title">Microsoft 正版登入</string>
+    <string name="q2_msa_info">此測試包未內建微軟應用程式 ID。開發者可填寫自己已獲准使用的公用用戶端 ID。不要填寫密碼、金鑰或他人提供的 ID。登入將在系統瀏覽器中進行。</string>
+    <string name="q2_msa_id">公用應用程式 ID（UUID）</string>
+    <string name="q2_msa_bad_id">請輸入有效的公用應用程式 ID。</string>
+    <string name="q2_msa_continue">繼續</string>
+    <string name="q2_msa_browser">開啟微軟登入頁</string>
+    <string name="q2_msa_copy">複製代碼</string>
+    <string name="q2_msa_copied">代碼已複製</string>
+    <string name="q2_msa_unavailable">目前版本尚未設定微軟登入。</string>
+    <string name="q2_msa_start">正在向微軟要求登入代碼…</string>
+    <string name="q2_msa_code">僅在以下微軟頁面輸入此代碼：\n\n%1$s\n%2$s\n\n請核對授權應用程式名稱，不要分享代碼。登入後回到這裡。</string>
+    <string name="q2_msa_profile">正在驗證 Xbox 與 Minecraft Java 版檔案…</string>
+    <string name="q2_msa_no_browser">找不到瀏覽器，可在另一台裝置上開啟顯示的網址。</string>
+    <string name="q2_msa_denied_id">請檢查應用程式 ID、個人帳號支援與公用用戶端設定。</string>
+    <string name="q2_msa_denied">授權已拒絕，未新增帳號。</string>
+    <string name="q2_msa_expired">代碼已過期，請關閉此視窗後重試。</string>
+    <string name="q2_msa_no_profile">找不到 Minecraft Java 版檔案，請檢查帳號的遊戲授權與角色檔案。</string>
+    <string name="q2_msa_network">無法連線至登入服務，請檢查網路後重試。</string>
+    <string name="q2_msa_service">未能完成授權，請檢查應用程式的授權狀態與 Xbox 帳號。</string>
+    <string name="q2_msa_refresh">無法重新整理此帳號，請檢查網路或重新登入。</string>
+</resources>

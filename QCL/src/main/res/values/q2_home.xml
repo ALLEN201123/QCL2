@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_home">Home</string>
+    <string name="q2_back">Go back</string>
+    <string name="q2_library">Versions</string>
+    <string name="q2_downloads">Download</string>
+    <string name="q2_multiplayer">Multiplayer</string>
+    <string name="q2_more">Tools</string>
+    <string name="q2_settings">Settings</string>
+    <string name="q2_account">Account</string>
+    <string name="q2_manage">Manage</string>
+    <string name="q2_logs">Logs</string>
+    <string name="q2_lab">Lab</string>
+    <string name="q2_java">Java</string>
+    <string name="q2_migrate">Import from QCL 1</string>
+    <string name="q2_migrate_short">Import</string>
+    <string name="q2_news">Release notes</string>
+    <string name="q2_select">Choose a version</string>
+    <string name="q2_get">Install game</string>
+    <string name="q2_play">Play</string>
+    <string name="q2_switch">Switch account</string>
+    <string name="q2_no_accounts">No saved accounts. Add one in Accounts.</string>
+    <string name="q2_tasks">Downloads</string>
+    <string name="q2_no_tasks">No downloads right now.</string>
+    <string name="q2_runtime">Java runtimes</string>
+    <string name="q2_controls">Touch controls</string>
+    <string name="q2_worlds">Worlds &amp; snapshots</string>
+    <string name="q2_storage">Storage usage</string>
+    <string name="q2_diagnose">Pre-launch checks</string>
+    <string name="q2_updates">Check for updates</string>
+    <string name="q2_cancel">Cancel</string>
+    <string name="q2_close">Close</string>
+    <string name="q2_confirm">Continue</string>
+    <string name="q2_retry">Retry</string>
+    <string name="q2_wait">Reading local files…</string>
+    <string name="q2_error">Could not read these files. Check the folder and storage permission.</string>
+    <string name="q2_language">Language</string>
+    <string name="q2_system">System default</string>
+    <string name="q2_busy">Wait until current tasks finish.</string>
+</resources>

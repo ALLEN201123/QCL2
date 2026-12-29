@@ -1,0 +1,41 @@
+{
+  "announcements": [
+    {
+      "id": 1,
+      "significant": false,
+      "outdated": false,
+      "minVersion": 1,
+      "maxVersion": 2147483647,
+      "specificLang": [],
+      "title": [
+        {
+          "lang": "zh_CN",
+          "text": "QCL 2 · Alpha 1.0.0"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "QCL 2 · Alpha 1.0.0"
+        },
+        {
+          "lang": "en_US",
+          "text": "QCL 2 · Alpha 1.0.0"
+        }
+      ],
+      "date": "2026-12-28",
+      "content": [
+        {
+          "lang": "zh_CN",
+          "text": "这是独立预览版，可以和一代同时安装。游戏保存在 QCL2/.minecraft。点「迁移」可复制一代的存档、版本和资源。账号需要重新登录。长按启动按钮可选渲染器。"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "這是獨立預覽版，可與一代並存。遊戲儲存在 QCL2/.minecraft。點「移轉」可複製一代的存檔、版本和資源。帳號需要重新登入。長按啟動按鈕可選轉譯器。"
+        },
+        {
+          "lang": "en_US",
+          "text": "This preview runs alongside QCL 1. Games live in QCL2/.minecraft. Use Import to copy worlds, versions and resources. Sign in again for your account. Hold Play to choose a renderer."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_msa_title">Microsoft sign-in</string>
+    <string name="q2_msa_info">This preview has no built-in Microsoft app ID. For developer testing only, enter your own approved public client ID. Never enter a password, client secret or someone else’s ID. You will sign in in your browser.</string>
+    <string name="q2_msa_id">Public application ID (UUID)</string>
+    <string name="q2_msa_bad_id">Enter a valid public application ID.</string>
+    <string name="q2_msa_continue">Continue</string>
+    <string name="q2_msa_browser">Open Microsoft</string>
+    <string name="q2_msa_copy">Copy code</string>
+    <string name="q2_msa_copied">Code copied</string>
+    <string name="q2_msa_unavailable">Microsoft sign-in is not configured for this build.</string>
+    <string name="q2_msa_start">Requesting a code from Microsoft…</string>
+    <string name="q2_msa_code">Enter this code only on the Microsoft page:\n\n%1$s\n%2$s\n\nCheck the app name before you approve. Do not share the code. Return here after signing in.</string>
+    <string name="q2_msa_profile">Checking Xbox and Minecraft: Java Edition profile…</string>
+    <string name="q2_msa_no_browser">No browser is available. Use the displayed address on another device.</string>
+    <string name="q2_msa_denied_id">Check the application ID, consumer account support and public client settings.</string>
+    <string name="q2_msa_denied">Sign-in declined. No account was added.</string>
+    <string name="q2_msa_expired">This code expired. Close this window and try again.</string>
+    <string name="q2_msa_no_profile">No Minecraft: Java Edition profile was found. Check your license and profile.</string>
+    <string name="q2_msa_network">Could not contact the sign-in service. Check your network and try again.</string>
+    <string name="q2_msa_service">Sign-in could not be completed. Check application approval and your Xbox account.</string>
+    <string name="q2_msa_refresh">Could not refresh this account. Check the network or sign in again.</string>
+</resources>

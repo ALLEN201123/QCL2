@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_missing_server">登录服务器已移除</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_update_offline">無法讀取 QCL 2 更新資訊，請檢查網路後重試。</string>
+    <string name="q2_update_unpublished">二代更新通道暫未發佈。</string>
+    <string name="q2_update_fetch">下載更新</string>
+    <string name="q2_update_skip">跳過此版本</string>
+    <string name="q2_update_permission">如需安裝此更新，請在系統設定中允許 QCL 2 安裝應用程式，然後重新檢查更新。安裝前仍需你確認。</string>
+    <string name="q2_update_verify">正在下載並驗證安裝包</string>
+    <string name="q2_update_failed">下載、驗證或開啟更新失敗，目前的應用程式未變動。</string>
+    <string name="q2_update_auto">啟動時自動檢查二代更新</string>
+    <string name="q2_update_about">更新設定</string>
+</resources>

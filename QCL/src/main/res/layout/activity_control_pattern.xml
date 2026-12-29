@@ -1,0 +1,1166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.widget.FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:keepScreenOn="true"
+    android:id="@+id/drawer_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.qcl.launcher.control.view.LayoutPanel
+        android:background="@color/colorTransparent"
+        android:id="@+id/base_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.qcl.launcher.control.view.TouchCharInput
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:background="@android:color/transparent"
+            android:ems="10"
+            android:imeOptions="flagNoFullscreen|flagNoExtractUi|flagNoPersonalizedLearning|actionDone"
+            android:inputType="textFilter|textImeMultiLine|textAutoComplete|textAutoCorrect"
+            android:id="@+id/input_scanner"/>
+
+    </com.qcl.launcher.control.view.LayoutPanel>
+
+    <LinearLayout
+        android:id="@+id/game_menu_container"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:layout_width="340dp"
+        android:layout_height="wrap_content"
+        android:id="@+id/left_navigation_view">
+
+        <LinearLayout
+            android:padding="12dp"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_width="316dp"
+            android:layout_height="300dp"
+            android:background="@drawable/game_float_window"
+            android:id="@+id/game_menu_panel">
+
+            <TextView
+                android:singleLine="true"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/drawer_game_menu_title"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="14sp"
+                android:layout_gravity="center"/>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_game_menu_type"
+                        android:textSize="9sp"
+                        android:textColor="?android:attr/textColorPrimary"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_type_float"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_float_button"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/game_menu_launch_log"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_launch_log"/>
+
+                    </LinearLayout>
+
+                    <!-- ★★★ 1.1.4：移除「侧边栏」打开方式（用户指令）。整个块 GONE，功能在 MenuHelper 里同时禁用。 -->
+                    <LinearLayout
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_type_bar"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_bar"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_type_gesture"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_gesture"/>
+
+                    </LinearLayout>
+
+                    <!-- ★★★ 1.1.4：持续性能模式开关（点一下开 / 点一下关，默认开）。
+                         等价于 vivo/iQOO 游戏魔盒的性能优化，照搬 FCL 的 PERFORMANCE_MODE。 -->
+                    <LinearLayout
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/menu_settings_performance_mode"
+                            android:textSize="12sp"
+                            android:textColor="@color/colorPureWhite"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_performance"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_float_movable"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_float_movable"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_game_menu_function"
+                        android:textSize="9sp"
+                        android:textColor="?android:attr/textColorPrimary"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                    <LinearLayout
+                        android:padding="5dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_game_menu_function_hin2n_menu"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Button
+                            android:singleLine="true"
+                            android:textAllCaps="false"
+                            android:layout_width="40dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_function_hin2n_menu_open"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:background="@drawable/launcher_setting_button"
+                            android:id="@+id/open_hin2n_menu"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_function_advance_input"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_advance_input"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_game_menu_control"
+                        android:textSize="9sp"
+                        android:textColor="?android:attr/textColorPrimary"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_touch"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_touch"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_mouse_patch"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_mouse_patch"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_half_screen"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_half_screen"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_sensor"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_control_sensor"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_sensor_sensitivity"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <TextView
+                            android:singleLine="true"
+                            android:id="@+id/sensitivity_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:layout_marginTop="5dp"
+                        android:max="30"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/sensor_sensitivity"/>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_touch_mode"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <Spinner
+                            android:layout_marginStart="10dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/spinner_touch_mode"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_mouse_mode"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <Spinner
+                            android:layout_marginStart="10dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/spinner_mouse_mode"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_mouse_speed"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <TextView
+                            android:id="@+id/mouse_speed_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_marginStart="3dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="%"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:layout_marginTop="5dp"
+                        android:max="1000"
+                        android:min="100"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/mouse_speed"/>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_control_mouse_size"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <TextView
+                            android:singleLine="true"
+                            android:id="@+id/mouse_size_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_marginStart="3dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="dp"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:layout_marginTop="5dp"
+                        android:max="30"
+                        android:min="0"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/mouse_size"/>
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_game_menu_ui"
+                        android:textSize="9sp"
+                        android:textColor="?android:attr/textColorPrimary"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                    <LinearLayout
+                        android:padding="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:singleLine="true"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_ui_hide"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_hide_ui"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_game_menu_extra"
+                        android:textSize="9sp"
+                        android:textColor="?android:attr/textColorPrimary"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                    <LinearLayout
+                        android:padding="5dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_game_menu_force_exit"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Button
+                            android:singleLine="true"
+                            android:textAllCaps="false"
+                            android:layout_width="40dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_game_menu_force_exit_button"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:background="@drawable/launcher_setting_button"
+                            android:id="@+id/force_exit"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_marginTop="14dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_custom_menu_title"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="14sp"
+                        android:layout_gravity="center"/>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_custom_menu_current"
+                        android:textSize="9sp"
+                        android:textColor="?android:attr/textColorPrimary"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="5dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_current_pattern"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Spinner
+                            android:layout_marginStart="10dp"
+                            android:layout_gravity="center"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:id="@+id/current_pattern_spinner"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_mode"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_edit_mode"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_outline"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/switch_show_outline"/>
+
+                    </LinearLayout>
+
+                    <!-- ★★★ 1.6.6：游戏内悬浮菜单「外观」设置。
+                         之前 MenuView 的颜色是写死的 R.color.launcher_ui_background
+                         （#00000000，全透明）—— 玩家在游戏里几乎看不见那条菜单，
+                         而设置页里没有任何地方能改。这里补上。
+                         用预设色块而不是取色器：手机上拖动 HSV 取色很容易选到
+                         低对比度的颜色，最后又变成"看不见"，预设能保证每档都可用。 -->
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_menu_panel_color"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/tv_panel_color_preview"
+                            android:text="■■■"
+                            android:textSize="14sp"
+                            android:textColor="?android:attr/textColorPrimary"/>
+
+                    </LinearLayout>
+
+                    <!-- 预设色块一行 -->
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:id="@+id/layout_menu_color_presets">
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="26dp"
+                            android:layout_marginEnd="4dp"
+                            android:id="@+id/btn_panel_color_1"
+                            android:background="#B31E2126"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="26dp"
+                            android:layout_marginEnd="4dp"
+                            android:id="@+id/btn_panel_color_2"
+                            android:background="#CC3A3F47"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="26dp"
+                            android:layout_marginEnd="4dp"
+                            android:id="@+id/btn_panel_color_3"
+                            android:background="#B35B8DEF"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="26dp"
+                            android:layout_marginEnd="4dp"
+                            android:id="@+id/btn_panel_color_4"
+                            android:background="#B33ECF8E"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="26dp"
+                            android:layout_marginEnd="4dp"
+                            android:id="@+id/btn_panel_color_5"
+                            android:background="#B3F0B429"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="26dp"
+                            android:id="@+id/btn_panel_color_6"
+                            android:background="#CCFFFFFF"/>
+
+                    </LinearLayout>
+
+                    <!-- 不透明度 -->
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_menu_panel_opacity"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:layout_gravity="center"/>
+
+                        <SeekBar
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/seek_panel_opacity"
+                            android:max="100"/>
+
+                        <TextView
+                            android:layout_width="36dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:id="@+id/tv_panel_opacity_value"
+                            android:text="70%"
+                            android:textSize="11sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:layout_gravity="center"/>
+
+                    </LinearLayout>
+
+                    <!-- 圆角 -->
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_menu_panel_corner"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:layout_gravity="center"/>
+
+                        <SeekBar
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:id="@+id/seek_panel_corner"
+                            android:max="30"/>
+
+                        <TextView
+                            android:layout_width="36dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:id="@+id/tv_panel_corner_value"
+                            android:text="10dp"
+                            android:textSize="11sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:layout_gravity="center"/>
+
+                    </LinearLayout>
+
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_custom_menu_pattern_setting"
+                        android:textSize="9sp"
+                        android:textColor="?android:attr/textColorPrimary"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_info"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Button
+                            android:singleLine="true"
+                            android:textAllCaps="false"
+                            android:layout_width="40dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_custom_menu_edit_info"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:background="@drawable/launcher_setting_button"
+                            android:id="@+id/edit_pattern_info"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_child_layout"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Button
+                            android:singleLine="true"
+                            android:textAllCaps="false"
+                            android:layout_width="40dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_custom_menu_child_manager"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:background="@drawable/launcher_setting_button"
+                            android:id="@+id/manage_child_layout"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:singleLine="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drawer_custom_menu_child_setting"
+                        android:textSize="9sp"
+                        android:textColor="?android:attr/textColorPrimary"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1px"
+                        android:background="@color/colorDarkGray"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="5dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_current_child"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Spinner
+                            android:layout_marginStart="10dp"
+                            android:layout_gravity="center"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:id="@+id/current_child_spinner"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_view"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Button
+                            android:singleLine="true"
+                            android:textAllCaps="false"
+                            android:layout_width="40dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:text="@string/drawer_custom_menu_add_view"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:background="@drawable/launcher_setting_button"
+                            android:id="@+id/add_view"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_create_pattern"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Button
+                            android:singleLine="true"
+                            android:textAllCaps="false"
+                            android:layout_width="wrap_content"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:text="@string/drawer_custom_menu_create_pattern"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:background="@drawable/launcher_setting_button"
+                            android:id="@+id/create_pattern"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/drawer_custom_menu_create_button_style"
+                            android:textSize="12sp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:singleLine="true"
+                            android:layout_gravity="center"/>
+
+                        <Button
+                            android:singleLine="true"
+                            android:textAllCaps="false"
+                            android:layout_width="wrap_content"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:text="@string/drawer_custom_menu_create_button_style"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:background="@drawable/launcher_setting_button"
+                            android:id="@+id/create_button_style"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+                </LinearLayout>
+
+            </ScrollView>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+
+    </LinearLayout>
+
+</android.widget.FrameLayout>

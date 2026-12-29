@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "packageName": "com.qcl.launcher.v2",
+  "releases": [
+    {
+      "versionCode": 1,
+      "versionName": "Alpha 1.0.0",
+      "channel": "alpha",
+      "notes": "QCL 2 首次公开测试：支持从一代迁移、旧版中文补丁和 44 个旧版的手动保存与载入。测试前请备份存档。",
+      "artifacts": {
+        "arm64": {
+          "bytes": 201596339,
+          "sha256": "5a6a05c8fa51326f2ca4744ccea0cc5c6eed63ba580a0774008de951a1710f94"
+        },
+        "arm": {
+          "bytes": 193396148,
+          "sha256": "2dabdfcc091f1c5935e58b0f61f8f856809ae28a63629e147de60c5608a0dcc8"
+        },
+        "x86_64": {
+          "bytes": 206027949,
+          "sha256": "bd048ff33a9737fb279498d18af0d1c385922b84c3e9f7dfa9acf9590688f1f7"
+        },
+        "x86": {
+          "bytes": 187144833,
+          "sha256": "d17106168f95d316c7c597b485f7af30675b3df8ae28bfa779db005a19897d61"
+        },
+        "universal": {
+          "bytes": 420193978,
+          "sha256": "a7a47e09e4682e753f7e4dded510123bb48e2db9fff6c265ba6de6777cbe388b"
+        }
+      }
+    }
+  ]
+}

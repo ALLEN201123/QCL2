@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_home">首頁</string>
+    <string name="q2_back">回上一頁</string>
+    <string name="q2_library">版本</string>
+    <string name="q2_downloads">下載</string>
+    <string name="q2_multiplayer">連線</string>
+    <string name="q2_more">工具</string>
+    <string name="q2_settings">設定</string>
+    <string name="q2_account">帳號</string>
+    <string name="q2_manage">管理</string>
+    <string name="q2_logs">日誌</string>
+    <string name="q2_lab">實驗室</string>
+    <string name="q2_java">Java</string>
+    <string name="q2_migrate">從一代移轉</string>
+    <string name="q2_migrate_short">移轉</string>
+    <string name="q2_news">版本說明</string>
+    <string name="q2_select">選擇遊戲版本</string>
+    <string name="q2_get">安裝遊戲</string>
+    <string name="q2_play">啟動遊戲</string>
+    <string name="q2_switch">快速切換帳號</string>
+    <string name="q2_no_accounts">沒有已儲存的帳號，請先新增。</string>
+    <string name="q2_tasks">下載工作</string>
+    <string name="q2_no_tasks">目前沒有下載工作。</string>
+    <string name="q2_runtime">Java 執行環境</string>
+    <string name="q2_controls">觸控與按鍵</string>
+    <string name="q2_worlds">存檔與快照</string>
+    <string name="q2_storage">儲存空間分析</string>
+    <string name="q2_diagnose">啟動自我檢查</string>
+    <string name="q2_updates">檢查更新</string>
+    <string name="q2_cancel">取消</string>
+    <string name="q2_close">關閉</string>
+    <string name="q2_confirm">繼續</string>
+    <string name="q2_retry">重試</string>
+    <string name="q2_wait">正在讀取本機檔案…</string>
+    <string name="q2_error">無法讀取檔案，請檢查資料夾與儲存權限。</string>
+    <string name="q2_language">語言</string>
+    <string name="q2_system">跟隨系統</string>
+    <string name="q2_busy">請等待目前工作完成。</string>
+</resources>
