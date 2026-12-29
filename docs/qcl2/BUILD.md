@@ -51,7 +51,9 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.0-arm64.apk
 
 ## 登录与更新
 
-- 登录走外部浏览器的 [Microsoft 设备代码流程](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)。正式接入需要项目自己的获批公共应用 ID。可以在构建环境提供 `QCL2_OAUTH_CLIENT_ID`。空值构建只在 Alpha 显示应用 ID 输入；不要把账号密码或客户端密钥放入源码。
+- Microsoft 登录采用外部浏览器的 [设备代码流程](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)。Alpha 1.0.0 未内置获批的客户端 ID，离线启动路径未验证所有权。详见[账户与数据](ACCOUNT_ACCESS.md)。
+- 开发者只能在获批范围内使用自己项目的公开客户端 ID。构建变量为 `QCL2_OAUTH_CLIENT_ID`；未配置时，Alpha 的 ID 提示仅供开发者调试，不是普通玩家的登录步骤。不要借用其他应用的 ID，也不要将客户端密钥、设备码、密码或令牌写入源码、构建日志或安装包。
+- 获得客户端 ID、通过格式校验、模拟登录和验证玩家拥有游戏是不同的事。准备发布时，应对每个启动及联网入口分别测试无账号、无许可、会话失效、拒绝授权、账户切换和验证服务不可用，确保这些情况不能降级为未验证的游戏访问。
 - [二代版本清单](../releases/qcl2_version.json)记录各通道最新版的版本号、说明及每个架构的字节数和 SHA-256。`tools/qcl2_version.example.json` 是与此源码版本对应的测试快照。两者在 Alpha 1.0.0 首发时相同。后续先公开 Release，再更新主分支清单；不要把未发布的候选文件当成可下载版本。
 - 图标是独立的矢量暂定稿，见 `qcl2-preview.svg`。更换正式标识时须同步普通、自适应和单色图层，不要改动游戏触控实现。
 

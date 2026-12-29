@@ -1,55 +1,68 @@
-# QCL 2 · Alpha 1.0.0
+# QCL 2 · Quanta Craft Launcher 2
 
-<img align="right" width="80" alt="Provisional app icon" src="qcl2-preview.svg">
+<img align="right" width="76" alt="Provisional QCL 2 icon" src="qcl2-preview.svg">
 
-**[Public Alpha downloads](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)** · [Report an issue](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md) · [Checksums](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/SHA256SUMS.txt)
+An open-source Android launcher for Minecraft: Java Edition. Manage Java runtimes, bring worlds over from QCL 1, and keep multiple saves for early game versions.
 
-Choose **one** APK: [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-arm64.apk) (most phones) · [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-arm.apk) · [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-x86_64.apk) · [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-x86.apk) · [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-universal.apk) (unsure).
-Back up worlds first. A local debug build has a different signature; never delete its data to make room for this test.
+[简体中文](README.md) · [Release notes](RELEASE_NOTES.md) · [Accounts and data](docs/qcl2/ACCOUNT_ACCESS.md) · [Build and test](docs/qcl2/BUILD.md)
 
-An Android launcher built on the QCL 1.7.6 game engine. This preview installs **alongside QCL 1**, not over it. The icon is provisional. [简体中文](README.md) · [Build and test](docs/qcl2/BUILD.md)
+> **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+>
+> [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
-![QCL 2 English home with sample account and version](docs/qcl2/home-en.png)
+## Alpha 1.0.0 · Public preview
 
-## Early game versions
+**Sign-in status:** The App ID has been submitted for review. Approval is not confirmed. This build has no approved Microsoft client ID built in and still has an offline launch path that does not verify game ownership. **A local account is not proof of ownership.** Please limit testing to the launcher UI, runtimes, copies of your worlds and update checks.
 
-Open **Tools → World picker** to use the native picker for 25 Classic and 19 Indev clients through 20100223. Use the in-game Save level or Load level menu. Save as never silently replaces a world. Overwriting keeps an earlier copy. Loading a backup does not replace a file. No Infdev client gets this picker.
+The APK does not include the game client or grant a license. Playing requires a valid Java Edition entitlement, authentication and ownership verification. Obtain game files only from authorized sources. See [account details](docs/qcl2/ACCOUNT_ACCESS.md), the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and [Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).
 
-The separate Chinese patch control supports Simplified Chinese, Chinese glyphs only and Off. It matches 174 original client fingerprints. The launcher passes a startup-only JVMTI option to its bundled JVM, without replacing game classes or modifying the client JAR. Use a separate clean installation if an old patch has modified the JAR. Classic files must be registered saves from this installation and the same client version.
+**[Release page](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)** · Android 8.0 or later · Installs alongside QCL 1 · Choose one APK
 
-[Profiles](tools/qcl2zh/test/clients.tsv) · [Guide and screenshots (Chinese)](docs/qcl2/中文补丁与手动选档.md)
+| Device | Download |
+| :-- | :-- |
+| Most current Android phones | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-arm64.apk) |
+| 32-bit ARM phones | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-arm.apk) |
+| Intel devices or emulators | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-x86_64.apk) · [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-x86.apk) |
+| Unsure of your architecture | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-universal.apk) |
 
-## Getting started
+[SHA-256 checksums](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/SHA256SUMS.txt) · [Installation notes and certificate](RELEASE_NOTES.md) · [Report a bug](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md)
 
-Use Android 8.0 or later. Choose **arm64** on most current phones, **universal** when unsure, or a matching **arm**, **x86_64** or **x86** build. All variants use `com.qcl.launcher.v2`, version code 1 and the same dedicated QCL 2 release certificate.
+**Back up your worlds first.** Local debug builds use a different signature. Do not delete your only copy to install this preview. Uninstalling removes app-specific storage and the private Classic save registry. A `.mine` file alone cannot restore that registry.
 
-1. Pick shared storage (`QCL2/.minecraft`) or app-specific storage. No broad file access is required for the latter, but uninstalling removes that library. Install the embedded runtimes. Java 8, 17, 21 and 25 are included except Java 25 on 32-bit x86.
-2. Select **Install game** or **Import from QCL 1**. After setup, select a version and account. Long-press the avatar to switch accounts.
-3. The tools panel offers world snapshots, disk usage, diagnostics, Java, touch controls, download tasks, language and updates. English and both Simplified and Traditional Chinese are available.
+## Migrating from QCL 1
 
-### Migration
+1. Choose shared storage (`QCL2/.minecraft`) or app-specific storage, which does not need broad file access. The APK includes Java 8, 17, 21 and 25, except Java 25 on 32-bit x86.
+2. Close the game, make a separate backup and choose **Tools → Import from QCL 1**. Select the old `.minecraft` folder or its parent. Only saves are selected by default. Check file counts and sizes before copying.
+3. Existing worlds are not overwritten. If an isolated world has no matching version, it goes to shared saves with the original version in its name. The destination is always the default QCL 2 library. Cancelling keeps completed copies. Launcher accounts, login tokens, controller layouts and renderer settings are not imported.
+4. Restore a snapshot under a new name. Local snapshots in `QCL2/snapshots` are not off-device backups.
 
-Close the game and make an independent backup first. Select the old `.minecraft` directory or its parent. Only worlds are selected by default. Version-isolated worlds without an installed target are copied to the shared saves directory with the original version in their names. Preview the file count and space requirements before confirming. Conflicts are skipped, completed items are retained on cancellation and the source is not deleted. The destination is always the default QCL 2 library.
+[Migration panel](docs/qcl2/migration.png) · [Tools](docs/qcl2/tools.png) · [English UI sample with a local test account](docs/qcl2/home-en.png)
 
-Import only trusted versions, libraries and mods. Launcher credentials, controller layouts and renderer settings are not imported. Restoring a world snapshot creates a separately named copy. Snapshots in `QCL2/snapshots` are local files, not off-device backups.
+## Early versions
 
-### Engine and community contributions
+| Save a world | Load an earlier copy |
+| :-- | :-- |
+| ![QCL 2 save dialog in Chinese](docs/qcl2/worlds-save.png) | ![QCL 2 backup history in Chinese](docs/qcl2/worlds-history.png) |
 
-The mouse, touch, virtual controller, JNI, LWJGL and native rendering paths are from QCL 1.7.6, **not QCL-CE**. See `tools/verify_input.py` for the source and packaged payload checks. Thanks to WEEB123321 for QCL-CE and the merge proposal. A small numeric version classification rule was adapted with explicit metadata taking precedence. The rest of the new storage and download logic was written separately. Only part of the CE source was available.
+- **Chinese patch:** Simplified Chinese, glyphs only, or off. It matches 174 original client fingerprints. The startup component does not rewrite the game JAR or replace game classes.
+- **World picker:** A separate control for 25 Classic and 19 Indev clients through **20100223**. From 20100227 onward the picker stays off. Overwriting requires confirmation and preserves the previous copy.
 
-### Preview limits
+[Version list](tools/qcl2zh/test/clients.tsv) · [Recovery guide in Chinese](docs/qcl2/中文补丁与手动选档.md) · [Runtime components](tools/qcl2zh/README.md)
 
-The Microsoft device-code flow needs an approved public application ID. This build has none provisioned. Use the Alpha prompt or set `QCL2_OAUTH_CLIENT_ID` at build time. Never enter a password or client secret into the launcher. **Tools → Check for updates** uses the [QCL 2 release index](docs/releases/qcl2_version.json). Startup checks are optional. An APK is installed only after verification and Android confirmation. Some native libraries are not 16 KiB page aligned. Screenshots are from offline Android 14 tests. Installer tests use synthetic HTTP responses. No live sign-in, device input, GPU gameplay or production rollout is claimed.
+## Updates and limitations
 
-## 📜 License
+- **Tools → Check for updates** lets you check manually or turn off startup checks. QCL 2 uses its own [release index](docs/releases/qcl2_version.json). It verifies package name, version, length, digest and signing certificate before requesting Android installation approval.
+- The UI supports English, Simplified Chinese, Traditional Chinese and the system language. Screenshots are from Android 14 UI tests. Vanilla, Fabric and Quilt installer tests use simulated responses. Neither the screenshots nor those tests demonstrate live account access or gameplay.
+- Some native libraries lack 16 KiB page alignment. Physical-device GPU, mouse and multiplayer testing remain outstanding. Terracotta multiplayer is restricted to mainland China.
+- Tickets are public. Remove contact details, account identifiers, device codes, tokens, private paths and server addresses. Do not attach full logs, settings or worlds.
 
-Licensed under **[GNU GPL-3.0](LICENSE)**. Distributing an APK requires providing the corresponding source.
+## Source and license
 
-Third-party components and their licenses are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Mouse, touch, virtual controls, JNI, LWJGL and native rendering come from **QCL 1.7.6**, not QCL-CE. Only the numeric fallback for missing version metadata draws on CE; explicit snapshot metadata takes precedence. [Input verification](tools/verify_input.py)
 
----
+The launcher code is licensed under [GNU GPL-3.0](LICENSE). APK redistribution requires corresponding source. The license does not grant rights to the game or third-party assets. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-## 🤝 Credits
+### Related projects
 
 - [HMCL](https://github.com/HMCL-dev/HMCL) / [HMCL-PE](https://github.com/Tungs-HMCL/HMCL-PE): historical origin (code base of 1.1.0 and earlier)
 - [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher) / [Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android): JVM launch and LWJGL port
@@ -59,10 +72,3 @@ Third-party components and their licenses are listed in [`THIRD_PARTY_NOTICES.md
 - [GL4ES](https://github.com/ptitSeb/gl4es) / [NG-GL4ES](https://github.com/ShirosakiMio/NG-GL4ES): OpenGL → GLES translation
 - [authlib-injector](https://github.com/yushijinhun/authlib-injector): third-party authentication
 - [BMCLAPI](https://bmclapi2.bangbang93.com/): download mirror
-
----
-
-## ⚠️ Disclaimer
-
-- QCL is an independent third-party project, not affiliated with, endorsed by, or authorized by Mojang Studios or Microsoft.
-- Multiplayer (Terracotta) is restricted to mainland China.
