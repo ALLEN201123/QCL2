@@ -1,11 +1,9 @@
 package dev.qcl2.zh;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.util.jar.*;
 
 /** Loaded once by Agent_OnLoad. The only arguments from the game are the text, position, color and shade. */
 public final class Bridge {
-    private static final String DIR="dev/qcl2/zh/";
     private static final ThreadLocal<Ink> INK=new ThreadLocal<>();
     private static volatile Bridge active;
     private static volatile WorldPicker picker;
@@ -35,17 +33,19 @@ public final class Bridge {
     private final Labels words;
     private final Glyphs font;
     private Bridge(Labels words,Glyphs font){this.words=words;this.font=font;}
-    private static InputStream entry(JarFile f,String name)throws IOException{
-        JarEntry e=f.getJarEntry(DIR+name);
-        if(e==null || e.getSize()<1 || e.getSize()>2500000)throw new IOException("Bad text asset");
-        return f.getInputStream(e);
+    /** The launcher installs the text assets beside the bridge JAR, so the agent path locates them. */
+    private static InputStream sibling(String jar,String name)throws IOException{
+        File f=new File(new File(jar).getParentFile(),name);
+        long size=f.length();
+        if(size<1||size>2500000)throw new IOException("Bad text asset");
+        return new FileInputStream(f);
     }
     public static synchronized boolean setup(String file,int mode){
         if(active!=null || mode<0 || mode>7)return false;
-        try(JarFile jar=new JarFile(file)){
+        try{
             byte[] buffer=new byte[65536];
             ByteArrayOutputStream raw=new ByteArrayOutputStream();
-            try(InputStream in=entry(jar,"book.tsv")){
+            try(InputStream in=sibling(file,"book.tsv")){
                 for(int n;(n=in.read(buffer))>0;){
                     if(n+raw.size()>196608)throw new IOException("Label limit");
                     raw.write(buffer,0,n);
@@ -53,7 +53,7 @@ public final class Bridge {
             }
             byte[] bytes=raw.toByteArray();
             Labels words=new Labels(new ByteArrayInputStream(bytes),mode);
-            Glyphs font=new Glyphs(entry(jar,"glyphs.qf"),new String(bytes,StandardCharsets.UTF_8));
+            Glyphs font=new Glyphs(sibling(file,"glyphs.qf"),new String(bytes,StandardCharsets.UTF_8));
             active=new Bridge(words,font);
             System.err.println("[QCL2-ZH] font data ready; mode="+mode);
             return true;

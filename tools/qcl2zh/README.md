@@ -48,6 +48,6 @@ python -B -X utf8 tools/check_alpha.py --classic-only
 python -B -X utf8 tools/qcl2zh/build.py --java "$env:JAVA_HOME" --ndk "$env:ANDROID_HOME/ndk/27.3.13750724" --check
 ```
 
-第一条还测量人类动作计时的连续性，并验证 174 个配置、44 个选档范围、20100227 分界、中文测宽和绘制、合成地图存取、重名与冲突保护。无网络、无游戏，也不假装是真机测试。第二条在临时目录编译并逐字节核对四架构库、Java 8 桥及 `Payload.java`。字节复核要求与打包时相同的工具链及压缩实现。要有意更新内置资源，先另存工程副本，在副本中去掉 `--check` 重建，再运行两条检查并重新构建 APK。测试类不打入 APK 或 bridge.jar。
+第一条还测量人类动作计时的连续性，并验证 174 个配置、44 个选档范围、20100227 分界、中文测宽和绘制、合成地图存取、重名与冲突保护。无网络、无游戏，也不假装是真机测试。第二条在临时目录编译并逐字节核对四架构库、Java 8 桥、随桥的文字资源（`book.tsv`、`glyphs.qf`）及 `Payload.java`。字节复核要求与打包时相同的工具链及压缩实现。要有意更新内置资源，先另存工程副本，在副本中去掉 `--check` 重建，再运行两条检查并重新构建 APK。测试类不打入 APK 或 bridge.jar。
 
 **资源来源**：`data/book.tsv` 是从旧 QCL 文本资料整理并校订的映射，`data/glyphs.qf` 由 `convert/GlyphCompiler.java` 编译原 QCL 位图字模（`glyph_sizes.bin` 和 `glyph_XX.png`）。日常构建直接使用这里的两份数据，不读取任何游戏 JAR，也不需要原来的改类工具。新增版本必须在隔离的原版样本上核对接口、原包摘要和读写行为后再加入，不能单凭日期放开。

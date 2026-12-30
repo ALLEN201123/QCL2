@@ -54,7 +54,14 @@ final class AgentFiles {
     }
     private static File install(File root,Assets assets,String key)throws IOException{
         String expected=Payload.sha(key);
-        File dir=child(root,expected), out=new File(dir,new File(key).getName());
+        return stage(child(root,expected),assets,key,expected);
+    }
+    /** Places a text asset next to the installed bridge JAR; Bridge.setup reads it from there. */
+    private static void coinstall(File dir,Assets assets,String key)throws IOException{
+        stage(dir,assets,key,Payload.sha(key));
+    }
+    private static File stage(File dir,Assets assets,String key,String expected)throws IOException{
+        File out=new File(dir,new File(key).getName());
         if(Files.isSymbolicLink(out.toPath()))throw new IOException("Unexpected link");
         if(out.isFile()&&out.length()>0&&out.length()<=LIMIT&&LegacyFont.hash(out,LIMIT).equals(expected)){
             if(out.canWrite()&&!out.setReadOnly())throw new IOException("Read only");
@@ -99,6 +106,8 @@ final class AgentFiles {
         File lib=install(root,assets,abi(arch)+"/libqcl2zh.so");
         if(!machine(lib).equals(arch))throw new IOException("Language component ABI");
         File bridge=install(root,assets,"bridge.jar");
+        coinstall(bridge.getParentFile(),assets,"book.tsv");
+        coinstall(bridge.getParentFile(),assets,"glyphs.qf");
         int mode=(motion||style==2)?8:info.mode+4*style;
         String opt="-agentpath:"+argument(lib)+"="+mode+","+info.font+","+argument(bridge);
         if(motion)return opt+",human1";

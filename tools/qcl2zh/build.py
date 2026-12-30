@@ -1,6 +1,7 @@
 """Reproducible offline build. JDK 17 and NDK r27 required. Does not read or open a game JAR.
-Domain targets: --text/--saves/--audio rebuild the shared bridge JAR and the payload table without
-the NDK, --native rebuilds the four agent libraries, --all (default) runs the full chain."""
+Domain targets: --text/--saves/--audio rebuild the shared bridge JAR, the co-located text assets
+and the payload table without the NDK, --native rebuilds the four agent libraries,
+--all (default) runs the full chain."""
 import argparse, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -70,12 +71,12 @@ def build(jdk,ndk,temp,check=False,host=None,domains=frozenset({'all'})):
         files={p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob('*.class')}
         assert 'dev/qcl2/zh/Bridge.class' in files
         assert all(n.startswith('dev/qcl2/zh/')and v[:8]==b'\xca\xfe\xba\xbe\0\0\0\x34'for n,v in files.items())
-        for name in ('book.tsv','glyphs.qf'):
-            files['dev/qcl2/zh/'+name]=(HERE/'data'/name).read_bytes()
         files['META-INF/MANIFEST.MF']=b'Manifest-Version: 1.0\r\nImplementation-Title: QCL 2 Chinese text bridge\r\nImplementation-Version: 1\r\n\r\n'
         pack(temp/'bridge.jar',files)
         write_or_check(OUT/'bridge.jar',(temp/'bridge.jar').read_bytes(),check)
-    entries=['bridge.jar']+[abi+'/libqcl2zh.so' for abi in ABIS]
+        for name in ('book.tsv','glyphs.qf'):
+            write_or_check(OUT/name,(HERE/'data'/name).read_bytes(),check)
+    entries=['bridge.jar','book.tsv','glyphs.qf']+[abi+'/libqcl2zh.so' for abi in ABIS]
     lines=['package com.qcl.launcher.localization;','','// Derived from the built-in assets by tools/qcl2zh/build.py.',
         'final class Payload {','    private Payload() {}','    static String sha(String name) {','        switch(name) {']
     for path in entries:
