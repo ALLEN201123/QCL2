@@ -93,6 +93,8 @@ public class DownloadFavoriteUI extends BaseUI {
     @Override
     public void onStart() {
         super.onStart();
+        View tab=this.activity.findViewById(R.id.start_download_favorite_ui);
+        if(tab!=null)tab.setSelected(true);
         try {
             ensureViews();
             FavoriteManager.init(this.context);
@@ -119,6 +121,8 @@ public class DownloadFavoriteUI extends BaseUI {
     @Override
     public void onStop() {
         super.onStop();
+        View tab=this.activity.findViewById(R.id.start_download_favorite_ui);
+        if(tab!=null)tab.setSelected(false);
         try {
             // ★★★ 用户实测「收藏夹像幻影，点别的页面它会从右往左消失」——
             //   根因：这里只调 `hideViewToLeft`（**带动画**），而切页是**同步**发生的：

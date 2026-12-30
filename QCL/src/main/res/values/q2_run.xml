@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_run_title">Game launch</string>
+    <string name="q2_run_checking">Checking</string>
+    <string name="q2_run_starting">Starting</string>
+    <string name="q2_run_ready">Ready</string>
+    <string name="q2_run_error">Launch failed</string>
+    <string name="q2_run_cancel">Cancel launch</string>
+    <string name="q2_run_close">Close</string>
+    <string name="q2_run_game_version">Game version</string>
+    <string name="q2_run_mod">Mods</string>
+    <string name="q2_run_java">Java runtime</string>
+    <string name="q2_run_lib">Game files &amp; assets</string>
+    <string name="q2_run_account">Account</string>
+    <string name="q2_run_launch">Start game</string>
+    <string name="q2_run_vulkan">Vulkan support</string>
+    <string name="q2_run_waiting">Waiting</string>
+    <string name="q2_run_active">Checking</string>
+    <string name="q2_run_done">Done</string>
+    <string name="q2_run_caution">Review</string>
+    <string name="q2_run_failed">Failed</string>
+    <string name="q2_run_stopped">Stopped</string>
+    <string name="q2_run_details">Details</string>
+    <string name="q2_run_retry">Check the selected version and try again.</string>
+    <string name="q2_run_server">The sign-in server is unavailable. Check your account settings.</string>
+    <string name="q2_run_incompatible">Some mods may not be compatible with QCL 2.</string>
+    <string name="q2_run_anyway">Launch anyway</string>
+    <string name="q2_run_count">%1$d / %2$d</string>
+    <string name="q2_run_skipped">Not checked</string>
+    <string name="q2_run_downloading">Downloading</string>
+    <string name="q2_glass">Liquid glass</string>
+    <string name="q2_glass_info">Blur the wallpaper behind panels. Turn off to reduce graphics work.</string>
+</resources>

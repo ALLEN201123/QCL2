@@ -1,5 +1,7 @@
 package com.qcl.launcher.launcher.tunnel;
 
+import com.qcl.launcher.utils.ProcessCompat;
+
 import android.content.Context;
 import android.util.Log;
 
@@ -79,7 +81,7 @@ public final class FrpcProcessManager {
     }
 
     public boolean isRunning() {
-        return this.running && this.process != null && this.process.isAlive();
+        return this.running && this.process != null && ProcessCompat.alive(this.process);
     }
 
     public List<String> logSnapshot() {
@@ -255,16 +257,17 @@ public final class FrpcProcessManager {
             p.destroy();
             // 最多等 3 秒
             final long deadline = System.currentTimeMillis() + 3000L;
-            while (p.isAlive() && System.currentTimeMillis() < deadline) {
+            while (ProcessCompat.alive(p) && System.currentTimeMillis() < deadline) {
                 try {
                     Thread.sleep(100L);
                 } catch (InterruptedException ignored) {
                     break;
                 }
             }
-            if (p.isAlive()) {
+            if (ProcessCompat.alive(p)) {
                 Log.w(TAG, "frpc 未在 3 秒内退出，强杀");
-                p.destroyForcibly();
+                if (android.os.Build.VERSION.SDK_INT >= 26) p.destroyForcibly();
+                else p.destroy();
             }
         } catch (Throwable t) {
             Log.w(TAG, "停止 frpc 出错: " + t);

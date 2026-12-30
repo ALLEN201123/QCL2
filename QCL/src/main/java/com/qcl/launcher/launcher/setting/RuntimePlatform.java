@@ -1,5 +1,7 @@
 package com.qcl.launcher.launcher.setting;
 
+import com.qcl.launcher.utils.ProcessCompat;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.InterruptedIOException;
@@ -12,22 +14,30 @@ final class RuntimePlatform {
     private RuntimePlatform() {}
 
     static void link(Path path, Path relative) throws IOException {
-        Files.createSymbolicLink(path,relative);
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            Files.createSymbolicLink(path,relative);
+        } else {
+            try {
+                android.system.Os.symlink(relative.toString(), path.toString());
+            } catch (android.system.ErrnoException error) {
+                throw new IOException("Cannot create runtime link", error);
+            }
+        }
     }
 
     static void unpack(File nativeDir,File pack,File output) throws IOException {
         File tool=new File(nativeDir,"libunpack200.so");
         Process p=new ProcessBuilder(tool.getAbsolutePath(),"-r",pack.getAbsolutePath(),output.getAbsolutePath())
-                .directory(nativeDir).redirectErrorStream(true)
-                .redirectOutput(ProcessBuilder.Redirect.to(new File("/dev/null"))).start();
+                .directory(nativeDir).redirectErrorStream(true).start();
         try {
-            if(!p.waitFor(120,TimeUnit.SECONDS) || p.exitValue()!=0)
+            ProcessCompat.drain(p);
+            if(!ProcessCompat.waitFor(p,120,TimeUnit.SECONDS) || p.exitValue()!=0)
                 throw new IOException("Could not unpack "+pack.getName());
         } catch(InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new InterruptedIOException();
         } finally {
-            if(p.isAlive())p.destroy();
+            if(ProcessCompat.alive(p))p.destroy();
         }
     }
 }

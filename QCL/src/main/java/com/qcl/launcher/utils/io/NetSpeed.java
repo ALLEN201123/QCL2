@@ -10,8 +10,10 @@ public class NetSpeed {
 
     public String getNetSpeed(int i) {
         long totalRxBytes = getTotalRxBytes(i);
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = ((totalRxBytes - this.lastTotalRxBytes) * 1000) / (currentTimeMillis - this.lastTimeStamp);
+        long currentTimeMillis = android.os.SystemClock.elapsedRealtime();
+        long elapsed = currentTimeMillis - this.lastTimeStamp;
+        long j = this.lastTimeStamp == 0 || elapsed <= 0 ? 0
+                : Math.max(0L, totalRxBytes - this.lastTotalRxBytes) * 1000L / elapsed;
         this.lastTimeStamp = currentTimeMillis;
         this.lastTotalRxBytes = totalRxBytes;
         if (j < 1024) {
@@ -24,9 +26,6 @@ public class NetSpeed {
     }
 
     public long getTotalRxBytes(int i) {
-        if (TrafficStats.getUidRxBytes(i) == -1) {
-            return 0L;
-        }
-        return TrafficStats.getTotalRxBytes();
+        return Math.max(0L, TrafficStats.getUidRxBytes(i));
     }
 }

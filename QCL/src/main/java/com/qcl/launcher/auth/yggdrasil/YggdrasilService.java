@@ -22,7 +22,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.OpenOption;
 import java.nio.file.Path;
-import java.util.Base64;
+import android.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -144,7 +144,7 @@ public class YggdrasilService {
         String str = completeGameProfile.getProperties().get("textures");
         if (str != null) {
             try {
-                return Optional.ofNullable(((TextureResponse) fromJson(new String(Base64.getDecoder().decode(str), StandardCharsets.UTF_8), TextureResponse.class)).textures);
+                return Optional.ofNullable(((TextureResponse) fromJson(new String(Base64.decode(str, Base64.NO_WRAP), StandardCharsets.UTF_8), TextureResponse.class)).textures);
             } catch (IllegalArgumentException e) {
                 throw new ServerResponseMalformedException(e);
             }

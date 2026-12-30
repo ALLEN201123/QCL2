@@ -86,15 +86,20 @@ final class AgentFiles {
         return value;
     }
     static synchronized String option(File root,Assets assets,String arch,LegacyFont info,int style,File session)throws IOException{
+        return option(root,assets,arch,info,style,session,false);
+    }
+    static synchronized String option(File root,Assets assets,String arch,LegacyFont info,int style,File session,boolean audio)throws IOException{
         if(style<0||style>2||info==null||info.mode<0||info.mode>3||(session!=null&&!info.worlds()))
             throw new IOException("Profile");
-        if(style==2&&session==null)return "";
+        if(audio&&(info.audioPlan<1||info.audioPlan>36))throw new IOException("Audio profile");
+        if(style==2&&session==null&&!audio)return "";
         argument(root);
         File lib=install(root,assets,abi(arch)+"/libqcl2zh.so");
         if(!machine(lib).equals(arch))throw new IOException("Language component ABI");
         File bridge=install(root,assets,"bridge.jar");
         int mode=style==2?8:info.mode+4*style;
         String opt="-agentpath:"+argument(lib)+"="+mode+","+info.font+","+argument(bridge);
+        if(audio)opt+=",audio"+info.audioPlan;
         if(session!=null){
             if(!session.isDirectory()||Files.isSymbolicLink(session.toPath())||
                 !session.getCanonicalFile().toPath().startsWith(root.getCanonicalFile().toPath()))throw new IOException("Private session");

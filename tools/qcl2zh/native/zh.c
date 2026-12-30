@@ -12,7 +12,7 @@
 static char target[192], jar[1024], menu[192], save[192], directory[1024];
 static int mode;
 static jclass bridge;
-static jmethodID measure, paint, widthEntry, drawEntry;
+static jmethodID measure, resolve, paint, widthEntry, drawEntry;
 static jclass pinned, menuClass;
 static jmethodID listEntry, frameEntry, saveFrame, frame;
 static jclass saveClass,pauseClass;
@@ -52,6 +52,9 @@ static const char *pathpart(const char *p,char *out) {
     out[n]=0;
     return n>0?p:NULL;
 }
+static int failed(JNIEnv *env);
+static void drop(jvmtiEnv *ti,void *v);
+#include "audio.h"
 static int parse(const char *s) {
     if (!s || s[0]<'0' || s[0]>'8' || s[1]!=',') return 0;
     mode=s[0]-'0';
@@ -62,7 +65,8 @@ static int parse(const char *s) {
     size_t n=0;
     while(jar[n]) ++n;
     if (n<5 || !same(jar+n-4,".jar"))return 0;
-    if (!*s) return mode<8;
+    if (!parseAudio(&s)) return 0;
+    if (!*s) return mode<8 || audioId;
     s=namepart(s+1,menu);
     if (!s) return 0;
     s=namepart(s,save);
@@ -85,17 +89,25 @@ static void drop(jvmtiEnv *ti,void *v) {
     if (v) (*ti)->Deallocate(ti,(unsigned char *)v);
 }
 static void JNICALL entry(jvmtiEnv *ti,JNIEnv *env,jthread thread,jmethodID fn,jlocation loc) {
-    if ((loc && fn!=pauseEntry) || !bridge || (*env)->ExceptionCheck(env)) return;
+    if (!bridge || (*env)->ExceptionCheck(env)) return;
+    if (fn==musicEntry) { guardMusic(ti,env,thread,loc);return; }
+    if (loc && fn!=pauseEntry) return;
     if (fn==listEntry) {
         (*ti)->ForceEarlyReturnVoid(ti,thread);
         return;
     }
-    if (fn!=widthEntry && fn!=drawEntry && fn!=frameEntry && fn!=saveFrame && fn!=pauseEntry) return;
+    if (fn!=widthEntry && fn!=drawEntry && fn!=frameEntry && fn!=saveFrame && fn!=pauseEntry && fn!=resourceEntry) return;
     void *active=NULL;
     if ((*ti)->GetThreadLocalStorage(ti,thread,&active) || active) return;
     if ((*ti)->SetThreadLocalStorage(ti,thread,&occupied)) return;
-    jobject self=NULL,text=NULL;
+    jobject self=NULL,text=NULL,translated=NULL;
     jint handled=-1;
+    if (fn==resourceEntry) {
+        if ((*ti)->GetLocalObject(ti,thread,0,0,&self) || !self) goto cleanup;
+        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridge,registerAudio,self,(jint)audioId);
+        if (!failed(env) && ok) handled=0;
+        goto cleanup;
+    }
     if (fn==pauseEntry) {
         if (!pause24 || (*ti)->GetLocalObject(ti,thread,0,0,&self) || !self) goto cleanup;
         if (!menuClass || !saveSeen) {
@@ -120,16 +132,21 @@ static void JNICALL entry(jvmtiEnv *ti,JNIEnv *env,jthread thread,jmethodID fn,j
         jint value=(*env)->CallStaticIntMethod(env,bridge,measure,text);
         if (!failed(env) && value>=0) handled=value;
     } else {
+        // Ordinary HUD counters and debug rows need no drawing arguments. On HotSpot
+        // accessing each local from a breakpoint can require an additional VM operation.
+        translated=(*env)->CallStaticObjectMethod(env,bridge,resolve,text);
+        if (failed(env) || !translated) goto cleanup;
         jint x=0,y=0,color=0,shade=0;
         if ((*ti)->GetLocalObject(ti,thread,0,0,&self) || !self ||
             (*ti)->GetLocalInt(ti,thread,0,2,&x) ||
             (*ti)->GetLocalInt(ti,thread,0,3,&y) ||
             (*ti)->GetLocalInt(ti,thread,0,4,&color) ||
             (*ti)->GetLocalInt(ti,thread,0,5,&shade)) goto cleanup;
-        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridge,paint,self,text,x,y,color,shade!=0);
+        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridge,paint,self,translated,x,y,color,shade!=0);
         if (!failed(env) && ok) handled=0;
     }
 cleanup:
+    if (translated) (*env)->DeleteLocalRef(env,translated);
     if (text) (*env)->DeleteLocalRef(env,text);
     if (self) (*env)->DeleteLocalRef(env,self);
     (*ti)->SetThreadLocalStorage(ti,thread,NULL);
@@ -145,11 +162,17 @@ static void JNICALL ready(jvmtiEnv *ti,JNIEnv *env,jthread thread,jclass type) {
     int isMenu=menuEnabled && same(menu,signature);
     int isSave=menuEnabled && same(save,signature);
     int isPause=menuEnabled && local24 && same(signature,"Lcom/mojang/minecraft/c/m;");
-    int match=isPause || isMenu || isSave || (textEnabled && same(target,signature));
+    int isResource=audioId && same(signature,audioPlans[audioId].signature);
+    int isMusic=audioId && audioPlans[audioId].guard && same(signature,"Lnet/minecraft/client/e/c;");
+    int match=isResource || isMusic || isPause || isMenu || isSave || (textEnabled && same(target,signature));
     drop(ti,signature);
     if (!match || (*ti)->RawMonitorEnter(ti,lock)) return;
     jint count=0;
     jmethodID *ids=NULL,one=NULL,two=NULL;
+    if (isResource || isMusic) {
+        installAudio(ti,env,type,isMusic);
+        goto done;
+    }
     jclass *hold=isMenu?&menuClass:&pinned;
     jmethodID *first=isMenu?&listEntry:&widthEntry;
     jmethodID *second=isMenu?&frameEntry:&drawEntry;
@@ -210,7 +233,7 @@ undo:
     (*env)->DeleteGlobalRef(env,*hold);
     *hold=NULL; *first=NULL; *second=NULL;
 done:
-    if ((!textEnabled || pinned) && (!menuEnabled || (menuClass && saveSeen && (!local24 || pauseEntry))))
+    if (audioReady() && (!textEnabled || pinned) && (!menuEnabled || (menuClass && saveSeen && (!local24 || pauseEntry))))
         (*ti)->SetEventNotificationMode(ti,JVMTI_DISABLE,JVMTI_EVENT_CLASS_PREPARE,NULL);
     drop(ti,ids);
     (*ti)->RawMonitorExit(ti,lock);
@@ -242,7 +265,9 @@ static void JNICALL start(jvmtiEnv *ti, JNIEnv *env,jthread thread) {
     if (failed(env) || !setup) return;
     measure=(*env)->GetStaticMethodID(env,type,"measure","(Ljava/lang/String;)I");
     if (failed(env) || !measure) return;
-    paint=(*env)->GetStaticMethodID(env,type,"paint","(Ljava/lang/Object;Ljava/lang/String;IIIZ)Z");
+    resolve=(*env)->GetStaticMethodID(env,type,"resolve","(Ljava/lang/String;)Ljava/lang/String;");
+    if (failed(env) || !resolve) return;
+    paint=(*env)->GetStaticMethodID(env,type,"paintResolved","(Ljava/lang/Object;Ljava/lang/String;IIIZ)Z");
     if (failed(env) || !paint) return;
     jstring path=(*env)->NewStringUTF(env,jar);
     if (failed(env) || !path) return;
@@ -251,7 +276,11 @@ static void JNICALL start(jvmtiEnv *ti, JNIEnv *env,jthread thread) {
         textEnabled=!failed(env) && ok;
     }
     menuEnabled=menu[0] && startMenu(env,type);
-    if (!textEnabled && !menuEnabled) return;
+    if (audioId) {
+        registerAudio=(*env)->GetStaticMethodID(env,type,"resources","(Ljava/lang/Object;I)Z");
+        if (failed(env) || !registerAudio) audioId=0;
+    }
+    if (!textEnabled && !menuEnabled && !audioId) return;
     bridge=(jclass)(*env)->NewGlobalRef(env,type);
     if (failed(env) || !bridge) return;
     if ((*ti)->SetEventNotificationMode(ti,JVMTI_ENABLE,JVMTI_EVENT_BREAKPOINT,NULL)) return;

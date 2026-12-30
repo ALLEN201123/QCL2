@@ -15,7 +15,13 @@ public class CustomAnimationUtils {
         boolean entering = view.getVisibility() != View.VISIBLE;
         view.clearAnimation();
         view.setVisibility(View.VISIBLE);
-        if (!entering || !animate || !ValueAnimator.areAnimatorsEnabled()) return;
+        if (!entering || !animate) return;
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            if (!ValueAnimator.areAnimatorsEnabled()) return;
+        } else if (android.provider.Settings.Global.getFloat(view.getContext().getContentResolver(),
+                android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f) {
+            return;
+        }
         float distance = (fromLeft ? -8 : 8) * view.getResources().getDisplayMetrics().density;
         AnimationSet motion = new AnimationSet(true);
         motion.addAnimation(new AlphaAnimation(.74f, 1f));

@@ -142,6 +142,25 @@ public class InstallGameUI extends BaseUI implements View.OnClickListener, TextW
     private LinearLayout selectQuiltVersion;
     public VersionManifest.Version version;
 
+    /** Reset only on a new version choice, never when returning from a loader picker. */
+    public void beginVersion(VersionManifest.Version selected) {
+        name=selected.id;
+        version=selected;
+        fabricVersion=null;
+        fabricAPIVersion=null;
+        forgeVersion=null;
+        neoForgeVersion=null;
+        optifineVersion=null;
+        liteLoaderVersion=null;
+        quiltVersion=null;
+        quiltAPIVersion=null;
+        cleanroomVersion=null;
+        legacyFabricVersion=null;
+        legacyFabricAPIVersion=null;
+        installModLoader=false;
+        installBabric=false;
+    }
+
     @Override // android.text.TextWatcher
     public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }

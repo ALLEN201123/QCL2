@@ -335,7 +335,7 @@ public class DownloadModUI extends BaseUI implements View.OnClickListener, Adapt
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadModUI, this.activity, this.context, false);
-        this.activity.uiManager.downloadUI.startDownloadModUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        this.activity.uiManager.downloadUI.startDownloadModUI.setSelected(true);
         init();
     }
 
@@ -344,7 +344,7 @@ public class DownloadModUI extends BaseUI implements View.OnClickListener, Adapt
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadModUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadModUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.downloadUI.startDownloadModUI.setSelected(false);
         }
     }
 

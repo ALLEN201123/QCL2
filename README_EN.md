@@ -10,6 +10,12 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 >
 > [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
+## Alpha 1.0.1 · Source candidate
+
+The code here is version 2; downloads below still refer to the published 1.0.0 build. Changes cover local audio registration, Indev exceptions when a track is missing, dark-mode readability, the multiplayer sidebar and launch checks. Liquid glass is opt-in under Settings → Appearance. Turning it off restores the regular panels.
+
+Only the **32-bit x86 APK** targets Android 7.0 (API 24) and up. It selects Holy GL4ES on Android 7.0/7.1. ARMv7, ARM64, x86_64 and Universal still need Android 8.0. Installability does not imply support for every GPU or game version. [Build and test scope](docs/qcl2/BUILD.md)
+
 ## Alpha 1.0.0 · Public preview
 
 **Sign-in status:** The App ID has been submitted for review. Approval is not confirmed. This build has no approved Microsoft client ID built in and still has an offline launch path that does not verify game ownership. **A local account is not proof of ownership.** Please limit testing to the launcher UI, runtimes, copies of your worlds and update checks.

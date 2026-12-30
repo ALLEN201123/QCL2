@@ -17,242 +17,269 @@
     <!-- ★★★ 1.5.0：加半透明底板（qcl_nav_panel_bg，昼夜成对翻转）。
          原先是全透明 → 日间模式下「深色图标 + 深色文字」直接浮在明亮的白天壁纸上，
          基本看不清（用户实测指出）。现在日间是浅灰板、夜间是深色板。 -->
-    <LinearLayout
+    <ScrollView
         android:id="@+id/mp_left"
         android:background="@drawable/qcl_nav_panel_card"
         android:paddingTop="6dp"
         android:paddingBottom="6dp"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:orientation="vertical"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="vertical"
+        android:fadeScrollbars="false"
+        android:scrollbarStyle="insideOverlay"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintWidth_percent="0.3">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:singleLine="true"
-            android:text="@string/terracotta"
-            android:textColor="@color/colorPureBlack"
-            android:textSize="@dimen/text_size_middle"/>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginEnd="10dp"
-            android:background="@color/colorGray"/>
-
-        <!-- 关于 Terracotta（主设置面板） -->
         <LinearLayout
-            android:id="@+id/about_terracotta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/qcl_button_gray"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="horizontal"
-            android:padding="10dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:background="@drawable/ic_outline_settings_black"/>
-
+            android:orientation="vertical"
+            android:paddingBottom="6dp">
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="10dp"
-                android:singleLine="true"
-                android:text="@string/terracotta_terracotta"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="10dp"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:text="@string/terracotta"
                 android:textColor="@color/colorPureBlack"
                 android:textSize="@dimen/text_size_middle"/>
 
-        </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@color/colorGray"/>
 
-        <!-- ★★★ 1.6.6：**服务器（开服）入口** —— 从左侧导航栏挪到这里。
-             原因：左侧栏已经有 11 个按钮，塞不下第 12 个（用户明确要求挪走）。
-             放在「联机」页里语义也最顺：联机是「和朋友一起玩」，
-             自己开服是这个链条的另一端。
-
-             ★ 样式完全照下面的「房主教程」卡片，视觉上属于同一组。 -->
-        <LinearLayout
-            android:id="@+id/open_server_ui"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/qcl_button_gray"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="horizontal"
-            android:padding="10dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:background="@drawable/ic_baseline_server_black"/>
-
+            <!-- 关于 Terracotta（主设置面板） -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:id="@+id/about_terracotta"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_gravity="center"
-                android:layout_marginStart="10dp"
-                android:orientation="vertical">
+                android:layout_marginTop="10dp"
+                android:background="@drawable/qcl_button_gray"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:minHeight="44dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp"
+                android:paddingTop="7dp" android:paddingBottom="7dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/ic_outline_settings_black"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:singleLine="true"
-                    android:text="@string/server_ui_entry_title"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="6dp"
+                    android:maxLines="2"
+                android:ellipsize="end"
+                    android:text="@string/terracotta_terracotta"
                     android:textColor="@color/colorPureBlack"
                     android:textSize="@dimen/text_size_middle"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
+            </LinearLayout>
+
+            <!-- ★★★ 1.6.6：**服务器（开服）入口** —— 从左侧导航栏挪到这里。
+                 原因：左侧栏已经有 11 个按钮，塞不下第 12 个（用户明确要求挪走）。
+                 放在「联机」页里语义也最顺：联机是「和朋友一起玩」，
+                 自己开服是这个链条的另一端。
+
+                 ★ 样式完全照下面的「房主教程」卡片，视觉上属于同一组。 -->
+            <LinearLayout
+                android:id="@+id/open_server_ui"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/qcl_button_gray"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:minHeight="44dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp"
+                android:paddingTop="7dp" android:paddingBottom="7dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/ic_baseline_server_black"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:singleLine="true"
-                    android:text="@string/server_ui_entry_desc"
-                    android:textColor="@color/qcl_detail"
-                    android:textSize="@dimen/text_size_small"/>
+                    android:layout_weight="1"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="2"
+                android:ellipsize="end"
+                        android:text="@string/server_ui_entry_title"
+                        android:textColor="@color/colorPureBlack"
+                        android:textSize="@dimen/text_size_middle"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:maxLines="2"
+                android:ellipsize="end"
+                        android:text="@string/server_ui_entry_desc"
+                        android:textColor="@color/qcl_detail"
+                        android:textSize="@dimen/text_size_small"/>
+
+                </LinearLayout>
 
             </LinearLayout>
 
-        </LinearLayout>
-
-        <!-- 房主教程 -->
-        <LinearLayout
-            android:id="@+id/host_tutorial"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/qcl_button_gray"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="horizontal"
-            android:padding="10dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:background="@drawable/ic_baseline_server_black"/>
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- 房主教程 -->
+            <LinearLayout
+                android:id="@+id/host_tutorial"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="10dp"
-                android:singleLine="true"
-                android:text="@string/terracotta_tutorial_host_btn"
-                android:textColor="@color/colorPureBlack"
-                android:textSize="@dimen/text_size_middle"/>
+                android:background="@drawable/qcl_button_gray"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:minHeight="44dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp"
+                android:paddingTop="7dp" android:paddingBottom="7dp">
 
-        </LinearLayout>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/ic_baseline_server_black"/>
 
-        <!-- 房客教程 -->
-        <LinearLayout
-            android:id="@+id/guest_tutorial"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/qcl_button_gray"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="horizontal"
-            android:padding="10dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="6dp"
+                    android:maxLines="2"
+                android:ellipsize="end"
+                    android:text="@string/terracotta_tutorial_host_btn"
+                    android:textColor="@color/colorPureBlack"
+                    android:textSize="@dimen/text_size_middle"/>
 
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:background="@drawable/ic_baseline_person_black"/>
+            </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- 房客教程 -->
+            <LinearLayout
+                android:id="@+id/guest_tutorial"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="10dp"
-                android:singleLine="true"
-                android:text="@string/terracotta_tutorial_guest_btn"
-                android:textColor="@color/colorPureBlack"
-                android:textSize="@dimen/text_size_middle"/>
+                android:background="@drawable/qcl_button_gray"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:minHeight="44dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp"
+                android:paddingTop="7dp" android:paddingBottom="7dp">
 
-        </LinearLayout>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/ic_baseline_person_black"/>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="6dp"
+                    android:maxLines="2"
+                android:ellipsize="end"
+                    android:text="@string/terracotta_tutorial_guest_btn"
+                    android:textColor="@color/colorPureBlack"
+                    android:textSize="@dimen/text_size_middle"/>
 
-        <!-- 填写反馈表 -->
-        <LinearLayout
-            android:id="@+id/terracotta_feedback"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/qcl_button_gray"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="horizontal"
-            android:padding="10dp">
+            </LinearLayout>
 
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:background="@drawable/ic_outline_feedback_black"/>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_weight="1"/>
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- 填写反馈表 -->
+            <LinearLayout
+                android:id="@+id/terracotta_feedback"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="10dp"
-                android:singleLine="true"
-                android:text="@string/terracotta_feedback_title"
-                android:textColor="@color/colorPureBlack"
-                android:textSize="@dimen/text_size_middle"/>
+                android:background="@drawable/qcl_button_gray"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:minHeight="44dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp"
+                android:paddingTop="7dp" android:paddingBottom="7dp">
 
-        </LinearLayout>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/ic_outline_feedback_black"/>
 
-        <!-- 关于 EasyTier -->
-        <LinearLayout
-            android:id="@+id/about_easytier"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/qcl_button_gray"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="horizontal"
-            android:padding="10dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="6dp"
+                    android:maxLines="2"
+                android:ellipsize="end"
+                    android:text="@string/terracotta_feedback_title"
+                    android:textColor="@color/colorPureBlack"
+                    android:textSize="@dimen/text_size_middle"/>
 
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:background="@drawable/ic_baseline_earth_black"/>
+            </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- 关于 EasyTier -->
+            <LinearLayout
+                android:id="@+id/about_easytier"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="10dp"
-                android:singleLine="true"
-                android:text="@string/terracotta_easytier"
-                android:textColor="@color/colorPureBlack"
-                android:textSize="@dimen/text_size_middle"/>
+                android:background="@drawable/qcl_button_gray"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:minHeight="44dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp"
+                android:paddingTop="7dp" android:paddingBottom="7dp">
 
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/ic_baseline_earth_black"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="6dp"
+                    android:maxLines="2"
+                android:ellipsize="end"
+                    android:text="@string/terracotta_easytier"
+                    android:textColor="@color/colorPureBlack"
+                    android:textSize="@dimen/text_size_middle"/>
+
+            </LinearLayout>
         </LinearLayout>
+    </ScrollView>
 
-    </LinearLayout>
-
-    <!-- ==================== 右侧：主设置面板 ==================== -->
     <ScrollView
         android:id="@+id/multiplayer_layout_settings"
         android:layout_width="0dp"

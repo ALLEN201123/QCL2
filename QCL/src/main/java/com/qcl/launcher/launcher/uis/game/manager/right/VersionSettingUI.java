@@ -631,22 +631,7 @@ SeekBar.OnSeekBarChangeListener {
             this.icon.setBackground(this.context.getDrawable(li != null ? li : fallbackIcon));
         }
         PrivateGameSetting setting = this.privateGameSetting == null ? this.activity.privateGameSetting : this.privateGameSetting;
-        // ★ 1.2.3：远古版本自动预填 JVM 参数到「版本设置 → Java/虚拟机」框里（玩家可随意改）。
-        //   只在这个版本自己的配置（qcl.cfg）里改，不动全局。
-        try {
-            if (isAncientVersion(versionName) && this.privateGameSetting != null
-                    && !this.privateGameSetting.legacyJvmArgsFilled
-                    && (this.privateGameSetting.extraJavaFlags == null
-                        || this.privateGameSetting.extraJavaFlags.isEmpty())) {
-                this.privateGameSetting.extraJavaFlags = "-Dhttp.proxyHost=betacraft.uk -Djava.util.Arrays.useLegacyMergeSort=true";
-                // ★ 只填一次：标记写进 qcl.cfg，之后玩家手动删掉也不会再自动补回来
-                this.privateGameSetting.legacyJvmArgsFilled = true;
-                GsonUtils.savePrivateGameSetting(this.privateGameSetting,
-                        this.activity.launcherSetting.gameFileDirectory + "/versions/"
-                                + this.versionName + "/qcl.cfg");
-            }
-        } catch (Throwable ignored) {
-        }
+        // Launch-only defaults depend on the recognized client. Merely opening this page must not save qcl.cfg.
         this.checkAutoRam.setChecked(setting.ramSetting.autoRam);
         this.ramProgressBar.setProgress(MemoryUtils.getTotalDeviceMemory(this.context) - MemoryUtils.getFreeDeviceMemory(this.context));
         this.ramSeekBar.setProgress(setting.ramSetting.minRam);
@@ -680,7 +665,7 @@ SeekBar.OnSeekBarChangeListener {
             this.editJVMArgs.setHint(R.string.game_setting_ui_jvm_setting_arg_hint);
             if (isAncientVersion(this.versionName)
                     && (setting.extraJavaFlags == null || setting.extraJavaFlags.trim().isEmpty())) {
-                this.editJVMArgs.setHint("已自动注入远古版本兼容参数：-Dhttp.proxyHost=betacraft.uk -Djava.util.Arrays.useLegacyMergeSort=true");
+                this.editJVMArgs.setHint(R.string.q2_legacy_args_hint);
             }
         } catch (Throwable ignored) {
         }

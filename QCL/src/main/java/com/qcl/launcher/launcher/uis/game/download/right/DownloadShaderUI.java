@@ -263,7 +263,7 @@ public class DownloadShaderUI extends BaseUI implements View.OnClickListener, Ad
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadResourcePackUI, this.activity, this.context, false);
-        this.activity.uiManager.downloadUI.startDownloadShaderUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        this.activity.uiManager.downloadUI.startDownloadShaderUI.setSelected(true);
         init();
     }
 
@@ -272,7 +272,7 @@ public class DownloadShaderUI extends BaseUI implements View.OnClickListener, Ad
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadResourcePackUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadShaderUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.downloadUI.startDownloadShaderUI.setSelected(false);
         }
     }
 

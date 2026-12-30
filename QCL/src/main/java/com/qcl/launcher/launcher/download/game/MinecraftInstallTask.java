@@ -8,7 +8,7 @@ import com.qcl.launcher.launcher.MainActivity;
 import com.qcl.launcher.launcher.game.Argument;
 import com.qcl.launcher.launcher.game.Artifact;
 import com.qcl.launcher.launcher.game.AssetIndex;
-import com.qcl.launcher.launcher.game.AssetObject;
+import com.qcl.launcher.launcher.launch.check.AssetFiles;
 import com.qcl.launcher.launcher.game.Library;
 import com.qcl.launcher.launcher.game.RuledArgument;
 import com.qcl.launcher.launcher.game.Version;
@@ -25,7 +25,6 @@ import java.util.ArrayList;
 
 public class MinecraftInstallTask extends AsyncTask<VersionManifest.Version,Integer, Version> {
 
-    private static final java.util.regex.Pattern OBJECT_HASH=java.util.regex.Pattern.compile("[0-9a-fA-F]{40}");
     private MainActivity activity;
     private String name;
     private DownloadTaskListAdapter adapter;
@@ -119,28 +118,13 @@ public class MinecraftInstallTask extends AsyncTask<VersionManifest.Version,Inte
             return null;
         }
 
-        String assetIndexUrl = DownloadUrlSource.replaceSubUrl(rawPatch.getAssetIndex().getUrl(),
-                DownloadUrlSource.getSource(activity.launcherSetting.downloadUrlSource), DownloadUrlSource.ASSETS_INDEX_JSON);
-        String assetIndexJson = null;
-        try {
-            assetIndexJson = readMetadata(assetIndexUrl, rawPatch.getAssetIndex().getUrl());
-        } catch (IOException e) {
-            e.printStackTrace();
-            if (!isCancelled()) callback.onFailed(e);
-            cancel(true);
-            return null;
-        }
-        AssetIndex assetIndex;
-        try {
-            assetIndex = gson.fromJson(assetIndexJson, AssetIndex.class);
-            if (assetIndex == null || assetIndex.getObjects() == null) {
-                throw new IllegalArgumentException("Missing Minecraft asset index");
-            }
-        } catch (RuntimeException invalidMetadata) {
-            if (!isCancelled()) callback.onFailed(invalidMetadata);
-            cancel(true);
-            return null;
-        }
+        // Resolve the verified index once. Do not enqueue a second copy of the index.
+        String assetRoot = activity.launcherSetting.gameFileDirectory;
+        int assetSource = DownloadUrlSource.getSource(activity.launcherSetting.downloadUrlSource);
+        AssetIndex assetIndex = AssetFiles.resolve(assetRoot, rawPatch.getAssetIndex(), assetSource,
+                gson, this::isCancelled);
+        ArrayList<DownloadTaskListBean> assetsList = AssetFiles.missing(assetRoot, assetIndex, assetSource,
+                this::isCancelled);
 
         ArrayList<DownloadTaskListBean> libList = new ArrayList<>();
         libList.add(new DownloadTaskListBean(name + ".jar",
@@ -156,24 +140,6 @@ public class MinecraftInstallTask extends AsyncTask<VersionManifest.Version,Inte
                         library.getDownload().getSha1()).withFallback(library.getDownload().getUrl());
                 libList.add(bean);
             }
-        }
-
-        ArrayList<DownloadTaskListBean> assetsList = new ArrayList<>();
-        assetsList.add(new DownloadTaskListBean(rawPatch.getAssetIndex().id + ".json",
-                assetIndexUrl,
-                InstallPaths.file(activity.launcherSetting.gameFileDirectory,"assets","indexes/"+rawPatch.getAssetIndex().id+".json"),
-                rawPatch.getAssetIndex().getSha1()).withFallback(rawPatch.getAssetIndex().getUrl()));
-        for (AssetObject object : assetIndex.getObjects().values()){
-            if(isCancelled())return null;
-            if(object==null || object.getHash()==null || !OBJECT_HASH.matcher(object.getHash()).matches())
-                throw new IOException("Invalid game asset hash");
-            DownloadTaskListBean bean = new DownloadTaskListBean(object.getHash(),
-                    DownloadUrlSource.getSubUrl(DownloadUrlSource.getSource(activity.launcherSetting.downloadUrlSource),DownloadUrlSource.ASSETS_OBJ) + "/" + object.getLocation(),
-                    activity.launcherSetting.gameFileDirectory + "/assets/objects/" + object.getLocation(),
-                    object.getHash()).withFallback(DownloadUrlSource.getSubUrl(
-                            DownloadUrlSource.DOWNLOAD_URL_SOURCE_OFFICIAL, DownloadUrlSource.ASSETS_OBJ)
-                            + "/" + object.getLocation());
-            assetsList.add(bean);
         }
 
         int maxDownloadTask = activity.launcherSetting.maxDownloadTask;

@@ -6,6 +6,8 @@ HERE=Path(__file__).resolve().parent
 JAVA=HERE.parent/'QCL/src/main/java/com/qcl/launcher'
 GSON='4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593'
 TESTS={
+    'utils.ProcessCompatTest':['utils/ProcessCompat'],
+    'launcher.launch.check.LegacyAssetsTest':['launcher/launch/check/LegacyAssets'],
     'launcher.q2.LibraryTest':['launcher/q2/LibraryTransfer','launcher/q2/StorageLens','launcher/download/game/VersionKind'],
     'launcher.download.game.CatalogTest':['launcher/download/game/VersionCatalog','launcher/download/game/VersionManifest','launcher/download/game/VersionKind'],
     'update.UpdateTest':['update/UpdateJSON','update/LauncherVersion'],

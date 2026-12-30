@@ -73,8 +73,8 @@ public enum OperatingSystem {
                 for (String line : Files.readAllLines(Paths.get("/proc/meminfo", new String[0]))) {
                     Matcher matcher = MEMINFO_PATTERN.matcher(line);
                     if (!matcher.find()) continue;
-                    String key = matcher.group("key");
-                    String value = matcher.group("value");
+                    String key = matcher.group(1);
+                    String value = matcher.group(2);
                     if ("MemAvailable".equals(key)) {
                         available = Long.parseLong(value) * 1024L;
                     }
@@ -157,7 +157,7 @@ public enum OperatingSystem {
         PATH_SEPARATOR = File.pathSeparator;
         FILE_SEPARATOR = File.separator;
         LINE_SEPARATOR = System.lineSeparator();
-        MEMINFO_PATTERN = Pattern.compile("^(?<key>.*?):\\s+(?<value>\\d+) kB?$");
+        MEMINFO_PATTERN = Pattern.compile("^(.*?):\\s+(\\d+) kB?$");
         String nativeEncoding = System.getProperty("native.encoding", System.getProperty("sun.jnu.encoding"));
         Charset nativeCharset = Charset.defaultCharset();
         if (nativeEncoding != null) {
@@ -176,10 +176,10 @@ public enum OperatingSystem {
             try {
                 Process process = Runtime.getRuntime().exec(new String[]{"cmd", "ver"});
                 try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), NATIVE_CHARSET));){
-                    Matcher matcher = Pattern.compile("(?<version>[0-9]+\\.[0-9]+\\.(?<build>[0-9]+)(\\.[0-9]+)?)]$").matcher(reader.readLine().trim());
+                    Matcher matcher = Pattern.compile("([0-9]+\\.[0-9]+\\.([0-9]+)(\\.[0-9]+)?)]$").matcher(reader.readLine().trim());
                     if (matcher.find()) {
-                        versionNumber = matcher.group("version");
-                        buildNumber = Integer.parseInt(matcher.group("build"));
+                        versionNumber = matcher.group(1);
+                        buildNumber = Integer.parseInt(matcher.group(2));
                     }
                 }
                 process.destroy();

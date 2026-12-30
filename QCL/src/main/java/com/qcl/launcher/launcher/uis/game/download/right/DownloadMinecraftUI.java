@@ -100,10 +100,9 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
         }
         if (this.clearVersionSearch != null) {
             this.clearVersionSearch.setOnClickListener(v -> {
-                if (this.editVersionSearch != null) {
-                    this.editVersionSearch.setText("");
+                if (this.editVersionSearch != null && this.editVersionSearch.length()!=0) {
+                    this.editVersionSearch.setText(""); // The watcher refreshes the list once.
                 }
-                refresh();
             });
         }
     }
@@ -113,7 +112,7 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadMinecraftUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadGameUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.downloadUI.startDownloadGameUI.setSelected(true);
         }
         if (this.allList.isEmpty()) {
             init();
@@ -127,7 +126,7 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadMinecraftUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadGameUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.downloadUI.startDownloadGameUI.setSelected(false);
         }
     }
 
@@ -268,16 +267,18 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
                 if (!kw.isEmpty()) {
                     String id = next.id == null ? "" : next.id.toLowerCase(java.util.Locale.ROOT);
                     String type = category.toLowerCase(java.util.Locale.ROOT);
-                    boolean hit = id.contains(kw) || type.contains(kw);
+                    CheckBox categoryBox=april?checkApril:release?checkRelease:snapshotLike?checkSnapshot:checkOld;
+                    boolean hit = id.contains(kw) || type.contains(kw) ||
+                            categoryBox.getText().toString().toLowerCase(java.util.Locale.ROOT).contains(kw);
                     if (!hit) {
-                        if (april && ("愚人节".contains(kw) || "april".contains(kw))) {
+                        if (april && ("愚人节版".contains(kw) || "april".contains(kw))) {
                             hit = true;
-                        } else if (release && ("正式".contains(kw) || "release".contains(kw))) {
+                        } else if (release && ("正式版".contains(kw) || "release".contains(kw))) {
                             hit = true;
-                        } else if (snapshotLike && ("快照".contains(kw) || "snapshot".contains(kw))) {
+                        } else if (snapshotLike && ("快照版".contains(kw) || "snapshot".contains(kw))) {
                             hit = true;
                         } else if (!release && !snapshotLike && !april
-                                && ("远古".contains(kw) || "old".contains(kw))) {
+                                && ("远古版".contains(kw) || "old".contains(kw))) {
                             hit = true;
                         }
                     }
@@ -288,7 +289,12 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
                 arrayList.add(next);
             }
         }
-        this.mcList.setAdapter((ListAdapter) new DownloadGameListAdapter(this.context, this.activity, arrayList));
+        if (this.mcList.getAdapter() instanceof DownloadGameListAdapter) {
+            ((DownloadGameListAdapter)this.mcList.getAdapter()).replaceVersions(arrayList);
+            this.mcList.setSelection(0);
+        } else {
+            this.mcList.setAdapter(new DownloadGameListAdapter(this.context,this.activity,arrayList));
+        }
     }
 
     @Override // android.view.View.OnClickListener
@@ -302,7 +308,7 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
 
     @Override // com.qcl.launcher.launcher.uis.tools.BaseUI, com.qcl.launcher.launcher.uis.tools.UILifecycleCallbacks
     public void onLoaded() {
-        this.activity.uiManager.downloadUI.startDownloadGameUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        // Selection belongs to onStart/onStop, not to an asynchronous load callback.
     }
 
     @Override // android.widget.CompoundButton.OnCheckedChangeListener

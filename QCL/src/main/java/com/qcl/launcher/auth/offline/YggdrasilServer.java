@@ -35,8 +35,8 @@ public class YggdrasilServer extends HttpServer {
         addRoute(Method.POST, Pattern.compile("/api/profiles/minecraft"), this::profiles);
         addRoute(Method.GET, Pattern.compile("/sessionserver/session/minecraft/hasJoined"), this::hasJoined);
         addRoute(Method.POST, Pattern.compile("/sessionserver/session/minecraft/join"), this::joinServer);
-        addRoute(Method.GET, Pattern.compile("/sessionserver/session/minecraft/profile/(?<uuid>[a-f0-9]{32})"), this::profile);
-        addRoute(Method.GET, Pattern.compile("/textures/(?<hash>[a-f0-9]{64})"), this::texture);
+        addRoute(Method.GET, Pattern.compile("/sessionserver/session/minecraft/profile/([a-f0-9]{32})"), this::profile);
+        addRoute(Method.GET, Pattern.compile("/textures/([a-f0-9]{64})"), this::texture);
     }
 
     private Response root(Request request) {
@@ -95,7 +95,7 @@ public class YggdrasilServer extends HttpServer {
     }
 
     private Response profile(Request request) {
-        String uuid = request.getPathVariables().group("uuid");
+        String uuid = request.getPathVariables().group(1);
 
         Optional<Character> character = findCharacterByUuid(UUIDTypeAdapter.fromString(uuid));
 
@@ -109,7 +109,7 @@ public class YggdrasilServer extends HttpServer {
     }
 
     private Response texture(Request request) {
-        String hash = request.getPathVariables().group("hash");
+        String hash = request.getPathVariables().group(1);
 
         if (Texture.hasTexture(hash)) {
             Texture texture = Texture.getTexture(hash);
@@ -187,9 +187,8 @@ public class YggdrasilServer extends HttpServer {
                     pair("name", name),
                     pair("properties", properties(true,
                             pair("textures", new String(
-                                    Base64.getEncoder().encode(
-                                            JsonUtils.GSON.toJson(textureResponse).getBytes(UTF_8)
-                                    ), UTF_8))))
+                                    android.util.Base64.encode(JsonUtils.GSON.toJson(textureResponse).getBytes(UTF_8),
+                                    android.util.Base64.NO_WRAP), UTF_8))))
             );
         }
     }
@@ -207,7 +206,7 @@ public class YggdrasilServer extends HttpServer {
             Signature signature = Signature.getInstance("SHA1withRSA");
             signature.initSign(keyPair.getPrivate(), new SecureRandom());
             signature.update(data.getBytes(UTF_8));
-            return Base64.getEncoder().encodeToString(signature.sign());
+            return android.util.Base64.encodeToString(signature.sign(), android.util.Base64.NO_WRAP);
         } catch (GeneralSecurityException e) {
             throw new RuntimeException(e);
         }

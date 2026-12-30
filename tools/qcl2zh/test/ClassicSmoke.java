@@ -84,6 +84,17 @@ public final class ClassicSmoke {
             check(f.length==7&&seen.add(f[2])&&p!=null&&p.id.equals(f[0])&&p.mode==Integer.parseInt(f[3]));
             check(p.font.equals(f[4])&&p.load.equals(f[5])&&p.save.equals(f[6]));
             check(p.worlds()==!p.load.isEmpty());
+            check(p.audioPlan>=0 && p.audioPlan<=36);
+            if(p.id.equals("in-20100223")){
+                String proxy=p.launchDefaults("-Dhttp.proxyHost=betacraft.uk -Djava.util.Arrays.useLegacyMergeSort=true");
+                check(proxy.contains("-Dhttp.proxyPort=11702"));
+                check(proxy.equals(p.launchDefaults(proxy)));
+                check(p.audioEnabled("") && !p.audioEnabled("-Dqcl2.legacyAudio=false"));
+                for(String custom:new String[]{"-Dhttp.proxyHost=localhost","-Dhttp.proxyHost=",
+                    "-Dhttp.proxyPort=8080","-Djava.net.useSystemProxies=true","-DsocksProxyHost=local"})
+                    check(custom.equals(p.launchDefaults(custom)));
+            }
+            if(p.id.startsWith("b1.") || p.id.equals("1.0"))check(p.audioPlan>20);
             if(p.id.startsWith("inf-"))check(!p.worlds());
             if(p.worlds()){
                 if(p.id.startsWith("c0."))classic++;

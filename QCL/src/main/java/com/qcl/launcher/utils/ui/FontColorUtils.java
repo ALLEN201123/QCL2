@@ -61,8 +61,9 @@ public final class FontColorUtils {
                 return;
             }
             // 原「正文色」= 布局里写的 @color/colorPureBlack（日间黑 / 夜间白）
-            int bodyColor = activity.getResources().getColor(R.color.colorPureBlack);
-            recolor(root, color, bodyColor);
+            PanelColors colors=PanelColors.of(activity);
+            int bodyColor = colors.body;
+            recolor(root, colors.readable(color), bodyColor);
         } catch (Throwable ignored) {
         }
     }

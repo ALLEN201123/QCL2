@@ -45,7 +45,7 @@ final class UpdateDialog {
     }
     private void prepare(){
         if(!alive())return;
-        if(!a.getPackageManager().canRequestPackageInstalls()){
+        if(Build.VERSION.SDK_INT>=26 && !a.getPackageManager().canRequestPackageInstalls()){
             panel=new AlertDialog.Builder(a).setTitle(R.string.q2_updates)
                 .setMessage(R.string.q2_update_permission)
                 .setPositiveButton(R.string.q2_settings,(d,i)->{

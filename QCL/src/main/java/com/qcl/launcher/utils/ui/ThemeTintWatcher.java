@@ -136,14 +136,11 @@ public final class ThemeTintWatcher {
         if (view == null || color == 0) return;
         if (view instanceof CompoundButton) {
             CompoundButton button = (CompoundButton)view;
-            int off = view.getContext().getColor(com.qcl.launcher.R.color.qcl_check_off);
+            PanelColors palette=PanelColors.of(view.getContext());
+            int off=palette.unchecked;
             int[][] states = { {-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {} };
             int disabled = (off & 0xffffff) | 0x55000000;
-            int active = color | 0xff000000;
-            boolean night=(view.getResources().getConfiguration().uiMode
-                    & android.content.res.Configuration.UI_MODE_NIGHT_MASK)==android.content.res.Configuration.UI_MODE_NIGHT_YES;
-            if (!night && DeckColor.luminance(active)>.32) active=DeckColor.launch(active);
-            if (night && DeckColor.luminance(active)<.18) active=view.getContext().getColor(com.qcl.launcher.R.color.colorLinkBlue);
+            int active = palette.control(color);
             ColorStateList accents = new ColorStateList(states,new int[]{disabled,active,off});
             if (button instanceof Switch) {
                 Switch sw=(Switch)button;
@@ -153,7 +150,7 @@ public final class ThemeTintWatcher {
             } else button.setButtonTintList(accents);
         } else if (view instanceof ProgressBar) {
             ProgressBar pb=(ProgressBar)view;
-            ColorStateList palette=ColorStateList.valueOf(color);
+            ColorStateList palette=ColorStateList.valueOf(PanelColors.of(view.getContext()).control(color));
             pb.setIndeterminateTintList(palette);
             pb.setProgressTintList(palette);
         }

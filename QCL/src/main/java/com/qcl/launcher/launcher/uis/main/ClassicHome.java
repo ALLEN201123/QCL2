@@ -41,7 +41,7 @@ public final class ClassicHome {
                 R.id.start_ui_version_list, R.id.start_ui_download, R.id.start_ui_lab,
                 R.id.start_ui_multi_player, R.id.start_ui_jar_launch, R.id.start_ui_last_log, R.id.start_ui_setting}) {
             View entry = activity.findViewById(id);
-            if (entry != null) entry.setTooltipText(entry.getContentDescription());
+            if (entry != null) androidx.appcompat.widget.TooltipCompat.setTooltipText(entry, entry.getContentDescription());
         }
     }
 

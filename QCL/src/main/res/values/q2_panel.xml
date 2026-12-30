@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="q2_glass_pool"/>
+    <item type="id" name="q2_glass_scene"/>
+    <item type="id" name="q2_glass_card"/>
+    <item name="q2_panel_colors" type="id"/>
+    <style name="QclPanelEdit" parent="Widget.AppCompat.EditText">
+        <item name="android:textColor">@color/colorPureBlack</item>
+        <item name="android:textColorHint">@color/qcl_detail</item>
+    </style>
+</resources>

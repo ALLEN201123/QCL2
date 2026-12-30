@@ -4,10 +4,10 @@
 
 | 项 | 值 |
 | --- | --- |
-| 应用名 / 版本 | QCL 2 / Alpha 1.0.0（versionCode 1） |
+| 应用名 / 版本 | QCL 2 / Alpha 1.0.1（versionCode 2） |
 | Android 安装包名 | `com.qcl.launcher.v2` |
 | Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
-| 最低 / 目标 API | 26 / 34 |
+| 最低 / 目标 API | 仅 x86 独立包 24 / 34，其余 26 / 34 |
 | 源码基线 | `0582c674432d29cb70467cdec49b5ab2cdc05cef` |
 | 输入与渲染基线 | QCL 1.7.6 · `6f9dbdc4ad808afae0e7b3fc9d396cb54af776d1` |
 | CE 资料 | `f02b4350cbb2e5c6df4295f07e2a61ae1140dc9a` 的本地索引和可读取对象，非完整检出 |
@@ -16,11 +16,13 @@
 
 ## 常规源码构建 / Build from source
 
-JDK 17、Gradle 7.3.3（项目 wrapper）、Android SDK Platform 34、Build Tools 34.0.0、NDK 27.3.13750724。Windows 建议把源码解压至较短的英文目录，设置好本机 `JAVA_HOME` 和 `ANDROID_HOME`。在解压后的项目根目录执行：
+JDK 17、Gradle 7.5.1（项目 wrapper，固定 SHA-256）、Android SDK Platform 34、Build Tools 34.0.0、NDK 27.3.13750724。Windows 建议把源码解压至较短的英文目录，设置好本机 `JAVA_HOME` 和 `ANDROID_HOME`。在解压后的项目根目录执行：
 
 ```powershell
 .\gradlew.bat --no-daemon -Darch=arm64 :QCL:assembleRelease
 ```
+
+32 位 x86 用 `-Darch=x86`：采用 AGP 7.4.2 和 `desugar_jdk_libs_nio:2.0.3`，给 Android 7 补齐常用 NIO 路径和时间 API。仅此变体叠加 `src/x86Nougat/AndroidManifest.xml`。其中 SimpleFPEWrapper 是无组件的纯原生可选层，Android 7 强制使用自带 FPE 的 Holy GL4ES，不启用该可选层；Android 8 及以上保留原选择。其他变体继续用 AGP 7.2.2。更换架构请用独立构建目录或先清理上一个构建的输出，避免打包残留。
 
 在 Linux 使用 `sh ./gradlew --no-daemon -Darch=arm64 :QCL:assembleRelease`。架构参数可选 `arm64`、`arm`、`x86_64`、`x86`、`all`；最后一个产物标为 `universal`。APK 在 `QCL/build_alt/outputs/apk/release/`。运行库已在源码内；首次构建仍可能需要下载 Gradle 依赖。未提供签名材料时，本地 Alpha 构建默认使用开发机的调试证书，与公开 APK 不同。`-Pqcl2Unsigned=true` 输出未签名包，供独立签名流程使用。正式包请按[发布检查表](../releases/README.md)复核。
 
@@ -35,7 +37,7 @@ Python 3.9+、JDK 17。`check_alpha.py` 优先使用 Gradle 缓存中本项目�
 ```powershell
 python -B -X utf8 tools/verify_input.py
 python -B -X utf8 tools/check_alpha.py
-python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.0-arm64.apk
+python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.1-arm64.apk
 ```
 
 - `verify_input.py` 核对输入与渲染锁中的 530 个文件以及 5 个仅作路径或品牌调整的适配文件。提供 APK 时还核对相应 ABI 的原生库、Java、LWJGL、触控资源与注入组件。锁文件为 `tools/input-1.7.6.json`。
@@ -51,7 +53,7 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.0-arm64.apk
 
 ## 登录与更新
 
-- Microsoft 登录采用外部浏览器的 [设备代码流程](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)。Alpha 1.0.0 未内置获批的客户端 ID，离线启动路径未验证所有权。详见[账户与数据](ACCOUNT_ACCESS.md)。
+- Microsoft 登录采用外部浏览器的 [设备代码流程](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)。本候选未内置获批的客户端 ID，离线启动路径未验证所有权。详见[账户与数据](ACCOUNT_ACCESS.md)。
 - 开发者只能在获批范围内使用自己项目的公开客户端 ID。构建变量为 `QCL2_OAUTH_CLIENT_ID`；未配置时，Alpha 的 ID 提示仅供开发者调试，不是普通玩家的登录步骤。不要借用其他应用的 ID，也不要将客户端密钥、设备码、密码或令牌写入源码、构建日志或安装包。
 - 获得客户端 ID、通过格式校验、模拟登录和验证玩家拥有游戏是不同的事。准备发布时，应对每个启动及联网入口分别测试无账号、无许可、会话失效、拒绝授权、账户切换和验证服务不可用，确保这些情况不能降级为未验证的游戏访问。
 - [二代版本清单](../releases/qcl2_version.json)记录各通道最新版的版本号、说明及每个架构的字节数和 SHA-256。`tools/qcl2_version.example.json` 是与此源码版本对应的测试快照。两者在 Alpha 1.0.0 首发时相同。后续先公开 Release，再更新主分支清单；不要把未发布的候选文件当成可下载版本。

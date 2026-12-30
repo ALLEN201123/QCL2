@@ -220,7 +220,15 @@ public class Version implements Comparable<Version>, Validation {
             str = "legacy";
         }
         AssetIndexInfo assetIndexInfo = this.assetIndex;
-        return assetIndexInfo == null ? new AssetIndexInfo(str, "https://s3.amazonaws.com/Minecraft.Download/indexes/" + str + ".json") : assetIndexInfo;
+        if (assetIndexInfo != null) return assetIndexInfo;
+        if ("pre-1.6".equals(str) || "legacy".equals(str)) {
+            boolean pre = "pre-1.6".equals(str);
+            String digest = pre ? "3d8e55480977e32acd9844e545177e69a52f594b"
+                    : "770572e819335b6c0a053f8378ad88eda189fc14";
+            return new AssetIndexInfo(str, "https://launchermeta.mojang.com/v1/packages/" +
+                    digest + "/" + str + ".json", digest, pre ? 74091 : 109634);
+        }
+        return new AssetIndexInfo(str, "https://s3.amazonaws.com/Minecraft.Download/indexes/" + str + ".json");
     }
 
     public boolean appliesToCurrentEnvironment() {

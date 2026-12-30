@@ -79,7 +79,6 @@ public final class ClassicChinese {
         try{
             int style=selected(ctx);
             boolean picker=worlds(ctx);
-            if(style==2&&!picker)return original;
             LegacyFont info=LegacyFont.inspect(new File(version));
             if(info==null)return original;
             if(info==LegacyFont.PATCHED){
@@ -88,7 +87,9 @@ public final class ClassicChinese {
                     ()->Toast.makeText(ctx,R.string.q2_zh_patched,Toast.LENGTH_LONG).show());
                 return original;
             }
-            if(style==2&&(!picker||!info.worlds()))return original;
+            original=info.launchDefaults(original);
+            boolean audio=info.audioEnabled(original);
+            if(!audio&&style==2&&(!picker||!info.worlds()))return original;
             String arch=AgentFiles.machine(new File(ctx.getApplicationInfo().nativeLibraryDir,"libpojavexec.so"));
             if(!AgentFiles.compatible(new File(AppManifest.JAVA_DIR),new File(javaHome),arch))return original;
             File root=ctx.getDir("qcl2_classic",Context.MODE_PRIVATE).getCanonicalFile();
@@ -101,10 +102,10 @@ public final class ClassicChinese {
                     session=Files.createTempDirectory(root.toPath(),"play-").toFile();
                 }catch(Exception e){Log.w(TAG,"World folder unavailable: "+e.getClass().getSimpleName());}
             }
-            String option=AgentFiles.option(root,key->ctx.getAssets().open(key),arch,info,style,session);
+            String option=AgentFiles.option(root,key->ctx.getAssets().open(key),arch,info,style,session,audio);
             if(option.isEmpty())return original;
             if(session!=null)new WorldSession(app,store,session).register();
-            Log.i(TAG,"Profile "+info.id+"; text="+style+"; local picker="+(session!=null));
+            Log.i(TAG,"Profile "+info.id+"; text="+style+"; local picker="+(session!=null)+"; audio plan="+(audio?info.audioPlan:0));
             return original.trim().isEmpty()?option:option+" "+original.trim();
         }catch(Exception|LinkageError unavailable){
             Log.w(TAG,"Original client: "+unavailable.getClass().getSimpleName());

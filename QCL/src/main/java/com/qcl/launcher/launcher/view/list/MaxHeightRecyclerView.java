@@ -3,7 +3,6 @@ package com.qcl.launcher.launcher.view.list;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
-import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import com.qcl.launcher.R;
 import com.qcl.launcher.utils.convert.ConvertUtils;
@@ -37,15 +36,13 @@ public class MaxHeightRecyclerView extends RecyclerView {
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public void onMeasure(int i, int i2) {
-        if (getChildCount() > 0) {
-            View childAt = getChildAt(0);
-            RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) childAt.getLayoutParams();
-            childAt.measure(i, View.MeasureSpec.makeMeasureSpec(0, 0));
-            setMeasuredDimension(i, Math.min(getAdapter().getItemCount() * ConvertUtils.dip2px(getContext(), childAt.getMeasuredHeight() + getPaddingTop() + getPaddingBottom() + layoutParams.topMargin + layoutParams.bottomMargin), this.maxHeight));
-            return;
-        }
-        super.onMeasure(i, i2);
+    @Override
+    public void onMeasure(int widthSpec, int heightSpec) {
+        // Specs contain mode bits. Let RecyclerView measure actual rows and cap the viewport in px.
+        int mode = MeasureSpec.getMode(heightSpec);
+        int cap = mode == MeasureSpec.UNSPECIFIED ? maxHeight
+                : Math.min(maxHeight, MeasureSpec.getSize(heightSpec));
+        super.onMeasure(widthSpec, MeasureSpec.makeMeasureSpec(cap,
+                mode == MeasureSpec.EXACTLY ? mode : MeasureSpec.AT_MOST));
     }
 }

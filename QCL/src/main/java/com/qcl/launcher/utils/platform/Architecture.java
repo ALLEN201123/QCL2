@@ -1,5 +1,7 @@
 package com.qcl.launcher.utils.platform;
 
+import com.qcl.launcher.utils.ProcessCompat;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.Locale;
@@ -50,7 +52,7 @@ public enum Architecture {
         } else {
             try {
                 Process exec = Runtime.getRuntime().exec(new String[]{"/bin/uname", "-m"});
-                if (exec.waitFor(3L, TimeUnit.SECONDS)) {
+                if (ProcessCompat.waitFor(exec, 3L, TimeUnit.SECONDS)) {
                     try {
                         BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(exec.getInputStream(), OperatingSystem.NATIVE_CHARSET));
                         try {

@@ -12,8 +12,7 @@ import com.qcl.launcher.launcher.MainActivity;
 import com.qcl.launcher.launcher.game.Argument;
 import com.qcl.launcher.launcher.game.Artifact;
 import com.qcl.launcher.launcher.game.AssetIndex;
-import com.qcl.launcher.launcher.game.AssetIndexInfo;
-import com.qcl.launcher.launcher.game.AssetObject;
+import com.qcl.launcher.launcher.launch.check.AssetFiles;
 import com.qcl.launcher.launcher.game.Library;
 import com.qcl.launcher.launcher.game.RuledArgument;
 import com.qcl.launcher.launcher.game.Version;
@@ -296,31 +295,11 @@ public class LegacyArchiveInstallTask extends AsyncTask<VersionManifest.Version,
             // ⚠️ 资源索引单独兜底：它一失败之前会把整个依赖下载（包括库）一起带崩，导致
             //    "jar/json 都下好了，游戏文件和依赖却一直不动"。
             try {
-                AssetIndexInfo index = version.getAssetIndex();
-                if (index != null && index.id != null) {
-                    String local = activity.launcherSetting.gameFileDirectory + "/assets/indexes/" + index.id + ".json";
-                    if (!DownloadUtil.isRightFile(local, index.getSha1())) {
-                        String url = DownloadUrlSource.getSubUrl(
-                                DownloadUrlSource.getSource(activity.launcherSetting.downloadUrlSource),
-                                DownloadUrlSource.ASSETS_INDEX_JSON)
-                                + index.getUrl().replace("https://launchermeta.mojang.com", "")
-                                               .replace("https://piston-meta.mojang.com", "");
-                        FileStringUtils.writeFile(local, NetworkUtils.doGet(NetworkUtils.toURL(url)));
-                    }
-                    AssetIndex assetIndex = gson.fromJson(FileStringUtils.getStringFromFile(local), AssetIndex.class);
-                    if (assetIndex != null && assetIndex.getObjects() != null) {
-                        for (AssetObject object : assetIndex.getObjects().values()) {
-                            String path = activity.launcherSetting.gameFileDirectory + "/assets/objects/" + object.getLocation();
-                            if (!DownloadUtil.isRightFile(path, object.getHash())) {
-                                list.add(new DownloadTaskListBean(object.getHash(),
-                                        DownloadUrlSource.getSubUrl(
-                                                DownloadUrlSource.getSource(activity.launcherSetting.downloadUrlSource),
-                                                DownloadUrlSource.ASSETS_OBJ) + "/" + object.getLocation(),
-                                        path, object.getHash()));
-                            }
-                        }
-                    }
-                }
+                String assetRoot = activity.launcherSetting.gameFileDirectory;
+                int assetSource = DownloadUrlSource.getSource(activity.launcherSetting.downloadUrlSource);
+                AssetIndex index = AssetFiles.resolve(assetRoot, version.getAssetIndex(), assetSource,
+                        gson, this::isCancelled);
+                list.addAll(AssetFiles.missing(assetRoot, index, assetSource, this::isCancelled));
             } catch (Exception e) {
                 android.util.Log.e("LegacyArchive", "资源索引获取失败，跳过资源只下依赖库", e);
             }

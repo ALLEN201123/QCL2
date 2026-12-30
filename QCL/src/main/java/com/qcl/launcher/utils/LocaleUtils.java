@@ -60,7 +60,12 @@ public class LocaleUtils {
             return "zh_tw";
         }
         Locale systemLocale = getSystemLocale();
-        return Locale.SIMPLIFIED_CHINESE.getLanguage().equals(systemLocale.getLanguage()) ? "zh_cn" : Locale.TRADITIONAL_CHINESE.getLanguage().equals(systemLocale.getLanguage()) ? "zh_tw" : "en_us";
+        if (!"zh".equalsIgnoreCase(systemLocale.getLanguage())) return "en_us";
+        String region = systemLocale.getCountry();
+        String script = systemLocale.getScript();
+        if ("Hans".equalsIgnoreCase(script)) return "zh_cn";
+        return "Hant".equalsIgnoreCase(script) || "TW".equals(region) || "HK".equals(region)
+                || "MO".equals(region) ? "zh_tw" : "zh_cn";
     }
 
     /**
@@ -199,7 +204,8 @@ public class LocaleUtils {
 
     private static Context updateResources(Context context, int i) {
         Locale locale = getLocale(i);
-        Configuration configuration = context.getResources().getConfiguration();
+        // Never mutate the shared Resources configuration or copy its transient night mode.
+        Configuration configuration = new Configuration();
         configuration.setLocale(locale);
         configuration.setLocales(new LocaleList(locale));
         return context.createConfigurationContext(configuration);

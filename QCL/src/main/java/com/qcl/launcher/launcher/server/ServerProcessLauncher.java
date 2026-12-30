@@ -1,5 +1,7 @@
 package com.qcl.launcher.launcher.server;
 
+import com.qcl.launcher.utils.ProcessCompat;
+
 import android.util.Log;
 
 import java.io.BufferedReader;
@@ -541,7 +543,7 @@ public final class ServerProcessLauncher {
 
     /** 进程是否在跑。 */
     public boolean isRunning() {
-        return this.running && this.process != null && this.process.isAlive();
+        return this.running && this.process != null && ProcessCompat.alive(this.process);
     }
 
     /**

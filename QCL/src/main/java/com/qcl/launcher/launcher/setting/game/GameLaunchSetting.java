@@ -53,7 +53,9 @@ public class GameLaunchSetting {
         this.extraMinecraftFlags = str5;
         this.game_directory = str6;
         this.boatRenderer = str7;
-        this.pojavRenderer = str8;
+        // On Android 7 the optional NG/ANGLE/Mesa binaries import API 26 symbols.
+        // Do not persist a downgrade into the user profile or affect any Android 8+ device.
+        this.pojavRenderer = android.os.Build.VERSION.SDK_INT < 26 ? "opengles2" : str8;
         this.touchInjector = z;
         this.scaleFactor = f;
         this.minRam = i;

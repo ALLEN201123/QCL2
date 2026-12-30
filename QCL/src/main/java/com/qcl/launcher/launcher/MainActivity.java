@@ -159,6 +159,8 @@ implements View.OnClickListener, com.afollestad.appthemeengine.customizers.ATETa
                 } catch (Throwable ignored) {
                 }
                 MainActivity.this.startDynamicBackgroundIfNeeded();
+                com.qcl.launcher.utils.ui.LiquidGlass.apply(MainActivity.this,
+                        MainActivity.this.launcherSetting.liquidGlass);
                 // ★ 1.5.0：这里原来是 MainActivity.this.applyUiTheme();（草方块主题引擎）。
                 //   草方块 UI 已彻底删除，整个 QclThemeUtils 也没了 → 不再需要调用。
                 //   缺省主题的收尾工作现在由 customTheme() / exteriorConfig 负责。
@@ -223,6 +225,7 @@ implements View.OnClickListener, com.afollestad.appthemeengine.customizers.ATETa
             // 翻译表加载失败绝不影响启动
         }
         this.setContentView(R.layout.activity_main);
+        com.qcl.launcher.utils.ui.PanelColors.bind(this);
         lastAppliedUiMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         this.launcherLayout = (LinearLayout)this.findViewById(R.id.launcher_layout);
         this.init();

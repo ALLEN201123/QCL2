@@ -94,7 +94,7 @@ public final class PhoneChrome {
                 R.id.q2_open_tools, R.id.start_ui_account, R.id.start_ui_home}) {
             View entry = bar.findViewById(button);
             entry.setSelected(!home && id == button);
-            entry.setTooltipText(entry.getContentDescription());
+            androidx.appcompat.widget.TooltipCompat.setTooltipText(entry, entry.getContentDescription());
         }
         visible(bar.findViewById(R.id.start_ui_home), !home);
         refreshHomeSpace();

@@ -76,11 +76,19 @@ public final class Bridge {
         }
         return total;
     }
-    public static boolean paint(Object renderer,String source,int x,int y,int color,boolean shade){
+    public static boolean resources(Object worker,int profile){
+        return LocalAudio.register(worker,profile);
+    }
+    public static String resolve(String source){
         Bridge p=active;
-        if(p==null || renderer==null)return false;
-        String text=p.words.resolve(source);
-        if(text==null)return false;
+        return p==null?null:p.words.resolve(source);
+    }
+    public static boolean paint(Object renderer,String source,int x,int y,int color,boolean shade){
+        return paintResolved(renderer,resolve(source),x,y,color,shade);
+    }
+    public static boolean paintResolved(Object renderer,String text,int x,int y,int color,boolean shade){
+        Bridge p=active;
+        if(p==null || renderer==null || text==null)return false;
         try{
             ClassLoader loader=renderer.getClass().getClassLoader();
             Ink ink=INK.get();

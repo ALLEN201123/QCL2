@@ -56,4 +56,6 @@
     <string name="q2_w_invalid">Incomplete, oversized or incompatible world. Operation cancelled.</string>
     <string name="q2_w_disk">Check storage access and available space.</string>
     <string name="q2_w_io_failed">The game could not read or write this world.</string>
+    <string name="q2_legacy_args_hint">Verified legacy versions use automatic compatibility options at launch. Your own proxy takes precedence.</string>
+    <string name="q2_audio_missing">Some legacy sounds are missing. Check the game assets before the next launch.</string>
 </resources>

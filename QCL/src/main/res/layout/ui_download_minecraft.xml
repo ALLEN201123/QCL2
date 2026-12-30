@@ -35,7 +35,7 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingHorizontal="8dp"
+                    android:paddingStart="8dp" android:paddingEnd="8dp"
                     android:orientation="horizontal">
                     <CheckBox
                         android:textColor="@color/colorPureBlack"
@@ -92,11 +92,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="8dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp"
                 android:orientation="horizontal">
 
                 <EditText
                     android:id="@+id/edit_version_search"
+                    android:textColor="@color/colorPureBlack"
+                    android:textColorHint="@color/qcl_detail"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="42dp"

@@ -167,7 +167,7 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
         //   有穿透时显示「🌐 36.x.x.x:2153」，没有时整行隐藏。
         final TextView tunnelAddr = new TextView(ctx);
         tunnelAddr.setTextSize(12);
-        tunnelAddr.setTextColor(0xFF2E7D32);       // 绿色：和「运行中」同色系
+        tunnelAddr.setTextColor(tunnelAddr.getContext().getColor(R.color.colorLinkBlue));       // 绿色：和「运行中」同色系
         tunnelAddr.setPadding(0, dp(ctx, 4), 0, 0);
         tunnelAddr.setVisibility(View.GONE);
         tunnelAddr.setClickable(true);
@@ -204,7 +204,7 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
         final TextView crashButton = new TextView(ctx);
         crashButton.setTextSize(12);
         crashButton.setText("查看崩溃日志 ›");
-        crashButton.setTextColor(0xFFC62828);
+        crashButton.setTextColor(crashButton.getContext().getColor(R.color.q2_failure));
         crashButton.setPadding(0, dp(ctx, 6), 0, 0);
         crashButton.setVisibility(View.GONE);
         crashButton.setClickable(true);
@@ -330,13 +330,13 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
 
         if (isRunning) {
             holder.status.setText(R.string.server_ui_running);
-            holder.status.setTextColor(0xFF2E7D32); // 绿
+            holder.status.setTextColor(holder.status.getContext().getColor(R.color.colorLinkBlue)); // 绿
         } else if (crashed) {
             holder.status.setText(R.string.server_ui_crashed);
-            holder.status.setTextColor(0xFFC62828); // 红
+            holder.status.setTextColor(holder.status.getContext().getColor(R.color.q2_failure)); // 红
         } else {
             holder.status.setText(R.string.server_ui_not_running);
-            holder.status.setTextColor(0xFF757575); // 灰
+            holder.status.setTextColor(holder.status.getContext().getColor(R.color.qcl_detail)); // 灰
         }
 
         // ★ 1.6.6：内网穿透地址常驻显示。

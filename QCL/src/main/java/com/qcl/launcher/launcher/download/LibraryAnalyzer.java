@@ -145,13 +145,13 @@ public final class LibraryAnalyzer implements Iterable<LibraryAnalyzer.LibraryMa
         FABRIC(true, "fabric", Pattern.compile("net\\.fabricmc"), Pattern.compile("fabric-loader")),
         FABRIC_API(true, "fabric-api", Pattern.compile("net\\.fabricmc"), Pattern.compile("fabric-api")),
         FORGE(true, "forge", Pattern.compile("net\\.minecraftforge"), Pattern.compile("(forge|fmlloader)")) {
-            private final Pattern FORGE_VERSION_MATCHER = Pattern.compile("^([0-9.]+)-(?<forge>[0-9.]+)(-([0-9.]+))?$");
+            private final Pattern FORGE_VERSION_MATCHER = Pattern.compile("^([0-9.]+)-([0-9.]+)(-([0-9.]+))?$");
 
             @Override
             public String patchVersion(String libraryVersion) {
                 Matcher matcher = FORGE_VERSION_MATCHER.matcher(libraryVersion);
                 if (matcher.find()) {
-                    return matcher.group("forge");
+                    return matcher.group(2);
                 }
                 return super.patchVersion(libraryVersion);
             }

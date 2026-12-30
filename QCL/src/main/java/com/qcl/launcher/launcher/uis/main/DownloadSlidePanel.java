@@ -128,14 +128,19 @@ public final class DownloadSlidePanel {
             ProgressBar pb = v.findViewById(R.id.item_dl_progress);
             TextView pct = v.findViewById(R.id.item_dl_percent);
             ImageButton cancel = v.findViewById(R.id.item_dl_cancel);
+            com.qcl.launcher.utils.ui.PanelColors colors=com.qcl.launcher.utils.ui.PanelColors.of(context);
+            title.setTextColor(colors.body);
+            pct.setTextColor(colors.detail);
+            pb.setProgressTintList(android.content.res.ColorStateList.valueOf(colors.link));
+            cancel.setImageTintList(android.content.res.ColorStateList.valueOf(colors.icon));
             title.setText(t.title == null ? "" : t.title);
             pb.setProgress(t.progress);
             if (t.done) {
-                pct.setText(context.getString(R.string.dialog_positive));
+                pct.setText("100%");
             } else {
                 pct.setText(t.progress + "%");
             }
-            cancel.setVisibility(t.cancellable ? View.VISIBLE : View.GONE);
+            cancel.setVisibility(t.cancellable && !t.done ? View.VISIBLE : View.GONE);
         cancel.setContentDescription(context.getString(R.string.qcl_cancel_group));
         cancel.setOnClickListener(v2 -> DownloadCenter.get().cancel(t.id));
         return v;

@@ -5,7 +5,7 @@ import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.PublicKey;
 import java.security.SecureRandom;
-import java.util.Base64;
+import android.util.Base64;
 
 /* loaded from: classes2.dex */
 public final class KeyUtils {
@@ -23,6 +23,6 @@ public final class KeyUtils {
     }
 
     public static String toPEMPublicKey(PublicKey publicKey) {
-        return "-----BEGIN PUBLIC KEY-----\n" + Base64.getMimeEncoder(76, new byte[]{10}).encodeToString(publicKey.getEncoded()) + "\n-----END PUBLIC KEY-----\n";
+        return "-----BEGIN PUBLIC KEY-----\n" + Base64.encodeToString(publicKey.getEncoded(), Base64.DEFAULT).trim() + "\n-----END PUBLIC KEY-----\n";
     }
 }

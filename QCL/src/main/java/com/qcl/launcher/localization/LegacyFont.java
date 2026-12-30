@@ -13,10 +13,36 @@ import java.util.zip.ZipFile;
 /** A client is selected by its content, never by substring matching a folder or by a remote class name. */
 final class LegacyFont {
     final String id,font,load,save;
-    final int mode;
+    final int mode,proxyPort,audioPlan;
     static final LegacyFont PATCHED=new LegacyFont("",-1,"","","");
     LegacyFont(String id,int mode,String font,String load,String save){
+        this(id,mode,font,load,save,0,0);
+    }
+    LegacyFont(String id,int mode,String font,String load,String save,int port,int plan){
         this.id=id;this.mode=mode;this.font=font;this.load=load;this.save=save;
+        this.proxyPort=port;this.audioPlan=plan;
+    }
+    /** Defaults live for this JVM only. Never replace a custom/disabled proxy or an explicit port. */
+    String launchDefaults(String current){
+        if(proxyPort==0)return current;
+        boolean host=false,port=false,sort=false;
+        for(String arg:current.trim().split("\\s+")){
+            if(arg.startsWith("-Dhttp.proxyHost=")||arg.equals("-Dhttp.proxyHost")){
+                if(!arg.equalsIgnoreCase("-Dhttp.proxyHost=betacraft.uk"))return current;
+                host=true;
+            }
+            if(arg.startsWith("-Dhttp.proxyPort=")||arg.equals("-Dhttp.proxyPort"))port=true;
+            if(arg.startsWith("-Djava.util.Arrays.useLegacyMergeSort="))sort=true;
+            if(arg.startsWith("-DsocksProxyHost=")||arg.equals("-Djava.net.useSystemProxies=true"))return current;
+        }
+        // A port without a host can be part of a custom proxy selector. Do not pair it with our host.
+        if(port&&!host)return current;
+        String flags=(host?"":"-Dhttp.proxyHost=betacraft.uk ")+(port?"":"-Dhttp.proxyPort="+proxyPort+" ")+
+                (sort?"":"-Djava.util.Arrays.useLegacyMergeSort=true ");
+        return flags.isEmpty()?current:(flags+current.trim()).trim();
+    }
+    boolean audioEnabled(String flags){
+        return audioPlan!=0 && !(" "+flags.trim()+" ").contains(" -Dqcl2.legacyAudio=false ");
     }
     boolean worlds(){
         return !load.isEmpty() && !save.isEmpty() && (id.startsWith("c0.") ||

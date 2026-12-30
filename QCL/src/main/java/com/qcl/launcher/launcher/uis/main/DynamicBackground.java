@@ -165,13 +165,20 @@ public class DynamicBackground {
         }
         if (!animate || this.target.getBackground() == null) {
             this.target.setBackground(next);
+            com.qcl.launcher.utils.ui.LiquidGlass.wallpaperChanged(this.target);
             return;
         }
         Drawable current = this.target.getBackground();
+        // A finished crossfade must not retain an ever-growing chain of previous wallpapers.
+        while (current instanceof TransitionDrawable) {
+            TransitionDrawable previous = (TransitionDrawable) current;
+            current = previous.getDrawable(previous.getNumberOfLayers() - 1);
+        }
         TransitionDrawable td = new TransitionDrawable(new Drawable[]{current, next});
         td.setCrossFadeEnabled(true);
         this.target.setBackground((Drawable)td);
         td.startTransition(600);
+        com.qcl.launcher.utils.ui.LiquidGlass.wallpaperChanged(this.target);
     }
 
     private Drawable get(int i) {
@@ -241,6 +248,7 @@ public class DynamicBackground {
             Drawable d = ContextCompat.getDrawable((Context)activity, (int)resId);
             if (d != null) {
                 view.setBackground(d);
+                com.qcl.launcher.utils.ui.LiquidGlass.wallpaperChanged(view);
             }
         }
         catch (Throwable throwable) {

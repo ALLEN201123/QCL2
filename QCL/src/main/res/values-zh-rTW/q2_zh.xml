@@ -56,4 +56,6 @@
     <string name="q2_w_invalid">存檔不完整、過大或格式不相容，已取消操作。</string>
     <string name="q2_w_disk">無法讀寫存檔，請檢查儲存權限和剩餘空間。</string>
     <string name="q2_w_io_failed">遊戲無法讀寫這個世界，已停止本次操作。</string>
+    <string name="q2_legacy_args_hint">已識別的舊版會在啟動時自動補齊相容參數，優先使用你的代理設定。</string>
+    <string name="q2_audio_missing">舊版音效或音樂資源不完整，請檢查遊戲資源後重新啟動。</string>
 </resources>

@@ -211,6 +211,10 @@ CompoundButton.OnCheckedChangeListener {
         this.fullscreenSwitch = (SwitchCompat)this.activity.findViewById(R.id.switch_full_screen);
         this.showAccountModelSwitch = (SwitchCompat)this.activity.findViewById(R.id.switch_show_account_model);
         this.transBgSwitch = (SwitchCompat)this.activity.findViewById(R.id.switch_transparent_bg);
+        com.qcl.launcher.utils.ui.LiquidGlass.bind(this.activity, this.activity.launcherSetting.liquidGlass, enabled -> {
+            this.activity.launcherSetting.liquidGlass = enabled;
+            GsonUtils.saveLauncherSetting(this.activity.launcherSetting, AppManifest.SETTING_DIR + "/launcher_setting.json");
+        });
         // ★ 1.5.0：3D 人物动作（站立/走路/跑步/旋转/挥手）
         // ★ 1.6.6：动作下拉已从设置页移除 —— 现在统一在**主界面双指点击人物**
         //   弹出的选择窗里选（照 FCL 的 AnimationDialog）。
@@ -648,24 +652,12 @@ CompoundButton.OnCheckedChangeListener {
     }
 
     public static void applyPanelTint(Context context, View root, int color2) {
-        Drawable bg;
-        if (root == null) {
-            return;
-        }
+        if (root == null) return;
+        com.qcl.launcher.utils.ui.LiquidGlass.tint(root, color2);
         if (root instanceof ViewGroup) {
-            ViewGroup g = (ViewGroup)root;
-            for (int i = 0; i < g.getChildCount(); ++i) {
-                ExteriorSettingUI.applyPanelTint(context, g.getChildAt(i), color2);
-            }
-        }
-        if ((bg = root.getBackground()) == null || bg.getConstantState() == null) {
-            return;
-        }
-        for (int id2 : new int[]{R.drawable.launcher_view_white, R.drawable.launcher_view_light_gray}) {
-            Drawable ref = context.getResources().getDrawable(id2);
-            if (ref == null || ref.getConstantState() == null || !ref.getConstantState().equals(bg.getConstantState())) continue;
-            bg.mutate().setTint(color2);
-            break;
+            ViewGroup g = (ViewGroup) root;
+            for (int i = 0; i < g.getChildCount(); i++)
+                applyPanelTint(context, g.getChildAt(i), color2);
         }
     }
 

@@ -26,7 +26,7 @@ public class DownloadGameListAdapter extends BaseAdapter {
 
     @Override // android.widget.Adapter
     public long getItemId(int i) {
-        return 0L;
+        return i;
     }
 
     /* loaded from: classes2.dex */
@@ -94,6 +94,11 @@ public class DownloadGameListAdapter extends BaseAdapter {
         return this.context.getDrawable(R.drawable.ic_cobble);
     }
 
+    public void replaceVersions(ArrayList<VersionManifest.Version> next) {
+        this.versions=next;
+        notifyDataSetChanged();
+    }
+
     public DownloadGameListAdapter(Context context, MainActivity mainActivity, ArrayList<VersionManifest.Version> arrayList) {
         this.context = context;
         this.activity = mainActivity;
@@ -116,14 +121,13 @@ public class DownloadGameListAdapter extends BaseAdapter {
         ViewHolder viewHolder;
         if (view == null) {
             viewHolder = new ViewHolder();
-            view2 = LayoutInflater.from(this.context).inflate(R.layout.item_download_game_list, (ViewGroup) null);
+            view2 = LayoutInflater.from(this.context).inflate(R.layout.item_download_game_list, viewGroup, false);
             viewHolder.item = (LinearLayout) view2.findViewById(R.id.item);
             viewHolder.icon = (ImageView) view2.findViewById(R.id.icon);
             viewHolder.mcId = (TextView) view2.findViewById(R.id.id);
             viewHolder.type = (TextView) view2.findViewById(R.id.type);
             viewHolder.releaseTime = (TextView) view2.findViewById(R.id.release_time);
             viewHolder.wiki = (ImageView) view2.findViewById(R.id.wiki);
-            this.activity.exteriorConfig.apply(viewHolder.type);
             view2.setTag(viewHolder);
         } else {
             view2 = view;
@@ -131,9 +135,14 @@ public class DownloadGameListAdapter extends BaseAdapter {
         }
         final VersionManifest.Version version = this.versions.get(i);
         viewHolder.icon.setImageDrawable(getIcon(VersionKind.classify(version.id,version.type,AprilFools.isAprilFools(version))));
+        com.qcl.launcher.utils.ui.PanelColors colors=com.qcl.launcher.utils.ui.PanelColors.of(this.context);
+        viewHolder.mcId.setTextColor(colors.body);
+        viewHolder.type.setTextColor(colors.link);
+        viewHolder.releaseTime.setTextColor(colors.detail);
+        if(viewHolder.wiki!=null)viewHolder.wiki.setImageTintList(android.content.res.ColorStateList.valueOf(colors.icon));
         viewHolder.mcId.setText(version.id);
         viewHolder.type.setText(getTypeLabel(version));
-        viewHolder.releaseTime.setText(version.releaseTime == null ? "" : DateTimeFormatter.ofPattern(this.context.getString(R.string.time_pattern)).withZone(ZoneId.systemDefault()).format(version.releaseTime.toInstant()));
+        viewHolder.releaseTime.setText(version.releaseTime == null ? "" : DateTimeFormatter.ofPattern(this.context.getString(R.string.time_pattern), this.context.getResources().getConfiguration().getLocales().get(0)).withZone(ZoneId.systemDefault()).format(version.releaseTime.toInstant()));
         viewHolder.item.setOnClickListener(new View.OnClickListener() { // from class: com.qcl.launcher.launcher.list.download.minecraft.DownloadGameListAdapter$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
@@ -165,13 +174,7 @@ public class DownloadGameListAdapter extends BaseAdapter {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: lambda$getView$0$com-qcl-launcher-launcher-list-download-minecraft-DownloadGameListAdapter, reason: not valid java name */
     public /* synthetic */ void m414x716a5e8(VersionManifest.Version version, View view) {
-        this.activity.uiManager.installGameUI.name = version.id;
-        this.activity.uiManager.installGameUI.fabricVersion = null;
-        this.activity.uiManager.installGameUI.fabricAPIVersion = null;
-        this.activity.uiManager.installGameUI.forgeVersion = null;
-        this.activity.uiManager.installGameUI.optifineVersion = null;
-        this.activity.uiManager.installGameUI.liteLoaderVersion = null;
-        this.activity.uiManager.installGameUI.version = version;
+        this.activity.uiManager.installGameUI.beginVersion(version);
         this.activity.uiManager.switchMainUI(this.activity.uiManager.installGameUI);
     }
 }

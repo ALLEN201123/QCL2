@@ -1,12 +1,19 @@
-# QCL 2 · Alpha 1.0.0 公开测试
+# QCL 2 · Alpha 1.0.1 测试候选
 
-**Quanta Craft Launcher 2** · Android 8.0+ · `com.qcl.launcher.v2` · versionCode 1 · 预发布版
+**Quanta Craft Launcher 2** · Android 8.0+（仅 32 位 x86 独立包 Android 7.0+） · `com.qcl.launcher.v2` · versionCode 2 · 预发布版
 
 > **非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，与二者无关联。**
 >
 > NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 >
 > 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责 · [联系维护者（公开工单）](https://github.com/ALLEN201123/QCL2/issues/new/choose) · [English](https://github.com/ALLEN201123/QCL2/blob/main/README_EN.md)
+
+## 这次改了什么
+
+- 修正旧资源索引、游戏实例的 resources 映射和 1.6.x 的资源目录。已识别的早期客户端可从本地注册声音；修复特定 Indev 音乐池缺项反复抛空指针。未把游戏音频放进 APK。
+- 重做启动检查面板，显示版本、检查进度、下载速度及失败项。改进暗色文字和面板颜色，联机左栏可独立滚动到底部。
+- 设置 → 外观 → 液态玻璃，默认关闭。仅 32 位 x86 单架构包把最低系统下调至 Android 7.0。
+- 建议用存档副本测试，先听按钮和脚步声，再对比进世界前后的日志。[复测说明](docs/qcl2/旧版声音和启动检查.md)
 
 ## 安装前：登录与许可
 
@@ -18,14 +25,15 @@ This build has no approved Microsoft client ID built in. Its offline launch path
 
 ## 选择一个 APK
 
-| 设备 | 安装包 |
-| :-- | :-- |
-| 大多数安卓手机 | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-arm64.apk) |
-| 32 位 ARM 手机 | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-arm.apk) |
-| Intel 设备或模拟器 | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-x86_64.apk) · [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-x86.apk) |
-| 不确定架构 | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-universal.apk) |
+| 设备 | 本地候选文件 | 最低 Android |
+| :-- | :-- | :-- |
+| 大多数安卓手机 | `QCL2-Alpha-1.0.1-arm64.apk` | 8.0 |
+| 32 位 ARM 手机 | `QCL2-Alpha-1.0.1-arm.apk` | 8.0 |
+| 32 位 Intel 设备或模拟器 | `QCL2-Alpha-1.0.1-x86.apk` | 7.0 |
+| 64 位 Intel 设备或模拟器 | `QCL2-Alpha-1.0.1-x86_64.apk` | 8.0 |
+| 不确定架构 | `QCL2-Alpha-1.0.1-universal.apk` | 8.0 |
 
-[SHA-256 校验和](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/SHA256SUMS.txt) · [对应版本源码](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.0/QCL2-Alpha-1.0.0-source.zip) · [开源许可](https://github.com/ALLEN201123/QCL2/blob/qcl2-alpha-1.0.0/LICENSE) · [第三方说明](https://github.com/ALLEN201123/QCL2/blob/qcl2-alpha-1.0.0/THIRD_PARTY_NOTICES.md)
+请与同目录的 `SHA256SUMS.txt` 核对，源码为 `QCL2-Alpha-1.0.1-source.zip`。候选文件不代表更新服务已切换。
 
 **先备份存档，再用副本测试。** 本版可与一代共存。旧的二代本地调试包签名不同，不能直接覆盖。卸载会清除应用数据、专属目录和 Classic 存档登记；只保留 `.mine` 文件不能恢复登记。
 
@@ -33,7 +41,7 @@ This build has no approved Microsoft client ID built in. Its offline launch path
 
 1. **首次运行**：选择共享目录或应用专属目录，检查内置 Java 环境和界面语言。32 位 x86 不含 Java 25。
 2. **存档迁移**：从一代复制一个测试世界，核对源文件和已有同名世界不被覆盖。创建快照并按新名字恢复，确认原档仍在。
-3. **旧版工具**：检查中文补丁和手动选档能否分别设置、重启后能否保留。文字匹配 174 个原始客户端指纹；选档覆盖 25 个 Classic 和 19 个 Indev，至 20100223，20100227 起不接管。[版本与恢复指南](https://github.com/ALLEN201123/QCL2/blob/qcl2-alpha-1.0.0/docs/qcl2/中文补丁与手动选档.md)
+3. **旧版工具**：检查中文补丁和手动选档能否分别设置、重启后能否保留。文字匹配 174 个原始客户端指纹；选档覆盖 25 个 Classic 和 19 个 Indev，至 20100223，20100227 起不接管。[版本与恢复指南](docs/qcl2/中文补丁与手动选档.md)
 4. **版本更新**：打开“工具 → 检查更新”，确认同版本不提示重装，并测试关闭启动检查。
 
 部分原生库尚未达到 16 KiB 页对齐。真实登录、真机 GPU、联网安装和多人联机尚未完成验证。

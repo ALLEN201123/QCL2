@@ -108,10 +108,10 @@ public final class ForgeOldModMetadata {
         ForgeOldModMetadata forgeOldModMetadata = (ForgeOldModMetadata) list.get(0);
         String author = forgeOldModMetadata.getAuthor();
         if (StringUtils.isBlank(author) && forgeOldModMetadata.getAuthors().length > 0) {
-            author = String.join(", ", forgeOldModMetadata.getAuthors());
+            author = android.text.TextUtils.join(", ", forgeOldModMetadata.getAuthors());
         }
         if (StringUtils.isBlank(author) && forgeOldModMetadata.getAuthorList().length > 0) {
-            author = String.join(", ", forgeOldModMetadata.getAuthorList());
+            author = android.text.TextUtils.join(", ", forgeOldModMetadata.getAuthorList());
         }
         if (StringUtils.isBlank(author)) {
             author = forgeOldModMetadata.getCredits();

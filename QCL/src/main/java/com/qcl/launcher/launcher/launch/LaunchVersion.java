@@ -292,7 +292,14 @@ public class LaunchVersion {
         if (substring.equals("game_directory")) {
             return s.game_directory;
         }
-        if (substring.equals("assets_root") || substring.equals("game_assets")) {
+        if (substring.equals("game_assets")) {
+            // 1.6.x and early 1.7 read named files under --assetsDir, not SHA-1 object names.
+            String index = this.assetIndex == null ? this.assets : this.assetIndex.id;
+            String root = s.gameFileDirectory + "/assets";
+            if ("legacy".equals(index) || "pre-1.6".equals(index)) return root + "/virtual/" + index;
+            return root;
+        }
+        if (substring.equals("assets_root")) {
             return s.gameFileDirectory + "/assets";
         }
         if (substring.equals("user_properties")) {
@@ -370,13 +377,10 @@ public class LaunchVersion {
         }
         // 低版本：只有一个 minecraftArguments 整串（本身就按空格分隔），仍走逐元素渲染
         String mcArgs = this.minecraftArguments == null ? "" : this.minecraftArguments;
-        String renderedMc = renderArgument(mcArgs, gameLaunchSetting);
-        if (renderedMc != null) {
-            for (String part : renderedMc.split(" ")) {
-                if (!part.isEmpty()) {
-                    out.add(part);
-                }
-            }
+        // Split the template first. A selected game or asset directory can contain spaces.
+        for (String token : mcArgs.trim().split("\\s+")) {
+            String part = renderArgument(token, gameLaunchSetting);
+            if (part != null && !part.isEmpty()) out.add(part);
         }
         // 旧行为：低版本 json 里 arguments.game 的内容也会被追加（不加空格）
         if (arguments != null && arguments.game != null) {

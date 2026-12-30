@@ -11,11 +11,9 @@ import android.os.Handler;
 import android.os.Message;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.SimpleItemAnimator;
 import com.qcl.launcher.auth.Account;
 import com.qcl.launcher.auth.authlibinjector.AuthlibInjectorServer;
 import com.qcl.launcher.launcher.MainActivity;
@@ -30,14 +28,13 @@ import com.qcl.launcher.launcher.view.list.MaxHeightRecyclerView;
 import com.qcl.launcher.manifest.AppManifest;
 import com.qcl.launcher.utils.gson.GsonUtils;
 import com.qcl.launcher.utils.io.NetSpeed;
-import com.qcl.launcher.utils.io.NetSpeedTimer;
 import java.io.File;
 import java.util.Objects;
 import java.util.Vector;
 
 import com.qcl.launcher.R;
 /* loaded from: classes2.dex */
-public class LaunchCheckDialog extends Dialog implements View.OnClickListener, Handler.Callback {
+public class LaunchCheckDialog extends Dialog implements View.OnClickListener {
     private MainActivity activity;
     private Bundle bundle;
     private Button cancel;
@@ -45,32 +42,21 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
     private CheckJavaTask checkJavaTask;
     private CheckLibTask checkLibTask;
     private boolean java;
-    private ImageView javaState;
-    private ImageView launchState;
     private LaunchTask launchTask;
     private String launchVersion;
     private boolean lib;
-    private ImageView libState;
     private boolean login;
-    private ImageView loginState;
-    private NetSpeedTimer netSpeedTimer;
     private MaxHeightRecyclerView recyclerView;
-    private TextView speedText;
     /** ★ 1.5.0：Vulkan 检测行（仅 26.2+ 版本显示） */
     private android.widget.LinearLayout vulkanRow;
-    private ImageView vulkanState;
     /** ★ 1.5.0：Vulkan 检测是否通过；非 26.2+ 版本恒为 true（不需要检测） */
     private boolean vulkan = true;
     /** ★ 2026-10-09：Vulkan 弹窗是否真的弹出来了（没弹出来就不能一直卡住启动） */
     private boolean vulkanDialogShown;
     /** ★ 2026-10-09 用户要求：模组检测行 */
     private android.widget.LinearLayout modRow;
-    private ImageView modState;
-    private TextView modText;
     /** ★ 2026-10-09 用户要求：游戏版本检测行 */
     private android.widget.LinearLayout gameVersionRow;
-    private ImageView gameVersionState;
-    private TextView gameVersionText;
     /**
      * ★ 2026-10-09 用户要求：这两项预检**必须等玩家点按钮才继续**（之前 Vulkan 弹窗一出现
      * 启动就自己往下跑了）。默认 false = 闸门关着；检测完成后由玩家按钮开闸。
@@ -105,48 +91,31 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
      */
     private boolean launchStarted;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$throwException$0(DialogInterface dialogInterface, int i) {
-    }
+    private LaunchPanel panel;
+    private AlertDialog notice;
+    private final Handler ui = new Handler(android.os.Looper.getMainLooper());
+    private boolean checksStarted;
+    private final NetSpeed netSpeed = new NetSpeed();
+    private final Runnable report = new Runnable() {
+        @Override public void run() {
+            if (aborted || lib || !isShowing()) return;
+            String rate = netSpeed.getNetSpeed(getContext().getApplicationInfo().uid);
+            if (recyclerView.getVisibility() == View.VISIBLE) panel.downloading(rate);
+            ui.postDelayed(this, 1000);
+        }
+    };
 
     public LaunchCheckDialog(Context context, MainActivity mainActivity, String str, Bundle bundle) {
         super(context);
         this.java = false;
         this.lib = false;
         this.login = false;
+        requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         setContentView(R.layout.dialog_launch_check);
         setCancelable(false);
         // ★ 1.2.3：控制台透明 —— 只改布局不够，Dialog 窗口自带不透明背景，必须一起清掉
-        if (getWindow() != null) {
-            getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-            // ★ 2026-09 用户：「控制台移到正中间」——
-            //   Dialog 窗口的位置**只由 WindowManager.LayoutParams.gravity 决定**，
-            //   布局文件里的 layout_gravity 管它不了（那是内容在窗口内的对齐）。
-            //   所以这里显式设 CENTER，不再依赖各 ROM 的默认值（默认往往是偏上/偏左）。
-            try {
-                android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
-                lp.gravity = android.view.Gravity.CENTER;
-                getWindow().setAttributes(lp);
-            } catch (Throwable ignoreGravity) {
-                // 拿不到 attributes 就用默认
-            }
-            // ★ 1.5.0：对话框高度按屏幕自适应（对照 FCL：屏幕高 × 3/4，不低于 300dp、不高于 560dp）。
-            //   布局根已是 wrap_content + 内部 ScrollView，内容再多也能上下滑动。
-            try {
-                android.util.DisplayMetrics dm = getContext().getResources().getDisplayMetrics();
-                int quarteScreen = (int) (dm.heightPixels * 0.78f);
-                int minH = com.qcl.launcher.utils.convert.ConvertUtils.dip2px(getContext(), 300f);
-                int maxH = com.qcl.launcher.utils.convert.ConvertUtils.dip2px(getContext(), 560f);
-                int target = Math.max(minH, Math.min(maxH, quarteScreen));
-                // ★ 2026-10-09：宽度必须**等于内容宽度**，否则窗口虽居中、内容却被钉在窗口左边。
-                //   实测：窗口 0.62×1600=992px、内容固定 500dp≈750px ⇒ 面板中心 x≈679 ≠ 屏心 800。
-                //   ⇒ 取「500dp 与 92% 屏宽」的较小值，配合布局根的 layout_gravity="center" 真正居中。
-                int wantW = com.qcl.launcher.utils.convert.ConvertUtils.dip2px(getContext(), 500f);
-                int maxW = (int) (dm.widthPixels * 0.92f);
-                getWindow().setLayout(Math.min(wantW, maxW), target);
-            } catch (Throwable ignored) {
-            }
-        }
+        this.panel = new LaunchPanel(this, str);
+        com.qcl.launcher.utils.ui.LiquidGlass.attach(mainActivity, findViewById(R.id.q2_run_panel));
         this.activity = mainActivity;
         this.launchVersion = str;
         this.bundle = bundle;
@@ -154,36 +123,30 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
     }
 
     private void init() {
-        this.javaState = (ImageView) findViewById(R.id.check_java_state);
-        this.libState = (ImageView) findViewById(R.id.check_lib_state);
-        this.loginState = (ImageView) findViewById(R.id.check_account_state);
-        this.launchState = (ImageView) findViewById(R.id.check_launch_state);
-        this.speedText = (TextView) findViewById(R.id.download_speed_text);
-        // ★ 1.5.0：Vulkan 检测行（布局里默认 gone，仅 26.2+ 显示）
         this.vulkanRow = (android.widget.LinearLayout) findViewById(R.id.check_vulkan_row);
-        this.vulkanState = (ImageView) findViewById(R.id.check_vulkan_state);
         // ★ 2026-10-09 用户要求：新增「模组检测」「游戏版本检测」两行
         this.modRow = (android.widget.LinearLayout) findViewById(R.id.check_mod_row);
-        this.modState = (ImageView) findViewById(R.id.check_mod_state);
-        this.modText = (TextView) findViewById(R.id.check_mod_text);
         this.gameVersionRow = (android.widget.LinearLayout) findViewById(R.id.check_game_version_row);
-        this.gameVersionState = (ImageView) findViewById(R.id.check_game_version_state);
-        this.gameVersionText = (TextView) findViewById(R.id.check_game_version_text);
         Button button = (Button) findViewById(R.id.cancel_launch_game);
         this.cancel = button;
         button.setOnClickListener(this);
         MaxHeightRecyclerView maxHeightRecyclerView = (MaxHeightRecyclerView) findViewById(R.id.download_task_list);
         this.recyclerView = maxHeightRecyclerView;
         maxHeightRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        ((RecyclerView.ItemAnimator) Objects.requireNonNull(this.recyclerView.getItemAnimator())).setAddDuration(0L);
-        this.recyclerView.getItemAnimator().setChangeDuration(0L);
-        this.recyclerView.getItemAnimator().setMoveDuration(0L);
-        this.recyclerView.getItemAnimator().setRemoveDuration(0L);
-        ((SimpleItemAnimator) this.recyclerView.getItemAnimator()).setSupportsChangeAnimations(false);
-        NetSpeedTimer periodTime = new NetSpeedTimer(getContext(), new NetSpeed(), new Handler(this)).setDelayTime(0L).setPeriodTime(1000L);
-        this.netSpeedTimer = periodTime;
-        periodTime.startSpeedTimer();
+        maxHeightRecyclerView.setItemAnimator(null);
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (checksStarted || aborted) return;
+        checksStarted = true;
+        ui.post(report);
         startCheckTasks();
+    }
+
+    @Override protected void onStop() {
+        stopTasks();
+        super.onStop();
     }
 
     private void startCheckTasks() {
@@ -195,13 +158,14 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
 
             @Override // com.qcl.launcher.launcher.launch.check.CheckJavaTask.CheckJavaCallback
             public void onFinish(Exception exc) {
+                if (aborted) return;
                 if (exc == null) {
                     LaunchCheckDialog.this.java = true;
-                    LaunchCheckDialog.this.javaState.setBackground(LaunchCheckDialog.this.getContext().getDrawable(R.drawable.ic_baseline_done_white));
+                    panel.mark(R.id.check_java_state, true);
                     LaunchCheckDialog.this.checkState();
                     return;
                 }
-                LaunchCheckDialog.this.throwException(exc);
+                fail(R.id.check_java_state, exc);
             }
         });
         this.checkLibTask = new CheckLibTask(this.activity, this.launchVersion, new CheckLibTask.CheckLibCallback() { // from class: com.qcl.launcher.launcher.launch.check.LaunchCheckDialog.2
@@ -211,13 +175,14 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
 
             @Override // com.qcl.launcher.launcher.launch.check.CheckLibTask.CheckLibCallback
             public void onFinish(Exception exc) {
+                if (aborted) return;
                 if (exc == null) {
                     LaunchCheckDialog.this.lib = true;
-                    LaunchCheckDialog.this.libState.setBackground(LaunchCheckDialog.this.getContext().getDrawable(R.drawable.ic_baseline_done_white));
+                    panel.mark(R.id.check_lib_state, true);
                     LaunchCheckDialog.this.checkState();
                     return;
                 }
-                LaunchCheckDialog.this.throwException(exc);
+                fail(R.id.check_lib_state, exc);
             }
         });
         this.checkAccountTask = new CheckAccountTask(this.activity, new CheckAccountTask.CheckAccountCallback() { // from class: com.qcl.launcher.launcher.launch.check.LaunchCheckDialog.3
@@ -227,21 +192,27 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
 
             @Override // com.qcl.launcher.launcher.launch.check.CheckAccountTask.CheckAccountCallback
             public void onFinish(Exception exc, boolean z) {
+                if (aborted) return;
                 // ★ 1.7.3：先看有没有异常。1.7.1 的离线账号门禁在 CheckAccountTask 里返回
                 //   new Exception(...) 但 finish 仍是 false ⇒ 原代码会掉进下面的「需重新登录」
                 //   分支，对离线账号（loginServer 为空）调 getServerFromUrl(...) 得到 null，
                 //   Objects.requireNonNull 直接抛 NPE → 启动器弹出的不是门禁说明而是崩溃页。
                 if (exc != null) {
-                    LaunchCheckDialog.this.throwException(exc);
+                    fail(R.id.check_account_state, exc);
                     return;
                 }
                 if (!z) {
                     Context context = LaunchCheckDialog.this.getContext();
                     String str = LaunchCheckDialog.this.activity.publicGameSetting.account.email;
-                    LaunchCheckDialog launchCheckDialog = LaunchCheckDialog.this;
-                    new ReLoginDialog(context, str, ((AuthlibInjectorServer) Objects.requireNonNull(launchCheckDialog.getServerFromUrl(launchCheckDialog.activity.publicGameSetting.account.loginServer))).getYggdrasilService(), LaunchCheckDialog.this.activity.publicGameSetting.account, new ReLoginDialog.ReloginCallback() { // from class: com.qcl.launcher.launcher.launch.check.LaunchCheckDialog.3.1
+                    AuthlibInjectorServer server = getServerFromUrl(activity.publicGameSetting.account.loginServer);
+                    if (server == null) {
+                        fail(R.id.check_account_state, new Exception(context.getString(R.string.q2_run_server)));
+                        return;
+                    }
+                    new ReLoginDialog(context, str, server.getYggdrasilService(), LaunchCheckDialog.this.activity.publicGameSetting.account, new ReLoginDialog.ReloginCallback() { // from class: com.qcl.launcher.launcher.launch.check.LaunchCheckDialog.3.1
                         @Override // com.qcl.launcher.launcher.dialogs.account.ReLoginDialog.ReloginCallback
                         public void onRelogin(Account account) {
+                            if (aborted) return;
                             int i = 0;
                             while (true) {
                                 if (i >= LaunchCheckDialog.this.activity.uiManager.accountUI.accounts.size()) {
@@ -260,7 +231,7 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
                             LaunchCheckDialog.this.activity.uiManager.accountUI.accountListAdapter.notifyDataSetChanged();
                             LaunchCheckDialog.this.activity.uiManager.mainUI.refreshAccount();
                             LaunchCheckDialog.this.login = true;
-                            LaunchCheckDialog.this.loginState.setBackground(LaunchCheckDialog.this.getContext().getDrawable(R.drawable.ic_baseline_done_white));
+                            panel.mark(R.id.check_account_state, true);
                             LaunchCheckDialog.this.checkState();
                         }
 
@@ -273,18 +244,17 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
                 }
                 if (exc == null) {
                     LaunchCheckDialog.this.login = true;
-                    LaunchCheckDialog.this.loginState.setBackground(LaunchCheckDialog.this.getContext().getDrawable(R.drawable.ic_baseline_done_white));
+                    panel.mark(R.id.check_account_state, true);
                     LaunchCheckDialog.this.checkState();
                     return;
                 }
-                LaunchCheckDialog.this.throwException(exc);
+                fail(R.id.check_account_state, exc);
             }
         });
         this.checkJavaTask.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, new Object[0]);
         this.checkLibTask.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, this.recyclerView);
         this.checkAccountTask.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, this.activity.publicGameSetting.account);
         // ★ 2026-10-09：主题色上屏 + 两项新预检（模组 / 游戏版本）
-        applyThemeColor();
         startPreflightChecks();
     }
 
@@ -352,21 +322,14 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
             //   所以能走到这里的只剩 **26.2**。
             //   26.2 虽然也带 Vulkan 后端，但 26.3 起才把要求收紧到"必须"；
             //   26.2 弹框纯属骚扰玩家 ⇒ 这里只把检测结果画到那一行上，**不弹窗、不关闸**。
-            if (this.vulkanState != null) {
-                this.vulkanState.setBackground(
-                        ok ? this.getContext().getDrawable(R.drawable.ic_baseline_done_white)
-                           : this.getContext().getDrawable(R.drawable.ic_baseline_close_white));
-            }
+            panel.mark(R.id.check_vulkan_state, ok);
             this.vulkan = true;
             checkState();
             return;
         } catch (Throwable t) {
             // 任何异常都放行，绝不误拦玩家
             this.vulkan = true;
-            if (this.vulkanState != null) {
-                this.vulkanState.setBackground(
-                        this.getContext().getDrawable(R.drawable.ic_baseline_done_white));
-            }
+            panel.skip(R.id.check_vulkan_state);
             checkState();
         }
     }
@@ -525,47 +488,61 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
 
                 @Override // com.qcl.launcher.launcher.launch.check.LaunchTask.LaunchCallback
                 public void onFinish(Vector<String> vector) {
-                    LaunchCheckDialog.this.launchState.setBackground(LaunchCheckDialog.this.getContext().getDrawable(R.drawable.ic_baseline_done_white));
-                    LaunchCheckDialog.this.bundle.putSerializable("args", vector);
-                    String str = LaunchCheckDialog.this.launchVersion + "/qcl.cfg";
-                    if (!new File(str).exists() || GsonUtils.getPrivateGameSettingFromFile(str) == null || (!GsonUtils.getPrivateGameSettingFromFile(str).forceEnable && !GsonUtils.getPrivateGameSettingFromFile(str).enable)) {
-                        PrivateGameSetting privateGameSetting = LaunchCheckDialog.this.activity.privateGameSetting;
-                    } else {
-                        GsonUtils.getPrivateGameSettingFromFile(str);
+                    if (aborted || activity.isFinishing() || activity.isDestroyed()) return;
+                    if (vector == null) {
+                        fail(R.id.check_launch_state, null);
+                        return;
                     }
+                    LaunchCheckDialog.this.bundle.putSerializable("args", vector);
                     Intent intent = new Intent(LaunchCheckDialog.this.getContext(), (Class<?>) PojavMinecraftActivity.class);
                     intent.putExtras(LaunchCheckDialog.this.bundle);
-                    LaunchCheckDialog.this.dismiss();
-                    LaunchCheckDialog.this.activity.launch(intent);
+                    try {
+                        activity.launch(intent);
+                        panel.mark(R.id.check_launch_state, true);
+                        dismiss();
+                    } catch (RuntimeException failed) {
+                        fail(R.id.check_launch_state, failed);
+                    }
                 }
             });
             this.launchTask = launchTask;
             // ★ 1.5.0：闸门在**发起前**就关上 —— 必须在 execute 之前置位，
             //   否则 execute 后紧接着来的其它回调仍会再起一个。
             this.launchStarted = true;
+            panel.starting();
             launchTask.execute(this.activity.publicGameSetting.account);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void throwException(Exception exc) {
-        exit();
-        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-        builder.setTitle(getContext().getString(R.string.launch_failed_dialog_title));
-        builder.setMessage(exc.toString());
-        builder.setPositiveButton(getContext().getString(R.string.launch_failed_dialog_positive), new DialogInterface.OnClickListener() { // from class: com.qcl.launcher.launcher.launch.check.LaunchCheckDialog$$ExternalSyntheticLambda0
-            @Override // android.content.DialogInterface.OnClickListener
-            public final void onClick(DialogInterface dialogInterface, int i) {
-                LaunchCheckDialog.lambda$throwException$0(dialogInterface, i);
-            }
-        });
-        builder.create().show();
+    private void fail(int state, Exception error) {
+        if (aborted) return;
+        stopTasks();
+        recyclerView.setVisibility(View.GONE);
+        panel.failed(state, publicReason(error));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
+    // Avoid leaking URLs, OAuth responses, JWTs or command-line arguments into screenshots.
+    static String publicReason(Exception error) {
+        String message = error == null ? null : error.getLocalizedMessage();
+        if (message == null || message.length() > 480 || message.matches(
+                "(?is).*(https?://|bearer |authorization|token|password|cookie|secret|[A-Za-z0-9_=-]{48,}).*"))
+            return null;
+        return message.trim();
+    }
+
     public void exit() {
-        // ★ 2026-10-09：先立「已中止」旗标，再取消任务 —— 否则已排队的回调仍会跑 checkState() 把游戏启起来
+        stopTasks();
+        dismiss();
+    }
+
+    private void stopTasks() {
+        if (aborted) return;
+        ui.removeCallbacksAndMessages(null);
         this.aborted = true;
+        if (notice != null) { notice.dismiss(); notice = null; }
+        if (recyclerView.getAdapter() instanceof com.qcl.launcher.launcher.list.install.DownloadTaskListAdapter) {
+            ((com.qcl.launcher.launcher.list.install.DownloadTaskListAdapter)recyclerView.getAdapter()).clearFromCenter();
+        }
         CheckLibTask checkLibTask = this.checkLibTask;
         if (checkLibTask != null && checkLibTask.getStatus() != null && this.checkLibTask.getStatus() == AsyncTask.Status.RUNNING) {
             this.checkLibTask.cancel(true);
@@ -582,16 +559,6 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
         if (launchTask != null && launchTask.getStatus() != null && this.launchTask.getStatus() == AsyncTask.Status.RUNNING) {
             this.launchTask.cancel(true);
         }
-        dismiss();
-    }
-
-    @Override // android.os.Handler.Callback
-    public boolean handleMessage(Message message) {
-        if (message.what != 101010) {
-            return false;
-        }
-        this.speedText.setText((String) message.obj);
-        return false;
     }
 
     @Override // android.view.View.OnClickListener
@@ -601,97 +568,14 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
         }
     }
 
-    // =================★ 2026-10-09：主题色绑定 + 模组/游戏版本预检 + 统一弹窗出口=================
-
-    /** 当前主题色（读到设置里的 launcherTheme；取不到回默认斑驳森林色）。 */
-    private int themeColor() {
-        try {
-            // ★ 注意：ExteriorSettingUI.getThemeColor 返回的是**字符串**（如 "#FF556980"），必须解析
-            String s = com.qcl.launcher.launcher.uis.universal.setting.right.launcher.ExteriorSettingUI
-                    .getThemeColor(getContext(), this.activity.launcherSetting.launcherTheme);
-            return android.graphics.Color.parseColor(s);
-        } catch (Throwable t) {
-            return 0xFF865D58;
-        }
-    }
-
-    /**
-     * ★ 2026-10-09 用户要求：这个控制台要**跟设置里的主题色绑定**。
-     *
-     * <p>做法：把每行底色换成主题色的 40% 透明版，行内文字按底色亮度自动取黑/白（深浅都不瞎），
-     * 标题染成主题色。这样玩家在设置里换主题色，这个窗口跟着变。
-     */
-    private void applyThemeColor() {
-        try {
-            int color = themeColor();
-            int bg = (color & 0x00FFFFFF) | 0x66000000;
-            int fg = isDark(color) ? 0xFFFFFFFF : 0xFF000000;
-
-            View content = findViewById(android.R.id.content);
-            if (!(content instanceof android.view.ViewGroup) || ((android.view.ViewGroup) content).getChildCount() == 0) {
-                return;
-            }
-            View root = ((android.view.ViewGroup) content).getChildAt(0);
-            if (!(root instanceof android.view.ViewGroup)) {
-                return;
-            }
-            android.view.ViewGroup layout = (android.view.ViewGroup) root;
-            for (int i = 0; i < layout.getChildCount(); i++) {
-                View child = layout.getChildAt(i);
-                if (child instanceof android.widget.ScrollView) {
-                    View inner = ((android.widget.ScrollView) child).getChildAt(0);
-                    if (inner instanceof android.view.ViewGroup) {
-                        android.view.ViewGroup rows = (android.view.ViewGroup) inner;
-                        for (int j = 0; j < rows.getChildCount(); j++) {
-                            View row = rows.getChildAt(j);
-                            if (row instanceof android.widget.LinearLayout) {
-                                row.setBackgroundColor(bg);
-                                paintText(row, fg);
-                            }
-                        }
-                    }
-                } else if (child instanceof TextView) {
-                    ((TextView) child).setTextColor(color);   // 标题
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private void paintText(View v, int fg) {
-        if (v instanceof TextView) {
-            ((TextView) v).setTextColor(fg);
-            return;
-        }
-        if (v instanceof android.view.ViewGroup) {
-            android.view.ViewGroup g = (android.view.ViewGroup) v;
-            for (int i = 0; i < g.getChildCount(); i++) {
-                paintText(g.getChildAt(i), fg);
-            }
-        }
-    }
-
-    private boolean isDark(int color) {
-        double r = android.graphics.Color.red(color) / 255.0;
-        double g = android.graphics.Color.green(color) / 255.0;
-        double b = android.graphics.Color.blue(color) / 255.0;
-        return (0.2126 * r + 0.7152 * g + 0.0722 * b) < 0.5;
-    }
-
-    /**
-     * ★ 2026-10-09：统一弹窗出口。
-     * <ol>
-     *   <li>标题与按钮用**设置里的主题色**上色（用户要求绑定）；</li>
-     *   <li>延迟 600ms 再弹 —— 历史坑：在本对话框构造期直接弹，AlertDialog 拿不到窗口 token，永远弹不出来；</li>
-     *   <li>**弹不出来就立即放行**，绝不让启动流程永久卡死。</li>
-     * </ol>
-     */
+    // Use the same contrast-checked text pair as the panel, not an arbitrary background accent.
     private void showThemedGate(final String title, final String msg,
                                 final String positive, final String negative, final String neutral,
                                 final Runnable onPositive, final Runnable onNegative, final Runnable onNeutral) {
         final Runnable show = new Runnable() {
             @Override
             public void run() {
+                if (aborted || !isShowing()) return;
                 try {
                     if (LaunchCheckDialog.this.activity == null
                             || LaunchCheckDialog.this.activity.isFinishing()) {
@@ -700,7 +584,7 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
                         }
                         return;
                     }
-                    int color = themeColor();
+                    int color = com.qcl.launcher.utils.ui.PanelColors.of(activity).link;
                     AlertDialog.Builder b = new AlertDialog.Builder(LaunchCheckDialog.this.activity);
                     if (title != null) {
                         b.setTitle(title);
@@ -739,7 +623,9 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
                             }
                         });
                     }
-                    tintDialog(b.show(), color);
+                    if (notice != null && notice.isShowing()) notice.dismiss();
+                    notice = b.show();
+                    tintDialog(notice, color);
                 } catch (Throwable t) {
                     // 弹不出来 → 放行，避免卡死
                     if (onNeutral != null) {
@@ -749,7 +635,7 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
             }
         };
         try {
-            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(show, 600L);
+            ui.post(show);
         } catch (Throwable ignored) {
             show.run();
         }
@@ -776,26 +662,6 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
     }
 
     /** 万一弹窗没能弹出来，别把启动永久卡死（12 秒兜底；弹窗真出来了就不兜底）。 */
-    private void armGateSafety() {
-        try {
-            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        if (!LaunchCheckDialog.this.vulkanDialogShown) {
-                            LaunchCheckDialog.this.vulkan = true;
-                        }
-                        if (!LaunchCheckDialog.this.preflightDialogShown && !LaunchCheckDialog.this.preflight) {
-                            LaunchCheckDialog.this.preflight = true;
-                        }
-                        LaunchCheckDialog.this.checkState();
-                    } catch (Throwable ignored) {
-                    }
-                }
-            }, 12000L);
-        } catch (Throwable ignored) {
-        }
-    }
 
     /** ② 两项预检：模组检测 + 游戏版本检测（后台跑，结果回主线程上屏）。 */
     /**
@@ -863,27 +729,16 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
     }
 
     private void applyPreflight(LaunchPreflightChecks.Result mod, LaunchPreflightChecks.Result ver) {
+        if (aborted) return;
         try {
             this.modResult = mod;
             this.gameVersionResult = ver;
             boolean modOk = mod == null || mod.ok;
             boolean verOk = ver == null || ver.ok;
-            if (this.modState != null) {
-                this.modState.setBackground(getContext().getDrawable(modOk
-                        ? R.drawable.ic_baseline_done_white : R.drawable.ic_baseline_close_white));
-            }
-            if (this.modText != null) {
-                this.modText.setText(getContext().getString(R.string.launch_check_dialog_mod)
-                        + (mod == null ? "" : ("  ·  " + mod.summary)));
-            }
-            if (this.gameVersionState != null) {
-                this.gameVersionState.setBackground(getContext().getDrawable(verOk
-                        ? R.drawable.ic_baseline_done_white : R.drawable.ic_baseline_close_white));
-            }
-            if (this.gameVersionText != null) {
-                this.gameVersionText.setText(getContext().getString(R.string.launch_check_dialog_game_version)
-                        + (ver == null ? "" : ("  ·  " + ver.summary)));
-            }
+            if (mod == null || mod.summary.startsWith("跳过")) panel.skip(R.id.check_mod_state);
+            else panel.mark(R.id.check_mod_state, modOk);
+            if (ver == null || ver.summary.startsWith("跳过")) panel.skip(R.id.check_game_version_state);
+            else panel.mark(R.id.check_game_version_state, verOk);
             // 超 FCL：行本身可点 → 逐条详情
             if (this.modRow != null) {
                 this.modRow.setOnClickListener(new View.OnClickListener() {
@@ -922,8 +777,9 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
         try {
             String title = getContext().getString(versionRow
                     ? R.string.launch_check_dialog_game_version : R.string.launch_check_dialog_mod);
-            String msg = (r == null) ? "尚未完成检测。" : LaunchPreflightChecks.formatDetails(title, r);
-            showThemedGate(title, msg, null, null, "知道了", null, null, null);
+            String msg = (r == null) ? getContext().getString(R.string.q2_run_skipped)
+                    : LaunchPreflightChecks.formatDetails(title, r);
+            showThemedGate(title, msg, null, null, getContext().getString(R.string.q2_run_close), null, null, null);
         } catch (Throwable ignored) {
         }
     }
@@ -942,7 +798,7 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
                     sb.append('\n');
                 }
                 // ★ 2026-10-09 用户要求：文案要说清「该模组可能不兼容 QCL 启动器」
-                sb.append("以下模组可能不兼容 QCL 启动器：\n\n");
+                sb.append(getContext().getString(R.string.q2_run_incompatible)).append("\n\n");
                 sb.append(LaunchPreflightChecks.formatDetails(
                         getContext().getString(R.string.launch_check_dialog_mod), mod));
             }
@@ -950,7 +806,8 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener, H
         }
         this.preflightDialogShown = true;
         showThemedGate(getContext().getString(R.string.launch_check_dialog_preflight_title),
-                sb.toString(), null, "仍要启动", "取消",
+                sb.toString(), null, getContext().getString(R.string.q2_run_anyway),
+                getContext().getString(R.string.launch_check_dialog_cancel),
                 null,
                 new Runnable() {
                     @Override

@@ -569,6 +569,16 @@
           "QCL",
           "QCL2",
           1
+        ],
+        [
+          "        if (substring.equals(\"assets_root\") || substring.equals(\"game_assets\")) {\n            return s.gameFileDirectory + \"/assets\";\n        }",
+          "        if (substring.equals(\"game_assets\")) {\n            // 1.6.x and early 1.7 read named files under --assetsDir, not SHA-1 object names.\n            String index = this.assetIndex == null ? this.assets : this.assetIndex.id;\n            String root = s.gameFileDirectory + \"/assets\";\n            if (\"legacy\".equals(index) || \"pre-1.6\".equals(index)) return root + \"/virtual/\" + index;\n            return root;\n        }\n        if (substring.equals(\"assets_root\")) {\n            return s.gameFileDirectory + \"/assets\";\n        }",
+          1
+        ],
+        [
+          "        String renderedMc = renderArgument(mcArgs, gameLaunchSetting);\n        if (renderedMc != null) {\n            for (String part : renderedMc.split(\" \")) {\n                if (!part.isEmpty()) {\n                    out.add(part);\n                }\n            }\n        }",
+          "        // Split the template first. A selected game or asset directory can contain spaces.\n        for (String token : mcArgs.trim().split(\"\\\\s+\")) {\n            String part = renderArgument(token, gameLaunchSetting);\n            if (part != null && !part.isEmpty()) out.add(part);\n        }",
+          1
         ]
       ]
     ],

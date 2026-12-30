@@ -274,7 +274,7 @@ public class DownloadResourcePackUI extends BaseUI implements View.OnClickListen
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadResourcePackUI, this.activity, this.context, false);
-        this.activity.uiManager.downloadUI.startDownloadResourcePackUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        this.activity.uiManager.downloadUI.startDownloadResourcePackUI.setSelected(true);
         init();
     }
 
@@ -283,7 +283,7 @@ public class DownloadResourcePackUI extends BaseUI implements View.OnClickListen
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadResourcePackUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadResourcePackUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.downloadUI.startDownloadResourcePackUI.setSelected(false);
         }
     }
 

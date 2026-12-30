@@ -11,6 +11,7 @@
      ★ 自适应：全用 dp/sp；文字 singleLine + ellipsize，窄屏自动省略，不会撑高行。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/item"
+    android:minHeight="40dp"
     android:clickable="true"
     android:focusable="true"
     android:paddingLeft="10dp"
@@ -32,9 +33,10 @@
 
     <TextView
         android:id="@+id/id"
+        android:layout_weight="1.15"
         android:layout_gravity="center_vertical"
         android:layout_marginStart="8dp"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:singleLine="true"
         android:ellipsize="end"
@@ -43,7 +45,7 @@
 
     <TextView
         android:id="@+id/type"
-        android:tag="text_primary_color"
+        android:maxWidth="104dp"
         android:layout_gravity="center_vertical"
         android:layout_marginStart="6dp"
         android:layout_width="wrap_content"
@@ -53,16 +55,13 @@
         android:textSize="11sp"
         android:textColor="@color/colorLinkBlue" />
 
-    <View
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
     <TextView
         android:id="@+id/release_time"
+        android:layout_weight="1"
+        android:gravity="end"
         android:layout_gravity="center_vertical"
         android:layout_marginStart="6dp"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:singleLine="true"
         android:textSize="11sp"
@@ -76,9 +75,9 @@
         android:id="@+id/wiki"
         android:layout_gravity="center_vertical"
         android:layout_marginStart="8dp"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:padding="2dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:padding="6dp"
         android:scaleType="centerInside"
         android:src="@drawable/ic_baseline_earth_black"
         android:background="?android:attr/selectableItemBackgroundBorderless"

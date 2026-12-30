@@ -3,6 +3,8 @@
          与 values/themes.xml 同名同结构，只在系统夜间模式下生效。
          关键：把 Light 主题里"默认近白"的那几个窗口属性改成深色。 -->
     <style name="Theme.HelloMinecraftLauncherPocketEdition" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="editTextStyle">@style/QclPanelEdit</item>
+        <item name="android:editTextStyle">@style/QclPanelEdit</item>
         <!-- Primary brand color：斑驳森林色在深浅底上都成立，保持不变 -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryVariant">@color/colorPrimary</item>

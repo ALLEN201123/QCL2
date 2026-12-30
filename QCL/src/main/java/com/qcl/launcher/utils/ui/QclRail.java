@@ -14,7 +14,7 @@ public final class QclRail extends ViewGroup {
         super.onFinishInflate();
         for (int i=0; i<getChildCount(); i++) {
             View item=getChildAt(i);
-            item.setTooltipText(item.getContentDescription());
+            androidx.appcompat.widget.TooltipCompat.setTooltipText(item, item.getContentDescription());
         }
     }
     @Override protected void onMeasure(int w, int h) {

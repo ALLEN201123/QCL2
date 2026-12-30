@@ -5,7 +5,9 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.2.2'
+        // Only 32-bit x86 needs the JDK 11 NIO backport. Keep the other four APKs unchanged.
+        classpath(System.getProperty("arch") == "x86" ?
+            "com.android.tools.build:gradle:7.4.2" : "com.android.tools.build:gradle:7.2.2")
         // ★ 1.5.0：主界面人物改用 FCL 的 glTF 管线（skin/gltf/*.kt），需要 Kotlin 支持。
         //   AGP 7.2.2 与 Kotlin Gradle Plugin 1.8.22 兼容。
         classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.22'
@@ -17,4 +19,17 @@ buildscript {
 
 task clean(type: Delete) {
     delete rootProject.buildDir
+}
+// The input/render subproject stays sealed. Target Nougat for this one ABI only.
+// All packaged game native libraries are still checked by tools/verify_input.py.
+if (System.getProperty("arch") == "x86") {
+    subprojects { module ->
+        if (module.name in ["PojavLauncher", "ZipFileSystem"]) {
+            module.plugins.withId("com.android.library") {
+                module.androidComponents.finalizeDsl { dsl ->
+                    dsl.defaultConfig.minSdk = 24
+                }
+            }
+        }
+    }
 }

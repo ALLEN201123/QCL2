@@ -262,7 +262,7 @@ public class DownloadWorldUI extends BaseUI implements View.OnClickListener, Ada
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadWorldUI, this.activity, this.context, false);
-        this.activity.uiManager.downloadUI.startDownloadWorldUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        this.activity.uiManager.downloadUI.startDownloadWorldUI.setSelected(true);
         init();
     }
 
@@ -271,7 +271,7 @@ public class DownloadWorldUI extends BaseUI implements View.OnClickListener, Ada
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadWorldUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadWorldUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.downloadUI.startDownloadWorldUI.setSelected(false);
         }
     }
 

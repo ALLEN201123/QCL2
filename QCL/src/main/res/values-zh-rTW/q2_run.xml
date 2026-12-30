@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_run_title">遊戲啟動</string>
+    <string name="q2_run_checking">啟動檢查</string>
+    <string name="q2_run_starting">正在啟動</string>
+    <string name="q2_run_ready">準備就緒</string>
+    <string name="q2_run_error">啟動失敗</string>
+    <string name="q2_run_cancel">取消啟動</string>
+    <string name="q2_run_close">關閉</string>
+    <string name="q2_run_game_version">遊戲版本</string>
+    <string name="q2_run_mod">模組相容性</string>
+    <string name="q2_run_java">Java 執行環境</string>
+    <string name="q2_run_lib">遊戲檔案與資源</string>
+    <string name="q2_run_account">帳戶驗證</string>
+    <string name="q2_run_launch">啟動遊戲</string>
+    <string name="q2_run_vulkan">Vulkan 支援</string>
+    <string name="q2_run_waiting">等待中</string>
+    <string name="q2_run_active">檢查中</string>
+    <string name="q2_run_done">已完成</string>
+    <string name="q2_run_caution">需留意</string>
+    <string name="q2_run_failed">失敗</string>
+    <string name="q2_run_stopped">已停止</string>
+    <string name="q2_run_details">查看詳情</string>
+    <string name="q2_run_retry">請檢查所選版本後重試。</string>
+    <string name="q2_run_server">登入伺服器無法使用，請檢查帳戶設定。</string>
+    <string name="q2_run_incompatible">下列模組可能與 QCL 2 不相容。</string>
+    <string name="q2_run_anyway">仍要啟動</string>
+    <string name="q2_run_count">%1$d / %2$d</string>
+    <string name="q2_run_skipped">未檢查</string>
+    <string name="q2_run_downloading">下載中</string>
+    <string name="q2_glass">液態玻璃</string>
+    <string name="q2_glass_info">讓面板透出柔化的桌布。關閉可減少圖形負擔。</string>
+</resources>
