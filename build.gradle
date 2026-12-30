@@ -5,8 +5,8 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        // Only 32-bit x86 needs the JDK 11 NIO backport. Keep the other four APKs unchanged.
-        classpath(System.getProperty("arch") == "x86" ?
+        // Both 32-bit standalone APKs require the JDK 11 NIO backport on Android 7.
+        classpath((System.getProperty("arch", "all") in ["arm", "x86"]) ?
             "com.android.tools.build:gradle:7.4.2" : "com.android.tools.build:gradle:7.2.2")
         // ★ 1.5.0：主界面人物改用 FCL 的 glTF 管线（skin/gltf/*.kt），需要 Kotlin 支持。
         //   AGP 7.2.2 与 Kotlin Gradle Plugin 1.8.22 兼容。
@@ -20,9 +20,10 @@ buildscript {
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
-// The input/render subproject stays sealed. Target Nougat for this one ABI only.
+// Universal and both 64-bit APKs keep the API 26 floor. Do not lower all library manifests.
 // All packaged game native libraries are still checked by tools/verify_input.py.
-if (System.getProperty("arch") == "x86") {
+ext.qcl2Nougat32 = System.getProperty("arch", "all") in ["arm", "x86"]
+if (rootProject.ext.qcl2Nougat32) {
     subprojects { module ->
         if (module.name in ["PojavLauncher", "ZipFileSystem"]) {
             module.plugins.withId("com.android.library") {

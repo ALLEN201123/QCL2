@@ -10,6 +10,12 @@
 >
 > QCL 2 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责。需要帮助请[提交项目工单](https://github.com/ALLEN201123/QCL2/issues/new/choose)。
 
+## Android 7.0 / 7.1 · Alpha 1.0.3 源码
+
+32 位 ARM 手机选 **arm（armeabi-v7a）**，32 位 Intel 设备或模拟器选 **x86**。这两个独立包最低 Android 7.0（API 24），在 Android 7.x 使用 Holy GL4ES。**arm64、x86_64 和 universal** 仍需 Android 8.0（API 26）。实际能运行的游戏还取决于 Java、内存和 GPU。
+
+以下链接是已发布的旧包。Alpha 1.0.2 的 ARM 包没有追溯更改。
+
 ## Alpha 1.0.2 · 公开测试 · `versionCode 3`
 
 翻新首页、启动检查、版本管理、安装与下载、账户、联机、工具和设置。**液态玻璃**开关固定在**设置左上角**，默认关闭，点击整行或开关即可切换。分类列表可独立滚动。通过「设置 → 关于 → 全部版本」可查看预发布版。
@@ -22,7 +28,7 @@
 
 测试版在 GitHub 标记为 **Pre-release**。只看正式版的入口可能为空，请用上方链接查看。
 
-只选一个 APK。仅 **32 位 x86** 支持 Android 7.0/7.1，使用 Holy GL4ES；其他安装包需 Android 8.0 及以上。建议先用存档副本测试。
+只选一个 APK。下表是 **1.0.2** 的安装要求，该版仅 **32 位 x86** 支持 Android 7.0/7.1，使用 Holy GL4ES；其他安装包需 Android 8.0 及以上。建议先用存档副本测试。
 
 | 设备 | 安装包 | 最低 Android |
 | :-- | :-- | :-- |

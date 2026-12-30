@@ -10,6 +10,12 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 >
 > [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
+## Android 7.0 / 7.1 · Alpha 1.0.3 source
+
+Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devices. These two standalone APKs target Android 7.0 (API 24) or later and use Holy GL4ES on Nougat. **arm64, x86_64 and universal** still require Android 8.0 (API 26). Game compatibility also depends on the JVM, memory and GPU.
+
+The downloads below are for the previous release. Its ARM APK has not changed.
+
 ## Alpha 1.0.2 · Public preview · `versionCode 3`
 
 The home screen, launch checks, instances, downloads, installation, accounts, multiplayer, tools and settings have a new layout. **Liquid glass** is pinned at the top left of **Settings** and is off by default. Tap the row or the switch to change it. The categories scroll independently. **Settings → About → All releases** includes prereleases.
@@ -22,7 +28,7 @@ The APK does not include the game client or grant a license. Playing requires a 
 
 These builds are marked **Pre-release**, not stable. If a stable-only view looks empty, open the release list above.
 
-Choose one APK. Only 32-bit x86 supports Android 7.0/7.1, using Holy GL4ES. The other APKs require Android 8.0 or later. Back up your worlds first.
+Choose one APK. In the 1.0.2 packages below, only 32-bit x86 supports Android 7.0/7.1, using Holy GL4ES. The other APKs require Android 8.0 or later. Back up your worlds first.
 
 | Device | APK | Android |
 | :-- | :-- | :-- |

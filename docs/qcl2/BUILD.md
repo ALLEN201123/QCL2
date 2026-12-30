@@ -4,10 +4,10 @@
 
 | 项 | 值 |
 | --- | --- |
-| 应用名 / 版本 | QCL 2 / Alpha 1.0.2（versionCode 3） |
+| 应用名 / 版本 | QCL 2 / Alpha 1.0.3（versionCode 4） |
 | Android 安装包名 | `com.qcl.launcher.v2` |
 | Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
-| 最低 / 目标 API | 仅 x86 独立包 24 / 34，其余 26 / 34 |
+| 最低 / 目标 API | arm（armeabi-v7a）和 x86 独立包 24 / 34；arm64、x86_64、all 为 26 / 34 |
 | 源码基线 | `0582c674432d29cb70467cdec49b5ab2cdc05cef` |
 | 输入与渲染基线 | QCL 1.7.6 · `6f9dbdc4ad808afae0e7b3fc9d396cb54af776d1` |
 | CE 资料 | `f02b4350cbb2e5c6df4295f07e2a61ae1140dc9a` 的本地索引和可读取对象，非完整检出 |
@@ -22,13 +22,13 @@ JDK 17、Gradle 7.5.1（项目 wrapper，固定 SHA-256）、Android SDK Platfor
 .\gradlew.bat --no-daemon -Darch=arm64 :QCL:assembleRelease
 ```
 
-32 位 x86 用 `-Darch=x86`：采用 AGP 7.4.2 和 `desugar_jdk_libs_nio:2.0.3`，给 Android 7 补齐常用 NIO 路径和时间 API。仅此变体叠加 `src/x86Nougat/AndroidManifest.xml`。其中 SimpleFPEWrapper 是无组件的纯原生可选层，Android 7 强制使用自带 FPE 的 Holy GL4ES，不启用该可选层；Android 8 及以上保留原选择。其他变体继续用 AGP 7.2.2。更换架构请用独立构建目录或先清理上一个构建的输出，避免打包残留。
+32 位 ARM 用 `-Darch=arm`，32 位 x86 用 `-Darch=x86`，两个独立包都采用 AGP 7.4.2 和 `desugar_jdk_libs_nio:2.0.3`，给 Android 7 补齐常用 NIO 路径和时间 API。仅此两个变体共用历史路径下的 `src/x86Nougat/AndroidManifest.xml`。其中 SimpleFPEWrapper 是无组件的纯原生可选层，Android 7 强制使用自带 FPE 的 Holy GL4ES，不启用该可选层；Android 8 及以上保留原选择。其他变体继续用 AGP 7.2.2。更换架构请用独立构建目录或先清理上一个构建的输出，避免打包残留。
 
 在 Linux 使用 `sh ./gradlew --no-daemon -Darch=arm64 :QCL:assembleRelease`。架构参数可选 `arm64`、`arm`、`x86_64`、`x86`、`all`；最后一个产物标为 `universal`。APK 在 `QCL/build_alt/outputs/apk/release/`。运行库已在源码内；首次构建仍可能需要下载 Gradle 依赖。未提供签名材料时，本地 Alpha 构建默认使用开发机的调试证书，与公开 APK 不同。`-Pqcl2Unsigned=true` 输出未签名包，供独立签名流程使用。正式包请按[发布检查表](../releases/README.md)复核。
 
 **发布构建。** 公开 APK 在独立工作目录中从本版源码构建，锁定的输入和渲染库对应 QCL 1.7.6 正式包。已编译的原生库逐文件核对后再打包，Gradle 输出未签名包，最后由二代专用密钥签名。普通 NDK 重建的 GNU Build ID 可能不同，开发机也没有公开版的私钥，因此不能直接比较整包哈希来判断重建结果。
 
-根项目仍沿用 AGP 7.2.2 与 Kotlin 1.8.22。旧版 lint 在处理新 Kotlin 元数据时会输出版本不匹配，且会提示 compileSdk 34 超出旧插件的测试范围。构建退出码、APK 签名、资源及运行时测试另有记录，这些结果不等于消除了 lint 兼容性问题。
+32 位独立包使用 AGP 7.4.2，其他包沿用 AGP 7.2.2，均使用 Kotlin 1.8.22。旧版 lint 在处理新 Kotlin 元数据时会输出版本不匹配，且会提示 compileSdk 34 超出旧插件的测试范围。构建退出码、APK 签名、资源及运行时测试另有记录，这些结果不等于消除了 lint 兼容性问题。
 
 ## 无网络复核 / Offline verification
 
@@ -37,7 +37,7 @@ Python 3.9+、JDK 17。`check_alpha.py` 优先使用 Gradle 缓存中本项目�
 ```powershell
 python -B -X utf8 tools/verify_input.py
 python -B -X utf8 tools/check_alpha.py
-python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.2-arm64.apk
+python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.3-arm.apk
 ```
 
 - `verify_input.py` 核对输入与渲染锁中的 530 个文件以及 5 个仅作路径或品牌调整的适配文件。提供 APK 时还核对相应 ABI 的原生库、Java、LWJGL、触控资源与注入组件。锁文件为 `tools/input-1.7.6.json`。

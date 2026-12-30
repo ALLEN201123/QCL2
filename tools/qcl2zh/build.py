@@ -45,7 +45,7 @@ def build(jdk,ndk,temp,check=False,host=None):
     original=source.read_bytes()
     for abi,cpu in ABIS.items():
         lib=temp/('qcl2zh-'+abi+'.so')
-        run([clang,'--target='+cpu+'-linux-android'+('eabi' if cpu=='armv7a' else '')+('24' if cpu=='i686' else '26'),
+        run([clang,'--target='+cpu+'-linux-android'+('eabi' if cpu=='armv7a' else '')+('24' if cpu in ('armv7a','i686') else '26'),
             *common,'-I.','-fvisibility=hidden','-fPIC','-shared','-nostdlib','-fno-stack-protector',
             '-Wl,-z,max-page-size=16384,-z,relro,-z,now,-z,noexecstack,--no-undefined,--gc-sections,--build-id=sha1',
             '-Wl,-soname,libqcl2zh.so','-s',source,'-o',lib.name],temp)

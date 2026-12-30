@@ -1,4 +1,20 @@
-# QCL 2 · Alpha 1.0.2 公开测试
+# QCL 2 · Alpha 1.0.3 候选版
+
+**versionCode 4**。这次扩展的是 32 位 ARM 的安装与启动兼容性，不是修改旧版本的发布附件。
+
+| APK 后缀 | Android 最低版本 | 适用架构 |
+| --- | --- | --- |
+| arm | 7.0 / API 24 | 32 位 ARM，armeabi-v7a |
+| x86 | 7.0 / API 24 | 32 位 Intel |
+| arm64、x86_64、universal | 8.0 / API 26 | 两个 64 位包和通用包 |
+
+Android 7.x 使用 Holy GL4ES。Java NIO 和时间 API 使用兼容库；旧版中文代理的 ARMv7 构建目标同步下调到 API 24。不能据此承诺每台设备都能运行所有游戏版本。
+
+**English** · The 32-bit arm and x86 standalone APKs now target API 24. The other three APKs remain at API 26. The historical download links below still point to Alpha 1.0.2.
+
+---
+
+# QCL 2 · Alpha 1.0.2 公开测试（原版下载）
 
 **Quanta Craft Launcher 2** · Android 8.0+（仅 32 位 x86 独立包 Android 7.0+） · `com.qcl.launcher.v2` · versionCode 3 · 预发布版
 

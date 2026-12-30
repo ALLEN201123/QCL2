@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:tools="http://schemas.android.com/tools">
-    <!-- x86 only. This AAR is native-only (empty classes.jar, no components).
+    <!-- Shared by the 32-bit ARMv7 and x86 standalone APKs. This AAR is native-only (empty classes.jar, no components).
          GameLaunchSetting forces Holy GL4ES on API 24/25. It has its own FPE;
          the optional SimpleFPEWrapper library remains available on API 26+. -->
     <uses-sdk tools:overrideLibrary="top.mobilegl.simplefpewrapper" />
