@@ -10,37 +10,35 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 >
 > [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
-## Android 7.0 / 7.1 · Alpha 1.0.3 source
+## Alpha 1.0.3 · Public preview · `versionCode 4`
 
-Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devices. These two standalone APKs target Android 7.0 (API 24) or later and use Holy GL4ES on Nougat. **arm64, x86_64 and universal** still require Android 8.0 (API 26). Game compatibility also depends on the JVM, memory and GPU.
+Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devices. These two standalone APKs require Android 7.0 (API 24) or later and use Holy GL4ES on Nougat. **arm64, x86_64 and universal** still require Android 8.0 (API 26). Game compatibility also depends on the JVM, memory and GPU.
 
-The downloads below are for the previous release. Its ARM APK has not changed.
-
-## Alpha 1.0.2 · Public preview · `versionCode 3`
-
-The home screen, launch checks, instances, downloads, installation, accounts, multiplayer, tools and settings have a new layout. **Liquid glass** is pinned at the top left of **Settings** and is off by default. Tap the row or the switch to change it. The categories scroll independently. **Settings → About → All releases** includes prereleases.
+**New in 1.0.3:** The 32-bit ARM build now supports installation on Android 7.0 and 7.1, alongside x86. This change does not affect older APKs. Use the links below to update manually. The in-app update feed has not changed.
 
 **Sign-in status:** The App ID has been submitted for review. Approval is not confirmed. This build has no approved Microsoft client ID built in and still has an offline launch path that does not verify game ownership. **A local account is not proof of ownership.** Please limit testing to the launcher UI, runtimes, copies of your worlds and update checks.
 
 The APK does not include the game client or grant a license. Playing requires a valid Java Edition entitlement, authentication and ownership verification. Obtain game files only from authorized sources. See [account details](docs/qcl2/ACCOUNT_ACCESS.md), the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and [Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).
 
-**[All releases, including previews](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
+**[All releases, including previews](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
 
 These builds are marked **Pre-release**, not stable. If a stable-only view looks empty, open the release list above.
 
-Choose one APK. In the 1.0.2 packages below, only 32-bit x86 supports Android 7.0/7.1, using Holy GL4ES. The other APKs require Android 8.0 or later. Back up your worlds first.
+**Android 7:** Choose the matching standalone 32-bit APK. Do not choose Universal.
 
 | Device | APK | Android |
 | :-- | :-- | :-- |
-| Most Android phones | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.2/QCL2-Alpha-1.0.2-arm64.apk) | 8.0+ |
-| 32-bit ARM phones | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.2/QCL2-Alpha-1.0.2-arm.apk) | 8.0+ |
-| 32-bit Intel devices or emulators | [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.2/QCL2-Alpha-1.0.2-x86.apk) | 7.0+ |
-| 64-bit Intel devices or emulators | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.2/QCL2-Alpha-1.0.2-x86_64.apk) | 8.0+ |
-| Unsure of architecture | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.2/QCL2-Alpha-1.0.2-universal.apk) | 8.0+ |
+| Most Android phones | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-arm64.apk) | 8.0+ |
+| 32-bit ARM phones | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-arm.apk) | 7.0+ |
+| 32-bit Intel devices or emulators | [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-x86.apk) | 7.0+ |
+| 64-bit Intel devices or emulators | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-x86_64.apk) | 8.0+ |
+| Unsure of architecture | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-universal.apk) | 8.0+ |
 
-[Source ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.2/QCL2-Alpha-1.0.2-source.zip) · [SHA-256 checksums](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.2/SHA256SUMS.txt) · [Installation notes and certificate](RELEASE_NOTES.md) · [Report a bug](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md)
+[Source ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-source.zip) · [SHA-256 checksums](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/SHA256SUMS.txt) · [Installation notes and certificate](RELEASE_NOTES.md) · [Report a bug](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md)
 
 **Back up your worlds first.** Local debug builds use a different signature. Do not delete your only copy to install this preview. Uninstalling removes app-specific storage and the private Classic save registry. A `.mine` file alone cannot restore that registry.
+
+**Settings → Liquid glass** is off by default. Find earlier previews under **Settings → About → All releases**.
 
 ## Migrating from QCL 1
 
