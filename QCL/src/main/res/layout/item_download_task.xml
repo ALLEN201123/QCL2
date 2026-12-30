@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:paddingTop="3dp"
-    android:paddingBottom="3dp"
-    android:background="@color/colorTransparent"
+    android:paddingTop="4dp"
+    android:paddingBottom="7dp"
+    android:background="@drawable/flow_panel"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content" android:paddingStart="9dp" android:paddingEnd="9dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:singleLine="true"
         android:textColor="@color/colorPureBlack"
-        android:textSize="11sp"
-        android:id="@+id/download_task_name"/>
+        android:textSize="13sp"
+        android:id="@+id/download_task_name" android:fontFamily="sans-serif-medium" android:ellipsize="middle"/>
 
     <ProgressBar
         android:tag="tint_accent_color"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="5dp"
         android:max="100"
         android:indeterminateDrawable="@drawable/progress_indeterminate"
         style="@style/Widget.AppCompat.ProgressBar.Horizontal"
-        android:id="@+id/download_task_progress"/>
+        android:id="@+id/download_task_progress" android:progressDrawable="@drawable/flow_progress" android:minHeight="5dp" android:maxHeight="5dp"/>
 
 </LinearLayout>

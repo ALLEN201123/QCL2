@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:paddingTop="30dp"
-    android:paddingLeft="20dp"
-    android:paddingRight="20dp"
+    android:paddingTop="11dp"
+    
+    
     android:paddingBottom="10dp"
-    android:background="@drawable/qcl_sheet"
+    android:background="@drawable/flow_modal"
     android:layout_width="500dp"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content" android:paddingStart="14dp" android:paddingEnd="14dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/colorPureBlack"
-        android:textSize="@dimen/text_size_big"
-        android:text="@string/dialog_add_offline_account_title"/>
+        android:textSize="17sp"
+        android:text="@string/dialog_add_offline_account_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_avatar" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <ScrollView
         android:layout_marginTop="15dp"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -33,33 +33,33 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/dialog_add_offline_account_name"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textSize="13sp"
+                    android:textColor="@color/colorPureBlack" android:layout_weight="1" android:gravity="center_vertical"/>
 
                 <View
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:layout_weight="1"/>
+                    />
 
                 <EditText
                     android:textSize="@dimen/text_size_middle"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:background="@color/colorLightGray"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:background="@drawable/flow_field"
                     android:singleLine="true"
-                    android:layout_width="390dp"
-                    android:layout_height="36dp"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
                     android:layout_gravity="center"
-                    android:id="@+id/edit_user_name" />
+                    android:id="@+id/edit_user_name"  style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical" android:layout_weight="2.5" android:layout_marginStart="7dp"/>
 
             </LinearLayout>
 
             <LinearLayout
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="10dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
@@ -86,13 +86,13 @@
 
             <LinearLayout
                 android:id="@+id/show_advance_setting"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="10dp"
                 android:padding="5dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/flow_option"
                 android:clickable="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal" android:minHeight="42dp">
 
                 <TextView
                     android:layout_marginStart="5dp"
@@ -116,35 +116,35 @@
             <LinearLayout
                 android:id="@+id/edit_uuid_layout"
                 android:visibility="gone"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="10dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/dialog_add_offline_account_uuid"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textSize="13sp"
+                    android:textColor="@color/colorPureBlack" android:layout_weight="1" android:gravity="center_vertical"/>
 
                 <View
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:layout_weight="1"/>
+                    />
 
                 <EditText
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
                     android:hint="fc5bc365-aedf-30a8-8b89-04e462e29bde"
                     android:textSize="@dimen/text_size_middle"
-                    android:background="@color/colorLightGray"
+                    android:background="@drawable/flow_field"
                     android:singleLine="true"
-                    android:layout_width="390dp"
-                    android:layout_height="36dp"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
                     android:layout_gravity="center"
-                    android:id="@+id/edit_uuid" />
+                    android:id="@+id/edit_uuid"  style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical" android:layout_weight="2.5" android:layout_marginStart="7dp"/>
 
             </LinearLayout>
 
@@ -152,8 +152,8 @@
                 android:id="@+id/hint_layout"
                 android:visibility="gone"
                 android:padding="10dp"
-                android:background="@drawable/launcher_view_yellow"
-                android:layout_marginTop="20dp"
+                android:background="@drawable/flow_notice"
+                android:layout_marginTop="10dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
@@ -208,26 +208,26 @@
         <Button
             android:singleLine="true"
             android:textAllCaps="false"
-            android:layout_width="60dp"
-            android:layout_height="40dp"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
             android:gravity="center"
             android:text="@string/dialog_add_offline_account_login"
-            android:textSize="15sp"
-            android:textColor="@color/colorLinkBlue"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/login_offline"/>
+            android:textSize="13sp"
+            android:textColor="@color/colorPureWhite"
+            android:background="@drawable/flow_primary"
+            android:id="@+id/login_offline" style="@style/FlowButton" android:minWidth="64dp" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="0dp" android:paddingBottom="0dp" android:minHeight="42dp" android:layout_marginStart="4dp"/>
 
         <Button
             android:singleLine="true"
             android:textAllCaps="false"
-            android:layout_width="60dp"
-            android:layout_height="40dp"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
             android:gravity="center"
             android:text="@string/dialog_add_offline_account_cancel"
-            android:textSize="15sp"
-            android:textColor="@color/colorPureBlack"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/cancel_login_offline"/>
+            android:textSize="13sp"
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/cancel_login_offline" style="@style/FlowButton" android:minWidth="64dp" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="0dp" android:paddingBottom="0dp" android:minHeight="42dp" android:layout_marginStart="4dp"/>
 
     </LinearLayout>
 

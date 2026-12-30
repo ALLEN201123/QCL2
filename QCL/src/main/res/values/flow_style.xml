@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="flow_glass_listener"/>
+    <item type="id" name="flow_glass_hook"/>
+    <item type="id" name="flow_glass_preview"/>
+    <item type="id" name="flow_glass_rail"/>
+    <item type="id" name="flow_scene_tag"/>
+    <dimen name="flow_rail_width">148dp</dimen>
+    <dimen name="flow_dialog_padding">14dp</dimen>
+    <dimen name="flow_surface_padding">10dp</dimen>
+    <style name="FlowTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/colorPureBlack</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="FlowCaption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/qcl_detail</item>
+    </style>
+    <style name="FlowSection">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/colorLinkBlue</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:minHeight">28dp</item>
+    </style>
+    <style name="FlowButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/flow_button</item>
+        <item name="android:textColor">@color/flow_action_ink</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">42dp</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+    <style name="FlowField" parent="QclPanelEdit">
+        <item name="android:background">@drawable/flow_field</item>
+        <item name="android:paddingLeft">11dp</item>
+        <item name="android:paddingRight">11dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColorHint">@color/qcl_detail</item>
+        <item name="android:textColor">@color/colorPureBlack</item>
+    </style>
+    <style name="FlowRow">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">46dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:background">@drawable/flow_option</item>
+    </style>
+</resources>

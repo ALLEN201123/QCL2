@@ -8,7 +8,7 @@
     android:clickable="true"
     android:focusable="true"
     android:id="@+id/item"
-    android:background="@drawable/launcher_button_white_blue"
+    android:background="@drawable/flow_button"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 

@@ -17,7 +17,7 @@
         android:clickable="true"
         android:focusable="true"
         android:id="@+id/item"
-        android:background="@drawable/launcher_button_white_blue"
+        android:background="@drawable/flow_button"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -42,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:id="@+id/name"
                 android:textColor="@color/colorPureBlack"
-                android:textSize="@dimen/text_size_middle"/>
+                android:textSize="@dimen/text_size_middle" android:fontFamily="sans-serif-medium"/>
 
             <TextView
                 android:singleLine="true"
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/qcl_detail"
                 android:id="@+id/info"
-                android:textSize="@dimen/text_size_small"/>
+                android:textSize="12sp"/>
 
         </LinearLayout>
 

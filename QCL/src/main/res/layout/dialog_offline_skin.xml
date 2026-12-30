@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="horizontal"
-    android:background="@drawable/launcher_view_white"
+    android:background="@drawable/flow_card"
     android:id="@+id/dialog_offline_skin"
     android:visibility="gone"
     android:padding="20dp"
@@ -16,13 +16,13 @@
         android:orientation="vertical">
 
         <TextView
-            android:singleLine="true"
+            
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/dialog_offline_skin_title"
-            android:textSize="@dimen/text_size_big"
+            android:textSize="17sp"
             android:textColor="@color/colorPureBlack"
-            android:textStyle="bold"/>
+            android:textStyle="bold" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_avatar" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
         <LinearLayout
             android:layout_marginTop="20dp"
@@ -48,7 +48,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            tools:ignore="NestedWeights">
+            tools:ignore="NestedWeights" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -227,13 +227,13 @@
                             android:paddingLeft="8dp"
                             android:paddingRight="8dp"
                             android:singleLine="true"
-                            android:background="@color/colorLightGray"
+                            android:background="@drawable/flow_field"
                             android:layout_width="180dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:textSize="@dimen/text_size_middle"
                             android:textColor="@color/colorPureBlack"
                             android:id="@+id/edit_skin_path"
-                            android:layout_gravity="center" />
+                            android:layout_gravity="center"  style="@style/FlowField" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
 
                         <ImageButton
                             android:layout_marginEnd="15dp"
@@ -267,13 +267,13 @@
                             android:paddingLeft="8dp"
                             android:paddingRight="8dp"
                             android:singleLine="true"
-                            android:background="@color/colorLightGray"
+                            android:background="@drawable/flow_field"
                             android:layout_width="180dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:textSize="@dimen/text_size_middle"
                             android:textColor="@color/colorPureBlack"
                             android:id="@+id/edit_cape_path"
-                            android:layout_gravity="center" />
+                            android:layout_gravity="center"  style="@style/FlowField" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
 
                         <ImageButton
                             android:layout_marginEnd="15dp"
@@ -298,7 +298,7 @@
 
                     <LinearLayout
                         android:padding="10dp"
-                        android:background="@drawable/launcher_view_blue"
+                        android:background="@drawable/flow_bubble"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
@@ -363,16 +363,16 @@
                             android:paddingLeft="8dp"
                             android:paddingRight="8dp"
                             android:singleLine="true"
-                            android:background="@color/colorLightGray"
+                            android:background="@drawable/flow_field"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:textSize="@dimen/text_size_middle"
                             android:textColor="@color/colorPureBlack"
                             android:id="@+id/edit_blessing_server"
                             android:hint="@string/dialog_offline_skin_blessing_hint"
                             android:layout_gravity="center"
                             android:layout_marginStart="10dp"
-                            android:layout_weight="1"/>
+                            android:layout_weight="1" style="@style/FlowField" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
 
                     </LinearLayout>
 
@@ -414,27 +414,27 @@
                 android:textAllCaps="false"
                 android:layout_marginStart="12dp"
                 android:layout_width="60dp"
-                android:layout_height="36dp"
+                android:layout_height="40dp"
                 android:layout_gravity="center"
                 android:gravity="center"
                 android:text="@string/dialog_offline_skin_confirm"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/qcl_dialog_btn_text"
-                android:background="@drawable/qcl_dialog_button"
-                android:id="@+id/edit_skin_positive"/>
+                android:textColor="@color/colorPureWhite"
+                android:background="@drawable/flow_primary"
+                android:id="@+id/edit_skin_positive" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
             <Button
                 android:singleLine="true"
                 android:textAllCaps="false"
                 android:layout_width="60dp"
-                android:layout_height="36dp"
+                android:layout_height="40dp"
                 android:layout_gravity="center"
                 android:gravity="center"
                 android:text="@string/dialog_offline_skin_cancel"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/qcl_dialog_btn_text"
-                android:background="@drawable/qcl_dialog_button"
-                android:id="@+id/cancel_edit_skin"/>
+                android:textColor="@color/flow_action_ink"
+                android:background="@drawable/flow_button"
+                android:id="@+id/cancel_edit_skin" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         </LinearLayout>
 

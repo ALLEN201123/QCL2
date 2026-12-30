@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:paddingTop="30dp"
+    android:paddingTop="16dp"
     android:paddingLeft="20dp"
     android:paddingRight="20dp"
     android:paddingBottom="10dp"
     android:orientation="vertical"
     android:layout_width="400dp"
     android:layout_height="match_parent"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
 
     <TextView
-        android:singleLine="true"
+        
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/colorPureBlack"
-        android:textSize="@dimen/text_size_big"
-        android:text="@string/dialog_relogin_title"/>
+        android:textSize="17sp"
+        android:text="@string/dialog_relogin_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_avatar" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <TextView
         android:singleLine="true"
@@ -33,11 +33,11 @@
         android:hint="@string/dialog_relogin_hint"
         android:paddingLeft="8dp"
         android:paddingRight="8dp"
-        android:background="@color/colorLightGray"
+        android:background="@drawable/flow_field"
         android:singleLine="true"
         android:layout_width="match_parent"
-        android:layout_height="36dp"
-        android:id="@+id/edit_password" />
+        android:layout_height="40dp"
+        android:id="@+id/edit_password"  style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
 
     <LinearLayout
         android:layout_marginTop="10dp"
@@ -69,9 +69,9 @@
                 android:gravity="center"
                 android:text="@string/dialog_relogin_positive"
                 android:textSize="15sp"
-                android:textColor="@color/colorLinkBlue"
-                android:background="@drawable/launcher_button_parent"
-                android:id="@+id/relogin"/>
+                android:textColor="@color/flow_action_ink"
+                android:background="@drawable/flow_button"
+                android:id="@+id/relogin" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         </RelativeLayout>
 
@@ -83,9 +83,9 @@
             android:gravity="center"
             android:text="@string/dialog_relogin_negative"
             android:textSize="15sp"
-            android:textColor="@color/colorPureBlack"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/cancel_relogin"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/cancel_relogin" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
     </LinearLayout>
 

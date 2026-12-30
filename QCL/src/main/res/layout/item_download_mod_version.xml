@@ -5,9 +5,9 @@
     android:id="@+id/item"
     android:focusable="true"
     android:clickable="true"
-    android:background="@drawable/launcher_button_light_gray"
+    android:background="@drawable/flow_row"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content" android:minHeight="44dp">
 
     <ImageView
         android:layout_gravity="center"

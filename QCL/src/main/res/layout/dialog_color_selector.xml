@@ -5,15 +5,15 @@
     android:padding="10dp"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:text="@string/dialog_color_selector_title"
-        android:textSize="@dimen/text_size_big"
-        android:textColor="@color/colorPureBlack"/>
+        android:textSize="17sp"
+        android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_look" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -115,7 +115,7 @@
                 android:id="@+id/color_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:singleLine="true"/>
+                android:singleLine="true" style="@style/FlowField" android:background="@drawable/flow_field" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:paddingStart="10dp" android:paddingEnd="10dp"/>
 
             <View
                 android:layout_width="match_parent"
@@ -130,7 +130,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/dialog_color_selector_positive"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
+                android:textColor="@color/flow_action_ink" style="@style/FlowButton" android:background="@drawable/flow_button"/>
 
             <Button
                 android:singleLine="true"
@@ -140,7 +140,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/dialog_color_selector_negative"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
+                android:textColor="@color/flow_action_ink" style="@style/FlowButton" android:background="@drawable/flow_button"/>
 
         </LinearLayout>
 

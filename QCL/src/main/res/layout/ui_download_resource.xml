@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:visibility="gone"
     android:padding="10dp"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -72,14 +72,14 @@
                 android:visibility="gone"
                 android:layout_marginTop="4dp"
                 android:layout_width="wrap_content"
-                android:layout_height="26dp"
+                android:layout_height="40dp"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp"
                 android:gravity="center"
                 android:text="@string/translate_button_one_click"
                 android:textSize="@dimen/text_size_small"
-                android:textColor="@color/colorLinkBlue"
-                android:background="@drawable/launcher_button_parent"/>
+                android:textColor="@color/flow_action_ink"
+                android:background="@drawable/flow_button" style="@style/FlowButton" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         </LinearLayout>
 
@@ -214,7 +214,7 @@
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -242,7 +242,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:background="@drawable/launcher_view_light_gray" />
+                        android:background="@drawable/launcher_view_light_gray"  android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row" android:divider="@color/qcl_hairline" android:dividerHeight="1dp"/>
 
                 </LinearLayout>
 
@@ -252,7 +252,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:background="@drawable/launcher_view_light_gray"
-                    android:visibility="gone" />
+                    android:visibility="gone"  android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row" android:divider="@color/qcl_hairline" android:dividerHeight="1dp"/>
 
             </LinearLayout>
 

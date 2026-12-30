@@ -9,11 +9,11 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_server_console"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="12dp"
+    android:padding="9dp"
     android:visibility="gone">
     <!-- ↑ 1.6.6：必须初始 gone，否则这个面板会叠在每一页上（跟 ui_server 同一个坑）。 -->
 
@@ -22,13 +22,13 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="#1A000000"
-        android:padding="8dp"
+        android:background="@drawable/flow_ink_sheet"
+        android:padding="11dp"
         android:text="@string/server_ui_console_empty"
         android:textSize="11sp"
         android:typeface="monospace"
-        android:textColor="?android:attr/textColorPrimary"
-        android:scrollbars="vertical" />
+        android:textColor="#E7F8F3"
+        android:scrollbars="vertical"  android:lineSpacingExtra="2dp"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -45,14 +45,14 @@
             android:hint="@string/server_ui_console_title"
             android:inputType="text"
             android:singleLine="true"
-            android:textSize="13sp" />
+            android:textSize="13sp"  style="@style/FlowField" android:background="@drawable/flow_field" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:paddingStart="10dp" android:paddingEnd="10dp" android:drawableStart="@drawable/flow_i_console" android:drawablePadding="7dp"/>
 
         <Button
             android:id="@+id/server_console_send"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="@string/server_ui_console" />
+            android:text="@string/server_ui_console"  style="@style/FlowButton" android:background="@drawable/flow_primary" android:textColor="@color/colorPureWhite" android:textAllCaps="false"/>
     </LinearLayout>
 
 </LinearLayout>

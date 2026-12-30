@@ -8,10 +8,10 @@
 
     <LinearLayout
         android:orientation="horizontal"
-        android:background="@drawable/launcher_button_light_gray"
+        android:background="@drawable/flow_row"
         android:padding="10dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content" android:paddingStart="4dp" android:paddingEnd="4dp">
 
         <RadioButton
             android:tag="tint_accent_color"
@@ -51,26 +51,26 @@
                 android:singleLine="true"
                 android:textColor="@color/colorPureBlack"
                 android:id="@+id/name"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="@dimen/text_size_middle"/>
+                android:textSize="14sp" android:fontFamily="sans-serif-medium" android:ellipsize="end"/>
 
             <TextView
                 android:singleLine="true"
-                android:textColor="@color/colorPureBlack"
+                android:textColor="@color/qcl_detail"
                 android:id="@+id/type"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="@dimen/text_size_middle"/>
+                android:textSize="12sp" android:ellipsize="end"/>
 
         </LinearLayout>
 
         <RelativeLayout
             android:id="@+id/refresh_layout"
             android:layout_gravity="center"
-            android:layout_marginStart="10dp"
-            android:layout_width="20dp"
-            android:layout_height="20dp">
+            android:layout_marginStart="0dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp">
 
             <ProgressBar
                 android:visibility="gone"
@@ -79,19 +79,19 @@
                 android:id="@+id/refresh_account_progress"/>
 
             <ImageButton
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:background="@drawable/ic_baseline_refresh_black"
-                android:id="@+id/refresh"/>
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/flow_option"
+                android:id="@+id/refresh" android:src="@drawable/flow_i_reset" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/colorLinkBlue" android:padding="9dp" android:layout_marginStart="0dp" android:contentDescription="@string/flow_resync"/>
 
         </RelativeLayout>
 
         <RelativeLayout
             android:id="@+id/upload_layout"
             android:layout_gravity="center"
-            android:layout_marginStart="10dp"
-            android:layout_width="20dp"
-            android:layout_height="20dp">
+            android:layout_marginStart="0dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp">
 
             <ProgressBar
                 android:visibility="gone"
@@ -100,20 +100,20 @@
                 android:id="@+id/upload_skin_progress"/>
 
             <ImageButton
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:background="@drawable/ic_baseline_hanger_black"
-                android:id="@+id/skin"/>
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/flow_option"
+                android:id="@+id/skin" android:src="@drawable/ic_baseline_hanger_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/colorLinkBlue" android:padding="9dp" android:layout_marginStart="0dp" android:contentDescription="@string/flow_skin"/>
 
         </RelativeLayout>
 
         <ImageButton
-            android:layout_marginStart="10dp"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:background="@drawable/ic_baseline_delete_black"
+            android:layout_marginStart="0dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/flow_option"
             android:layout_gravity="center"
-            android:id="@+id/delete"/>
+            android:id="@+id/delete" android:gravity="center" android:padding="9dp" android:contentDescription="@string/flow_remove" android:scaleType="fitCenter" android:src="@drawable/ic_baseline_delete_black" android:tint="@color/flow_danger"/>
 
     </LinearLayout>
 

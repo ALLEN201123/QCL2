@@ -13,7 +13,7 @@
         <item name="colorOnSecondary">@color/colorPrimary</item>
         <!-- Status bar color. -->
         <item name="android:statusBarColor" tools:targetApi="l">@color/colorPrimary</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorAccent">@color/colorLinkBlue</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowFullscreen">true</item>
@@ -33,7 +33,7 @@
     <!-- ★★★ 1.5.0：系统 AlertDialog 的**浅色**主题（白天用）。
          直接继承 AppCompat 自带的浅色 AlertDialog，行为与原来完全一致。 -->
     <style name="QCLDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorAccent">@color/colorLinkBlue</item>
         <item name="android:textColorPrimary">@color/colorPureBlack</item>
         <item name="android:textColorSecondary">@color/qcl_detail</item>
         <item name="android:windowBackground">@drawable/qcl_sheet</item>

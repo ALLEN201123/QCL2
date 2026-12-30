@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/launcher_view_white">
+        android:background="@drawable/flow_card">
 
         <LinearLayout
             android:padding="18dp"
@@ -31,25 +31,25 @@
             <View
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:layout_weight="1"/>
+                />
 
             <EditText
                 android:textSize="@dimen/text_size_middle"
-                android:layout_width="300dp"
-                android:layout_height="38dp"
-                android:background="@color/colorLightGray"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:background="@drawable/flow_field"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
                 android:id="@+id/edit_content_name"
                 android:layout_gravity="center"
-                android:singleLine="true"/>
+                android:singleLine="true" style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical" android:layout_weight="3"/>
 
         </LinearLayout>
         
         <View
             android:layout_width="match_parent"
             android:layout_height="1px"
-            android:background="@color/colorPureBlack"/>
+            android:background="@color/qcl_hairline"/>
 
         <LinearLayout
             android:paddingTop="14dp"
@@ -83,7 +83,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textSize="@dimen/text_size_small"/>
+                    android:textSize="12sp"/>
 
             </LinearLayout>
 
@@ -116,10 +116,10 @@
         android:layout_gravity="end"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/launcher_button_blue"
+        android:background="@drawable/flow_primary"
         android:textColor="@color/colorPureWhite"
         android:textSize="@dimen/text_size_middle"
         android:text="@string/add_game_dir_ui_save"
-        android:id="@+id/save_contents"/>
+        android:id="@+id/save_contents" style="@style/FlowButton" android:minWidth="104dp" android:minHeight="44dp"/>
 
 </LinearLayout>

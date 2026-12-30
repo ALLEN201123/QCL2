@@ -1,223 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:visibility="invisible"
-    android:id="@+id/ui_setting"
-    android:background="@drawable/qcl_scene"
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ui_setting" android:visibility="invisible"
+    android:baselineAligned="false" android:orientation="horizontal"
+    android:background="@drawable/qcl_scene" android:padding="7dp"
+    android:layout_width="match_parent" android:layout_height="match_parent">
 
-    <HorizontalScrollView
-        android:fillViewport="true"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_height="50dp"
-                android:gravity="center"
-                android:padding="2dp"
-                android:background="@drawable/launcher_button_parent"
-                android:focusable="true"
-                android:clickable="true"
-                android:id="@+id/start_global_game_setting_ui"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:background="@drawable/ic_baseline_game_pad_black"/>
-
-                <TextView
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_horizontal"
-                    android:singleLine="true"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/setting_ui_public_game_setting"
-                    android:textSize="11sp"
+    <!-- The switch stays in view when the category rail and the detail pane scroll. -->
+    <LinearLayout android:layout_width="@dimen/flow_rail_width" android:layout_height="match_parent"
+        android:id="@+id/flow_settings_rail" android:orientation="vertical"
+        android:background="@drawable/flow_rail" android:padding="6dp">
+        <LinearLayout android:id="@+id/q2_glass_row"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="58dp" android:clickable="true" android:focusable="false"
+            android:importantForAccessibility="no" android:paddingStart="8dp"
+            android:paddingEnd="4dp" android:paddingTop="4dp" android:paddingBottom="4dp"
+            android:background="@drawable/flow_toggle">
+            <LinearLayout android:orientation="vertical" android:gravity="center_vertical"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:importantForAccessibility="noHideDescendants">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/q2_glass" android:textSize="13sp" android:textStyle="bold"
                     android:textColor="@color/colorPureBlack"/>
-
+                <TextView android:id="@+id/flow_glass_status" style="@style/FlowCaption"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/flow_glass_idle" android:textSize="11sp"/>
             </LinearLayout>
-
-
-            <LinearLayout
-                android:layout_height="50dp"
-                android:gravity="center"
-                android:padding="2dp"
-                android:background="@drawable/launcher_button_parent"
-                android:focusable="true"
-                android:clickable="true"
-                android:id="@+id/start_exterior_setting_ui"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:background="@drawable/ic_baseline_exterior_black"/>
-
-                <TextView
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_horizontal"
-                    android:singleLine="true"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/setting_ui_exterior"
-                    android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_height="50dp"
-                android:gravity="center"
-                android:padding="2dp"
-                android:background="@drawable/launcher_button_parent"
-                android:focusable="true"
-                android:clickable="true"
-                android:id="@+id/start_download_setting_ui"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:background="@drawable/ic_outline_download_black"/>
-
-                <TextView
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_horizontal"
-                    android:singleLine="true"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/setting_ui_download"
-                    android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
-
-            </LinearLayout>
-
-
-            <LinearLayout
-                android:layout_height="50dp"
-                android:gravity="center"
-                android:padding="2dp"
-                android:background="@drawable/launcher_button_parent"
-                android:focusable="true"
-                android:clickable="true"
-                android:id="@+id/start_feedback_ui"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:background="@drawable/ic_outline_feedback_black"/>
-
-                <TextView
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_horizontal"
-                    android:singleLine="true"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/setting_ui_feedback"
-                    android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_height="50dp"
-                android:gravity="center"
-                android:padding="2dp"
-                android:background="@drawable/launcher_button_parent"
-                android:focusable="true"
-                android:clickable="true"
-                android:id="@+id/start_donate_ui"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:background="@drawable/ic_baseline_donate_black"/>
-
-                <TextView
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_horizontal"
-                    android:singleLine="true"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/setting_ui_donate"
-                    android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_height="50dp"
-                android:gravity="center"
-                android:padding="2dp"
-                android:background="@drawable/launcher_button_parent"
-                android:focusable="true"
-                android:clickable="true"
-                android:id="@+id/start_about_ui"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:background="@drawable/ic_outline_about_black"/>
-
-                <TextView
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_horizontal"
-                    android:singleLine="true"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/setting_ui_about"
-                    android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
-
-            </LinearLayout>
-
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/q2_glass_switch" android:layout_width="50dp" android:layout_height="48dp"
+                android:background="@android:color/transparent" android:gravity="center"
+                android:importantForAccessibility="yes" android:focusable="true" android:clickable="true"
+                android:saveEnabled="false" android:checked="false" android:paddingEnd="0dp"
+                android:contentDescription="@string/flow_glass_a11y" android:thumb="@drawable/flow_lens_knob"
+                app:track="@drawable/flow_lens_track" app:switchMinWidth="48dp"
+                app:splitTrack="false" app:showText="false"/>
         </LinearLayout>
+        <ScrollView android:id="@+id/flow_settings_scroll" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="4dp"
+            android:clipToPadding="false" android:overScrollMode="ifContentScrolls"
+            android:scrollbarStyle="outsideOverlay">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingBottom="4dp">
 
-    </HorizontalScrollView>
+                <LinearLayout android:id="@+id/start_global_game_setting_ui" style="@style/FlowRow">
+                    <ImageView android:layout_width="19dp" android:layout_height="19dp"
+                        android:duplicateParentState="true" android:tint="@color/flow_icon_tint"
+                        android:src="@drawable/flow_i_game" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="7dp"
+                        android:duplicateParentState="true" android:textColor="@color/flow_action_ink"
+                        android:fontFamily="sans-serif-medium" android:textSize="13sp"
+                        android:text="@string/flow_game"/>
+                </LinearLayout>
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+                <LinearLayout android:id="@+id/start_exterior_setting_ui" style="@style/FlowRow">
+                    <ImageView android:layout_width="19dp" android:layout_height="19dp"
+                        android:duplicateParentState="true" android:tint="@color/flow_icon_tint"
+                        android:src="@drawable/flow_i_look" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="7dp"
+                        android:duplicateParentState="true" android:textColor="@color/flow_action_ink"
+                        android:fontFamily="sans-serif-medium" android:textSize="13sp"
+                        android:text="@string/flow_style"/>
+                </LinearLayout>
 
+                <LinearLayout android:id="@+id/start_download_setting_ui" style="@style/FlowRow">
+                    <ImageView android:layout_width="19dp" android:layout_height="19dp"
+                        android:duplicateParentState="true" android:tint="@color/flow_icon_tint"
+                        android:src="@drawable/flow_i_down" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="7dp"
+                        android:duplicateParentState="true" android:textColor="@color/flow_action_ink"
+                        android:fontFamily="sans-serif-medium" android:textSize="13sp"
+                        android:text="@string/flow_download"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/start_feedback_ui" style="@style/FlowRow">
+                    <ImageView android:layout_width="19dp" android:layout_height="19dp"
+                        android:duplicateParentState="true" android:tint="@color/flow_icon_tint"
+                        android:src="@drawable/flow_i_feedback" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="7dp"
+                        android:duplicateParentState="true" android:textColor="@color/flow_action_ink"
+                        android:fontFamily="sans-serif-medium" android:textSize="13sp"
+                        android:text="@string/setting_ui_feedback"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/start_donate_ui" style="@style/FlowRow">
+                    <ImageView android:layout_width="19dp" android:layout_height="19dp"
+                        android:duplicateParentState="true" android:tint="@color/flow_icon_tint"
+                        android:src="@drawable/flow_i_gift" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="7dp"
+                        android:duplicateParentState="true" android:textColor="@color/flow_action_ink"
+                        android:fontFamily="sans-serif-medium" android:textSize="13sp"
+                        android:text="@string/setting_ui_donate"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/start_about_ui" style="@style/FlowRow">
+                    <ImageView android:layout_width="19dp" android:layout_height="19dp"
+                        android:duplicateParentState="true" android:tint="@color/flow_icon_tint"
+                        android:src="@drawable/flow_i_info" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="7dp"
+                        android:duplicateParentState="true" android:textColor="@color/flow_action_ink"
+                        android:fontFamily="sans-serif-medium" android:textSize="13sp"
+                        android:text="@string/setting_ui_about"/>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+    <RelativeLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
         <include
             layout="@layout/ui_setting_global_game"
             android:layout_width="match_parent"
@@ -227,7 +121,6 @@
             layout="@layout/ui_setting_universal"
             android:layout_width="match_parent"
             android:layout_height="0dp"/>
-                android:layout_weight="1"
 
         <include
             layout="@layout/ui_setting_exterior"
@@ -258,7 +151,5 @@
             layout="@layout/ui_setting_about"
             android:layout_width="match_parent"
             android:layout_height="match_parent"/>
-
     </RelativeLayout>
-
 </LinearLayout>

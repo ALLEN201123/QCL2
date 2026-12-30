@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flow_remove">Remove</string>
+    <string name="flow_more">More actions</string>
+    <string name="flow_resync">Refresh account</string>
+    <string name="flow_skin">Change skin</string>
+    <string name="flow_add_instance">Install</string>
+    <string name="flow_add_pack">Install pack</string>
+    <string name="flow_global">Settings</string>
+    <string name="flow_add_folder">Add folder</string>
+    <string name="flow_folder_header">Game folders</string>
+    <string name="flow_no_game_hint">No versions yet. Tap to install.</string>
+    <string name="flow_panel_count">Launch checklist</string>
+    <string name="flow_join">Connect</string>
+    <string name="flow_actions">Actions</string>
+    <string name="flow_next_step">Next step</string>
+    <string name="flow_appearance">Appearance</string>
+    <string name="flow_network_tools">Network tools</string>
+</resources>

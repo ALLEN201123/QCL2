@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:background="@drawable/qcl_sheet"
+    android:background="@drawable/flow_modal"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -34,7 +34,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorDarkGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -437,7 +437,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorDarkGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -826,7 +826,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorDarkGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"

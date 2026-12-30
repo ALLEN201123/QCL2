@@ -31,8 +31,8 @@ public final class Sheet {
         dialog=new Dialog(a);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout frame=column();
-        frame.setBackgroundResource(R.drawable.q2_tile);
-        frame.setPadding(dp(16),dp(5),dp(16),dp(10));
+        frame.setBackgroundResource(R.drawable.flow_ink_sheet);
+        frame.setPadding(dp(14),dp(9),dp(14),dp(12));
         head=row();
         ImageView mark=icon(R.drawable.q2_mark);
         mark.clearColorFilter();
@@ -55,6 +55,7 @@ public final class Sheet {
         buttons=row();buttons.setGravity(Gravity.END|Gravity.CENTER_VERTICAL);
         frame.addView(buttons,-1,-2);
         dialog.setContentView(frame);
+        com.qcl.launcher.utils.ui.LiquidGlass.attach(a,frame);
     }
     LinearLayout column(){
         LinearLayout v=new LinearLayout(a);v.setOrientation(LinearLayout.VERTICAL);return v;
@@ -88,14 +89,19 @@ public final class Sheet {
         buttons.addView(v,new LinearLayout.LayoutParams(-2,-2));
     }
     public LinearLayout item(int id,CharSequence caption,Runnable run) {
-        LinearLayout v=row();v.setMinimumHeight(dp(48));v.setPadding(dp(8),dp(5),dp(8),dp(5));
-        v.setBackgroundResource(R.drawable.q2_tab);
-        v.addView(icon(id),dp(21),dp(21));
+        LinearLayout v=row();v.setMinimumHeight(dp(54));v.setPadding(dp(8),dp(5),dp(8),dp(5));
+        v.setBackgroundResource(R.drawable.flow_ink_item);
+        ImageView glyph = icon(id);
+        glyph.setBackgroundResource(R.drawable.flow_ink_plate);
+        glyph.setPadding(dp(7),dp(7),dp(7),dp(7));
+        v.addView(glyph,dp(34),dp(34));
         TextView t=text(caption,14,INK);t.setPadding(dp(11),0,dp(5),0);t.setMaxLines(2);t.setEllipsize(TextUtils.TruncateAt.END);
         v.addView(t,new LinearLayout.LayoutParams(0,-2,1));v.setFocusable(true);
         v.addView(icon(R.drawable.q2_chevron),dp(16),dp(16));
         v.setOnClickListener(b->{dialog.dismiss();run.run();});
-        body.addView(v,-1,-2);return v;
+        LinearLayout.LayoutParams row = new LinearLayout.LayoutParams(-1,-2);
+        row.topMargin=dp(4);
+        body.addView(v,row);return v;
     }
     public void show(){
         if(!alive(a))return;

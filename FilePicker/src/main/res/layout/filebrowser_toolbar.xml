@@ -1,9 +1,9 @@
 <androidx.appcompat.widget.Toolbar
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@color/colorPrimary"
+    android:layout_height="46dp"
+    android:background="#10303E"
     android:layout_alignParentTop="true"
     android:theme="@style/ThemeOverlay.AppCompat.Dark"
-    android:elevation="4dp"
-/>
+    android:elevation="0dp"
+ android:minHeight="46dp" android:paddingStart="4dp" android:paddingEnd="4dp"/>

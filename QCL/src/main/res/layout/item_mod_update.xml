@@ -30,7 +30,7 @@
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/colorDarkGray" />
+            android:background="@color/qcl_hairline" />
 
         <TextView
             android:singleLine="true"
@@ -45,7 +45,7 @@
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/colorDarkGray" />
+            android:background="@color/qcl_hairline" />
 
         <TextView
             android:singleLine="true"
@@ -60,7 +60,7 @@
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/colorDarkGray" />
+            android:background="@color/qcl_hairline" />
 
         <TextView
             android:singleLine="true"
@@ -75,7 +75,7 @@
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/colorDarkGray" />
+            android:background="@color/qcl_hairline" />
 
         <TextView
             android:singleLine="true"

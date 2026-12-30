@@ -8,7 +8,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <LinearLayout
             android:padding="10dp"
@@ -27,7 +27,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@drawable/launcher_view_light_gray">
+                android:background="@drawable/flow_card">
 
                 <TextView
                     android:singleLine="true"
@@ -44,11 +44,11 @@
                     android:layout_weight="1"/>
 
                 <ImageButton
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
                     android:id="@+id/jump_to_git_issues"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:layout_gravity="center"/>
+                    android:background="@drawable/flow_option"
+                    android:layout_gravity="center" android:src="@drawable/ic_baseline_jump_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp"/>
 
             </LinearLayout>
 

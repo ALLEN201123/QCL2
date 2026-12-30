@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flow_class_viewer">Class 查看器 · 查看或删除注入的类</string>
+</resources>

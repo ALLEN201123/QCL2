@@ -255,7 +255,7 @@ implements View.OnClickListener {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft((View)this.autoInstallUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.gameManagerUI.startAutoInstall.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.gameManagerUI.startAutoInstall.setSelected(true);
         }
     }
 
@@ -265,7 +265,7 @@ implements View.OnClickListener {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft((View)this.autoInstallUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.gameManagerUI.startAutoInstall.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.gameManagerUI.startAutoInstall.setSelected(false);
         }
     }
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="horizontal"
-    android:background="@drawable/launcher_button_item"
+    android:background="@drawable/flow_row"
     android:focusable="true"
     android:clickable="true"
     android:id="@+id/item"
@@ -38,6 +38,6 @@
         android:layout_gravity="center"
         android:textSize="@dimen/text_size_middle"
         android:textColor="@color/colorPureBlack"
-        android:id="@+id/name"/>
+        android:id="@+id/name" android:fontFamily="sans-serif-medium"/>
 
 </LinearLayout>

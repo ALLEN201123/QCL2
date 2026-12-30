@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="@drawable/launcher_view_white">
+        android:background="@drawable/flow_card">
 
         <LinearLayout
             android:id="@+id/mod_manager_main_bar"
@@ -27,7 +27,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/refresh_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -59,7 +59,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/add_new_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -91,7 +91,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/open_mod_folder"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -123,7 +123,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/check_mod_update"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -155,7 +155,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/download_new_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -196,7 +196,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/delete_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -228,7 +228,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/enable_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -260,7 +260,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/disable_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -292,7 +292,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/select_all_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -324,7 +324,7 @@
                 android:paddingEnd="5dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:id="@+id/cancel_manage_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -354,7 +354,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/colorGray"/>
+            android:background="@color/qcl_hairline"/>
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -370,7 +370,7 @@
             <ListView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:id="@+id/local_mod_list"/>
+                android:id="@+id/local_mod_list" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row" android:divider="@color/qcl_hairline" android:dividerHeight="1dp"/>
 
         </RelativeLayout>
 

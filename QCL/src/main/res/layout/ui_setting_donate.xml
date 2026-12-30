@@ -1,22 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:id="@+id/ui_donate"
-    android:visibility="gone"
-    android:padding="10dp"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:background="@drawable/launcher_view_light_gray"
-        android:text="@string/donate_ui_text"
-        android:textSize="@dimen/text_size_middle"
-        android:textColor="@color/colorPureBlack"
-        android:clickable="true"
-        android:focusable="true"
-        android:id="@+id/donate"/>
-
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/ui_donate" android:visibility="gone"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:overScrollMode="ifContentScrolls" android:padding="10dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/flow_card" android:padding="14dp">
+            <TextView style="@style/FlowSection" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:drawableStart="@drawable/flow_i_gift"
+                android:text="@string/setting_ui_donate"/>
+            <TextView android:id="@+id/donate" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/donate_ui_text"
+                android:background="@drawable/flow_button" android:layout_marginTop="9dp"
+                android:padding="13dp" android:lineSpacingExtra="4dp" android:textSize="14sp"
+                android:textColor="@color/colorPureBlack" android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

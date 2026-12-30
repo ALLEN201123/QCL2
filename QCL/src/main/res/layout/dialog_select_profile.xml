@@ -4,25 +4,25 @@
     android:padding="5dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
 
     <TextView
-        android:singleLine="true"
+        
         android:layout_marginTop="15dp"
         android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="11sp"
+        android:textSize="17sp"
         android:textColor="@color/colorPureBlack"
-        android:text="@string/dialog_select_profile_title"/>
+        android:text="@string/dialog_select_profile_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_avatar" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <View
         android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
         android:layout_width="match_parent"
         android:layout_height="1px"
-        android:background="@color/colorDarkGray"/>
+        android:background="@color/qcl_hairline"/>
 
     <ListView
         android:layout_weight="1"
@@ -31,7 +31,7 @@
         android:dividerHeight="0dp"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:id="@+id/profile_list"/>
+        android:id="@+id/profile_list" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false"/>
     
     <Button
         android:singleLine="true"
@@ -45,10 +45,10 @@
         android:layout_gravity="end"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/launcher_button_item"
+        android:background="@drawable/flow_button"
         android:text="@string/dialog_select_profile_cancel"
-        android:textColor="@color/colorPureBlack"
+        android:textColor="@color/flow_action_ink"
         android:textSize="12sp"
-        android:id="@+id/exit"/>
+        android:id="@+id/exit" style="@style/FlowButton"/>
 
 </LinearLayout>

@@ -193,7 +193,7 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
         refreshLegacyCnLang();
         CustomAnimationUtils.showViewFromLeft(this.downloadSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startDownloadSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.settingUI.startDownloadSettingUI.setSelected(true);
         }
     }
 
@@ -202,7 +202,7 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startDownloadSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.settingUI.startDownloadSettingUI.setSelected(false);
         }
     }
 
@@ -217,7 +217,7 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
             Iterator<View> it2 = getAllChild(this.fixSourceLayout).iterator();
             while (it2.hasNext()) {
                 View next2 = it2.next();
-                next2.setAlpha(0.4f);
+                next2.setAlpha(0.76f);
                 next2.setEnabled(false);
             }
             return;
@@ -225,7 +225,7 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
         Iterator<View> it3 = getAllChild(this.autoSourceLayout).iterator();
         while (it3.hasNext()) {
             View next3 = it3.next();
-            next3.setAlpha(0.4f);
+            next3.setAlpha(0.76f);
             next3.setEnabled(false);
         }
         Iterator<View> it4 = getAllChild(this.fixSourceLayout).iterator();
@@ -241,7 +241,7 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
             Iterator<View> it = getAllChild(this.taskSizeLayout).iterator();
             while (it.hasNext()) {
                 View next = it.next();
-                next.setAlpha(0.4f);
+                next.setAlpha(0.76f);
                 next.setEnabled(false);
             }
             return;

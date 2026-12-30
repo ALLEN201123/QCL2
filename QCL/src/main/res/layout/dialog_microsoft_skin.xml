@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="10dp"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
 
     <!-- 上半部分：左人物 + 右操作区 -->
     <LinearLayout
@@ -28,7 +28,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="10dp"
-            android:scrollbars="none">
+            android:scrollbars="none" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -36,13 +36,13 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:singleLine="true"
+                    
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/microsoft_skin_model_title"
                     android:textStyle="bold"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textSize="17sp"
+                    android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_avatar" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
                 <RadioGroup
                     android:id="@+id/ms_model_group"
@@ -59,7 +59,7 @@
                         android:checked="true"
                         android:text="@string/microsoft_skin_model_classic"
                         android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
 
                     <RadioButton
                         android:id="@+id/ms_model_slim"
@@ -68,7 +68,7 @@
                         android:layout_weight="1"
                         android:text="@string/microsoft_skin_model_slim"
                         android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
                 </RadioGroup>
 
                 <Button
@@ -79,9 +79,9 @@
                     android:gravity="center"
                     android:text="@string/microsoft_skin_select"
                     android:textSize="14sp"
-                    android:textColor="@color/qcl_dialog_btn_text"
-                    android:background="@drawable/qcl_dialog_button"
-                    android:id="@+id/ms_skin_select"/>
+                    android:textColor="@color/colorPureWhite"
+                    android:background="@drawable/flow_primary"
+                    android:id="@+id/ms_skin_select" style="@style/FlowButton" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
                 <Button
                     android:singleLine="true"
@@ -92,19 +92,19 @@
                     android:gravity="center"
                     android:text="@string/microsoft_skin_reset"
                     android:textSize="14sp"
-                    android:textColor="@color/qcl_dialog_btn_text"
-                    android:background="@drawable/qcl_dialog_button"
-                    android:id="@+id/ms_skin_reset"/>
+                    android:textColor="@color/colorPureWhite"
+                    android:background="@drawable/flow_primary"
+                    android:id="@+id/ms_skin_reset" style="@style/FlowButton" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
                 <TextView
-                    android:singleLine="true"
+                    
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="@string/microsoft_cape_title"
                     android:textStyle="bold"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textSize="17sp"
+                    android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_avatar" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -122,9 +122,9 @@
                     android:gravity="center"
                     android:text="@string/microsoft_cape_hide"
                     android:textSize="14sp"
-                    android:textColor="@color/qcl_dialog_btn_text"
-                    android:background="@drawable/qcl_dialog_button"
-                    android:id="@+id/ms_cape_hide"/>
+                    android:textColor="@color/colorPureWhite"
+                    android:background="@drawable/flow_primary"
+                    android:id="@+id/ms_cape_hide" style="@style/FlowButton" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
             </LinearLayout>
         </ScrollView>
@@ -160,9 +160,9 @@
             android:gravity="center"
             android:text="@string/dialog_negative"
             android:textSize="15sp"
-            android:textColor="@color/qcl_dialog_btn_text"
-            android:background="@drawable/qcl_dialog_button"
-            android:id="@+id/ms_skin_negative"/>
+            android:textColor="@color/colorPureWhite"
+            android:background="@drawable/flow_primary"
+            android:id="@+id/ms_skin_negative" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         <Button
             android:singleLine="true"
@@ -174,9 +174,9 @@
             android:gravity="center"
             android:text="@string/microsoft_skin_upload"
             android:textSize="15sp"
-            android:textColor="@color/qcl_dialog_btn_text"
-            android:background="@drawable/qcl_dialog_button"
-            android:id="@+id/ms_skin_positive"/>
+            android:textColor="@color/colorPureWhite"
+            android:background="@drawable/flow_primary"
+            android:id="@+id/ms_skin_positive" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
     </LinearLayout>
 
 </LinearLayout>

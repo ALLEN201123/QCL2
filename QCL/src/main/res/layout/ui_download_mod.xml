@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_download_mod"
     android:visibility="gone"
-    android:padding="10dp"
+    android:padding="7dp"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -15,18 +15,18 @@
 
         <TextView
             android:id="@+id/toggle_mod_filter"
-            android:tag="tint_accent_color"
+            
             android:layout_width="wrap_content"
-            android:layout_height="28dp"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
+            android:layout_height="40dp"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/flow_button"
             android:text="@string/download_mod_ui_filter"
-            android:textColor="@color/colorPureBlack"
-            android:textSize="@dimen/text_size_small"/>
+            android:textColor="@color/colorLinkBlue"
+            android:textSize="12sp" android:fontFamily="sans-serif-medium" android:drawableStart="@drawable/flow_i_filter" android:drawablePadding="6dp"/>
 
         <View
             android:layout_width="0dp"
@@ -41,44 +41,44 @@
         <TextView
             android:id="@+id/mod_page_prev"
             android:layout_width="wrap_content"
-            android:layout_height="28dp"
+            android:layout_height="40dp"
             android:layout_gravity="center_vertical"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/flow_button"
             android:text="@string/download_page_prev"
-            android:textColor="@color/colorPureBlack"
-            android:textSize="@dimen/text_size_small"/>
+            android:textColor="@color/flow_action_ink"
+            android:textSize="12sp" android:fontFamily="sans-serif-medium" android:minWidth="42dp"/>
 
         <TextView
             android:id="@+id/mod_page_info"
             android:layout_width="wrap_content"
-            android:layout_height="28dp"
+            android:layout_height="40dp"
             android:layout_gravity="center_vertical"
             android:paddingLeft="8dp"
             android:paddingRight="8dp"
             android:gravity="center"
             android:text="@string/download_page_first"
-            android:textColor="@color/colorPureBlack"
-            android:textSize="@dimen/text_size_small"/>
+            android:textColor="@color/qcl_detail"
+            android:textSize="12sp" android:minWidth="42dp"/>
 
         <TextView
             android:id="@+id/mod_page_next"
             android:layout_width="wrap_content"
-            android:layout_height="28dp"
+            android:layout_height="40dp"
             android:layout_gravity="center_vertical"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/flow_button"
             android:text="@string/download_page_next"
-            android:textColor="@color/colorPureBlack"
-            android:textSize="@dimen/text_size_small"/>
+            android:textColor="@color/flow_action_ink"
+            android:textSize="12sp" android:fontFamily="sans-serif-medium" android:minWidth="42dp"/>
 
 
     </LinearLayout>
@@ -92,7 +92,7 @@
 
         <LinearLayout
             android:id="@+id/download_mod_filter_panel"
-            android:background="@drawable/launcher_view_light_gray"
+            android:background="@drawable/flow_card"
             android:layout_width="0dp"
             android:layout_weight="4"
             android:layout_height="match_parent"
@@ -103,7 +103,7 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:scrollbars="none"
-                android:fillViewport="true">
+                android:fillViewport="true" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -115,42 +115,42 @@
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
-                    android:text="@string/download_mod_ui_name"/>
+                    android:textSize="13sp"
+                    android:textColor="@color/qcl_detail"
+                    android:text="@string/download_mod_ui_name" android:fontFamily="sans-serif-medium" android:paddingBottom="3dp"/>
         
                 <EditText
                     android:singleLine="true"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:layout_marginTop="4dp"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
                     android:textSize="@dimen/text_size_middle"
                     android:hint="@string/download_mod_ui_name_hint"
                     android:id="@+id/download_mod_arg_name"
-                    android:background="@drawable/launcher_view_white"/>
+                    android:background="@drawable/flow_field" style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail"/>
         
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
-                    android:text="@string/download_mod_ui_source"/>
+                    android:textSize="13sp"
+                    android:textColor="@color/qcl_detail"
+                    android:text="@string/download_mod_ui_source" android:fontFamily="sans-serif-medium" android:paddingBottom="3dp"/>
         
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="36dp"
+                    android:layout_height="42dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
+                    android:background="@drawable/flow_field">
         
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
-                        android:id="@+id/download_mod_arg_source"/>
+                        android:id="@+id/download_mod_arg_source" android:popupBackground="@drawable/flow_modal"/>
         
                 </RelativeLayout>
         
@@ -159,21 +159,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
-                    android:text="@string/download_mod_ui_game"/>
+                    android:textSize="13sp"
+                    android:textColor="@color/qcl_detail"
+                    android:text="@string/download_mod_ui_game" android:fontFamily="sans-serif-medium" android:paddingBottom="3dp"/>
         
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="36dp"
+                    android:layout_height="42dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
+                    android:background="@drawable/flow_field">
         
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
-                        android:id="@+id/download_mod_arg_game"/>
+                        android:id="@+id/download_mod_arg_game" android:popupBackground="@drawable/flow_modal"/>
         
                 </RelativeLayout>
         
@@ -182,21 +182,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
-                    android:text="@string/download_mod_ui_type"/>
+                    android:textSize="13sp"
+                    android:textColor="@color/qcl_detail"
+                    android:text="@string/download_mod_ui_type" android:fontFamily="sans-serif-medium" android:paddingBottom="3dp"/>
         
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="36dp"
+                    android:layout_height="42dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
+                    android:background="@drawable/flow_field">
         
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
-                        android:id="@+id/download_mod_arg_type"/>
+                        android:id="@+id/download_mod_arg_type" android:popupBackground="@drawable/flow_modal"/>
         
                 </RelativeLayout>
         
@@ -205,21 +205,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
-                    android:text="@string/download_mod_ui_version"/>
+                    android:textSize="13sp"
+                    android:textColor="@color/qcl_detail"
+                    android:text="@string/download_mod_ui_version" android:fontFamily="sans-serif-medium" android:paddingBottom="3dp"/>
         
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="36dp"
+                    android:layout_height="42dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
+                    android:background="@drawable/flow_field">
         
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
-                        android:id="@+id/download_mod_arg_version"/>
+                        android:id="@+id/download_mod_arg_version" android:popupBackground="@drawable/flow_modal"/>
         
                 </RelativeLayout>
         
@@ -228,33 +228,33 @@
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:layout_marginTop="4dp"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
                     android:textSize="@dimen/text_size_middle"
                     android:hint="@string/download_mod_ui_version"
                     android:id="@+id/edit_download_mod_arg_version"
-                    android:background="@drawable/launcher_view_white"/>
+                    android:background="@drawable/flow_field" style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail"/>
         
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
-                    android:text="@string/download_mod_ui_sort"/>
+                    android:textSize="13sp"
+                    android:textColor="@color/qcl_detail"
+                    android:text="@string/download_mod_ui_sort" android:fontFamily="sans-serif-medium" android:paddingBottom="3dp"/>
         
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="36dp"
+                    android:layout_height="42dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
+                    android:background="@drawable/flow_field">
         
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
-                        android:id="@+id/download_mod_arg_sort"/>
+                        android:id="@+id/download_mod_arg_sort" android:popupBackground="@drawable/flow_modal"/>
         
                 </RelativeLayout>
         
@@ -272,41 +272,41 @@
                         android:tag="tint_accent_color"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="30dp"
-                        android:background="@drawable/launcher_button_transparent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/flow_primary"
                         android:text="@string/download_mod_ui_search"
                         android:textColor="@color/colorPureWhite"
-                        android:textSize="15sp"
+                        android:textSize="12sp"
                         android:gravity="center"
-                        android:id="@+id/search_mod"/>
+                        android:id="@+id/search_mod" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:minHeight="42dp"/>
             
                     <Button
                         android:singleLine="true"
                         android:textAllCaps="false"
-                        android:tag="tint_accent_color"
+                        
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="30dp"
-                        android:background="@drawable/launcher_button_transparent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/flow_button"
                         android:text="@string/download_mod_ui_translation"
-                        android:textColor="@color/colorPureWhite"
-                        android:textSize="15sp"
+                        android:textColor="@color/colorLinkBlue"
+                        android:textSize="12sp"
                         android:gravity="center"
-                        android:id="@+id/translation_mod_search"/>
+                        android:id="@+id/translation_mod_search" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="3dp" android:paddingEnd="3dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:minHeight="42dp"/>
             
                     <Button
                         android:singleLine="true"
                         android:textAllCaps="false"
-                        android:tag="tint_accent_color"
+                        
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="30dp"
-                        android:background="@drawable/launcher_button_transparent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/flow_button"
                         android:text="@string/download_mod_ui_refresh"
-                        android:textColor="@color/colorPureWhite"
-                        android:textSize="15sp"
+                        android:textColor="@color/colorLinkBlue"
+                        android:textSize="12sp"
                         android:gravity="center"
-                        android:id="@+id/refresh_mod_search"/>
+                        android:id="@+id/refresh_mod_search" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="3dp" android:paddingEnd="3dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:minHeight="42dp"/>
             
                 </LinearLayout>
                 </LinearLayout>
@@ -321,11 +321,11 @@
         android:layout_weight="7">
 
         <ListView
-            android:divider="@color/colorTransparent"
-            android:dividerHeight="0dp"
+            android:divider="@color/qcl_hairline"
+            android:dividerHeight="1px"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:id="@+id/download_mod_list"/>
+            android:id="@+id/download_mod_list" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row" android:background="@drawable/flow_card" android:paddingTop="2dp" android:paddingBottom="2dp"/>
 
         <ProgressBar
             android:tag="tint_accent_color"

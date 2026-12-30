@@ -51,7 +51,7 @@
         <ListView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/mod_list"/>
+            android:id="@+id/mod_list" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row" android:divider="@color/qcl_hairline" android:dividerHeight="1dp"/>
 
     </LinearLayout>
 

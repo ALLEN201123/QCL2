@@ -14,8 +14,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/translation_dialog_title"
-        android:textSize="16sp"
-        android:textColor="@color/colorPureBlack" />
+        android:textSize="17sp"
+        android:textColor="@color/colorPureBlack"  android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_mod" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <EditText
         android:id="@+id/translation_search_input"
@@ -27,14 +27,14 @@
         android:maxLines="1"
         android:textSize="15sp"
         android:textColor="@color/colorPureBlack"
-        android:textColorHint="@color/colorLightWhite" />
+        android:textColorHint="@color/qcl_detail"  style="@style/FlowField" android:background="@drawable/flow_field" android:paddingStart="10dp" android:paddingEnd="10dp"/>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="8dp"
-        android:minHeight="160dp">
+        android:minHeight="160dp" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <LinearLayout
             android:id="@+id/translation_results"
@@ -50,6 +50,6 @@
         android:layout_height="wrap_content"
         android:layout_gravity="end"
         android:layout_marginTop="12dp"
-        android:text="@string/translation_dialog_cancel" />
+        android:text="@string/translation_dialog_cancel"  style="@style/FlowButton" android:background="@drawable/flow_button" android:textColor="@color/flow_action_ink" android:textAllCaps="false"/>
 
 </LinearLayout>

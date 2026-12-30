@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flow_glass_active">已開啟</string>
+    <string name="flow_glass_idle">已關閉</string>
+    <string name="flow_glass_demo">桌布折射</string>
+    <string name="flow_glass_details">開啟左側的液態玻璃，即可預覽桌布透過面板的效果。</string>
+    <string name="flow_glass_details_on">液態玻璃已開啟，關閉左側開關即可還原實色面板。</string>
+    <string name="flow_glass_a11y">液態玻璃，柔化並折射面板背後的桌布</string>
+    <string name="flow_game">遊戲設定</string>
+    <string name="flow_style">外觀</string>
+    <string name="flow_download">下載設定</string>
+    <string name="flow_release">所有版本（含測試版）</string>
+    <string name="flow_releases_short">所有版本</string>
+    <string name="flow_release_info">前往 GitHub 查看已發佈的安裝包、原始碼和校驗檔案。</string>
+    <string name="flow_browser_missing">找不到可用的瀏覽器。</string>
+    <string name="flow_account_empty">還沒有帳戶</string>
+    <string name="flow_account_tip">請從左側選擇登入方式。</string>
+    <string name="flow_account_list">帳戶列表</string>
+    <string name="flow_network">多人連線</string>
+    <string name="flow_resources">瀏覽資源</string>
+    <string name="flow_java">Java 版</string>
+    <string name="flow_local">本機版本</string>
+    <string name="flow_local_tip">前往下載頁安裝遊戲，或選擇現有遊戲目錄。</string>
+    <string name="flow_no_versions">尚無本機版本</string>
+    <string name="flow_custom">操作設定</string>
+    <string name="flow_tasks">下載管理</string>
+    <string name="flow_launch">準備啟動</string>
+    <string name="flow_settings">啟動器設定</string>
+    <string name="flow_guide">版本說明</string>
+    <string name="flow_loading">準備中</string>
+    <string name="flow_empty_tasks">尚無下載任務</string>
+    <string name="flow_home_title">遊戲庫</string>
+</resources>

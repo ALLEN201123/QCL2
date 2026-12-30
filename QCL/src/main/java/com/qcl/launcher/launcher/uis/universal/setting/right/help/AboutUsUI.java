@@ -36,6 +36,8 @@ public class AboutUsUI extends BaseUI implements View.OnClickListener {
         // ★ 1.1.2：补上 FCL / HMCL-PE（已归档）两个仓库入口，此前字段未绑定是死代码
         this.fclLink = (ImageButton) this.activity.findViewById(R.id.fcl_link);
         this.hmclpeLink = (ImageButton) this.activity.findViewById(R.id.hmclpe_link);
+        this.aboutUsUI.findViewById(R.id.flow_releases).setOnClickListener(
+                v -> com.qcl.launcher.launcher.q2.PublicReleases.open(this.activity));
         this.downloadMirror.setOnClickListener(this);
         this.mcmod.setOnClickListener(this);
         this.upstream.setOnClickListener(this);
@@ -49,7 +51,7 @@ public class AboutUsUI extends BaseUI implements View.OnClickListener {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.aboutUsUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startAboutUsUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.settingUI.startAboutUsUI.setSelected(true);
         }
     }
 
@@ -58,7 +60,7 @@ public class AboutUsUI extends BaseUI implements View.OnClickListener {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.aboutUsUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startAboutUsUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.settingUI.startAboutUsUI.setSelected(false);
         }
     }
 

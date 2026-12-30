@@ -3,7 +3,7 @@
     android:orientation="vertical"
     android:id="@+id/ui_install_optifine_list"
     android:visibility="gone"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:padding="10dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -30,18 +30,18 @@
             android:focusable="true"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center"
+            android:gravity="center_vertical"
             android:textColor="@color/colorLinkBlue"
             android:textSize="22sp"
             android:text="@string/no_available_version"
-            android:id="@+id/back_to_install_ui_optifine"/>
+            android:id="@+id/back_to_install_ui_optifine" android:background="@drawable/flow_button" android:fontFamily="sans-serif-medium" android:minHeight="44dp" android:drawableStart="@drawable/flow_i_back" android:drawablePadding="8dp" android:paddingStart="14dp"/>
 
         <LinearLayout
             android:id="@+id/optifine_list_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:background="@drawable/launcher_view_white">
+            android:background="@drawable/flow_card">
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -59,7 +59,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/download_minecraft_ui_release"
-                    android:id="@+id/optifine_checkbox_release"/>
+                    android:id="@+id/optifine_checkbox_release" android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
 
                 <CheckBox
                     android:singleLine="true"
@@ -70,7 +70,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/download_minecraft_ui_snapshot"
-                    android:id="@+id/optifine_checkbox_snapshot"/>
+                    android:id="@+id/optifine_checkbox_snapshot" android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
 
                 <CheckBox
                     android:singleLine="true"
@@ -81,7 +81,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/download_minecraft_ui_old"
-                    android:id="@+id/optifine_checkbox_old"/>
+                    android:id="@+id/optifine_checkbox_old" android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
 
                 <View
                     android:layout_width="0dp"
@@ -94,7 +94,7 @@
                     android:focusable="true"
                     android:paddingLeft="10dp"
                     android:paddingRight="10dp"
-                    android:background="@drawable/launcher_button_white_blue"
+                    android:background="@drawable/flow_button"
                     android:layout_gravity="center"
                     android:layout_width="wrap_content"
                     android:layout_height="32dp"
@@ -123,12 +123,12 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/colorGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <ListView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:id="@+id/optifine_version_list" />
+                android:id="@+id/optifine_version_list"  android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row" android:divider="@color/qcl_hairline" android:dividerHeight="1dp"/>
 
         </LinearLayout>
 

@@ -111,7 +111,7 @@ public class MultiplayerUI extends BaseUI implements View.OnClickListener, Compo
         this.guestLayout = (ScrollView) this.activity.findViewById(R.id.tutorial_text_guest);
 
         if (this.mainLayout != null) {
-            this.mainLayout.setVisibility(View.VISIBLE);
+            showPanel(0);
         }
         if (this.hostLayout != null) {
             this.hostLayout.setVisibility(View.GONE);
@@ -201,6 +201,9 @@ public class MultiplayerUI extends BaseUI implements View.OnClickListener, Compo
 
     /** 0=主设置 1=房主教程 2=房客教程 */
     private void showPanel(int which) {
+        if (this.btnMain != null) this.btnMain.setSelected(which == 0);
+        if (this.btnHost != null) this.btnHost.setSelected(which == 1);
+        if (this.btnGuest != null) this.btnGuest.setSelected(which == 2);
         if (this.mainLayout != null) {
             this.mainLayout.setVisibility(which == 0 ? View.VISIBLE : View.GONE);
         }

@@ -72,9 +72,9 @@ extends BaseAdapter {
         viewHolder.name.setText((CharSequence)this.list.get((int)position).name);
         viewHolder.path.setText((CharSequence)this.list.get((int)position).path);
         if (this.list.get((int)position).selected) {
-            viewHolder.switchContent.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            viewHolder.switchContent.setSelected(true);
         } else {
-            viewHolder.switchContent.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            viewHolder.switchContent.setSelected(false);
         }
         viewHolder.switchContent.setOnClickListener(new View.OnClickListener(){
 

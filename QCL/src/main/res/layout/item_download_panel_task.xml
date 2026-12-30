@@ -4,8 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="3dp"
-    android:paddingBottom="3dp">
+    android:paddingTop="4dp"
+    android:paddingBottom="7dp" android:background="@drawable/flow_panel" android:paddingStart="9dp" android:paddingEnd="9dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,20 +18,20 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:singleLine="true"
+            
             android:ellipsize="end"
             android:textColor="@color/colorPureBlack"
-            android:textSize="12sp" />
+            android:textSize="12sp"  android:fontFamily="sans-serif-medium" android:maxLines="2" android:breakStrategy="simple" android:hyphenationFrequency="none"/>
 
         <ImageButton
             android:id="@+id/item_dl_cancel"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_marginStart="4dp"
-            android:src="@drawable/ic_baseline_close_black"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/flow_i_close"
+            android:background="@drawable/flow_option"
             android:tint="@color/qcl_muted_icon"
-            android:padding="7dp"
+            android:padding="10dp"
             android:contentDescription="@string/dialog_negative" />
     </LinearLayout>
 
@@ -39,9 +39,9 @@
         android:id="@+id/item_dl_progress"
         style="@style/Widget.AppCompat.ProgressBar.Horizontal"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="5dp"
         android:max="100"
-        android:progressTint="@color/colorAccent" />
+          android:progressDrawable="@drawable/flow_progress" android:minHeight="5dp" android:maxHeight="5dp"/>
 
     <TextView
         android:id="@+id/item_dl_percent"
@@ -50,6 +50,6 @@
         android:gravity="center"
         android:singleLine="true"
         android:textSize="12sp"
-        android:textColor="@color/qcl_detail" />
+        android:textColor="@color/colorLinkBlue"  android:fontFamily="sans-serif-medium" android:paddingTop="3dp"/>
 
 </LinearLayout>

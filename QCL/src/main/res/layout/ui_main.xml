@@ -4,16 +4,16 @@
     android:visibility="invisible"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent" android:background="@drawable/q2_landscape">
 
     <!-- 顶部：所有入口从左到右排列，可左右滑动，避免最左/最右看不到 -->
     <HorizontalScrollView
         android:layout_marginStart="8dp" android:layout_marginEnd="8dp"
         android:layout_marginTop="8dp"
-        android:background="@drawable/qcl_ink"
+        android:background="@drawable/flow_ink_sheet"
         android:scrollbars="horizontal"
-        android:scrollbarStyle="insideInset"
-        android:fadeScrollbars="false"
+        android:scrollbarStyle="insideOverlay"
+        android:fadeScrollbars="true"
         android:fillViewport="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -404,7 +404,7 @@
     </HorizontalScrollView>
 
     <!-- 中间：持续显示当前账号的 3D 人物 -->
-    <FrameLayout
+    <com.qcl.launcher.utils.ui.HomeIllustration
         android:id="@+id/account_model_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -418,7 +418,7 @@
             android:layout_gravity="center"
             android:orientation="vertical"/>
 
-    </FrameLayout>
+    </com.qcl.launcher.utils.ui.HomeIllustration>
 
     <!-- The two shortcut cells share spare width without affecting the centered launch control. -->
     <LinearLayout
@@ -440,7 +440,7 @@
                 android:paddingStart="10dp" android:paddingEnd="10dp"
                 android:layout_marginEnd="6dp"
                 android:layout_gravity="end|center_vertical"
-                android:background="@drawable/qcl_back_bar_bg"
+                android:background="@drawable/flow_bar"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
@@ -448,7 +448,7 @@
                 android:singleLine="true"
                 android:textSize="13sp"
                 android:textColor="@color/colorPureWhite"
-                android:text="@string/qcl_announcement" />
+                android:text="@string/qcl_announcement"  android:fontFamily="sans-serif-medium"/>
         </FrameLayout>
 
         <LinearLayout
@@ -538,7 +538,7 @@
                 android:paddingStart="10dp" android:paddingEnd="10dp"
                 android:layout_marginStart="6dp"
                 android:layout_gravity="start|center_vertical"
-                android:background="@drawable/qcl_back_bar_bg"
+                android:background="@drawable/flow_bar"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
@@ -547,7 +547,7 @@
                 android:textSize="13sp"
                 android:textColor="@color/colorPureWhite"
                 android:text="@string/qcl_tasks_short"
-                android:contentDescription="@string/download_manager_title" />
+                android:contentDescription="@string/download_manager_title"  android:fontFamily="sans-serif-medium"/>
         </FrameLayout>
     </LinearLayout>
 

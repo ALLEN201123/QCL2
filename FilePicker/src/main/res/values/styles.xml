@@ -1,14 +1,17 @@
 <resources>
 
     <!-- Base application theme. -->
-    <style name="FileBrowserTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="FileBrowserTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimary">#10303E</item>
+        <item name="android:windowBackground">@color/picker_scene</item>
+        <item name="android:textColorPrimary">@color/picker_body</item>
+        <item name="android:textColorSecondary">@color/picker_detail</item>
+        <item name="colorPrimaryDark">#0C2633</item>
+        <item name="colorAccent">@color/picker_link</item>
         <!--  It should be true otherwise action mode will not overlay filebrowser_toolbar -->
         <item name="windowActionModeOverlay">true</item>
-        <item name="android:actionModeBackground">@color/actionModeToolbar</item>
+        <item name="android:actionModeBackground">@drawable/picker_bar</item>
     </style>
 
     <style name="Theme.AppCompat.Translucent" parent="Theme.AppCompat.NoActionBar">

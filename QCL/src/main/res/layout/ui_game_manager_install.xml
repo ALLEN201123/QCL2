@@ -12,7 +12,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:background="@drawable/launcher_view_white">
+        android:background="@drawable/flow_card">
 
         <LinearLayout
             android:clickable="true"
@@ -46,11 +46,11 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1px"
-            android:background="@color/colorGray"/>
+            android:background="@color/qcl_hairline"/>
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -58,13 +58,13 @@
                 android:orientation="vertical">
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_grass"
@@ -110,17 +110,17 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_forge_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_forge"
@@ -159,8 +159,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_forge"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_forge" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_forge"
@@ -175,18 +175,18 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <!-- ★ 1.5.2 新增：Cleanroom（Forge 1.12.2 的社区继任分支，仅支持 1.12.2） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_cleanroom_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_forge"
@@ -225,8 +225,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_cleanroom"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_cleanroom" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_cleanroom"
@@ -241,18 +241,18 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <!-- ★ 1.4.2：NeoForge 行（自动安装页，照 FCL InstallerItemGroup 紧跟在 Forge 之后） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_neoforge_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_neoforge"
@@ -291,8 +291,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_neoforge"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_neoforge" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_neoforge"
@@ -307,17 +307,17 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_liteloader_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_chicken"
@@ -356,8 +356,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_liteloader"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_liteloader" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_lite_loader"
@@ -372,17 +372,17 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_optifine_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_command"
@@ -421,8 +421,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_optifine"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_optifine" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_optifine"
@@ -437,17 +437,17 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_fabric_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_fabric"
@@ -486,8 +486,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_fabric"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_fabric" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_fabric"
@@ -502,18 +502,18 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <!-- ★ 1.5.2 新增：Legacy Fabric（Fabric 为 MC 1.8.9~1.13.2 保留的旧分支） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_legacy_fabric_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_fabric"
@@ -552,8 +552,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_legacy_fabric"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_legacy_fabric" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_legacy_fabric"
@@ -568,17 +568,17 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_fabric_api_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_fabric"
@@ -617,8 +617,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_fabric_api"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_fabric_api" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_fabric_api"
@@ -633,18 +633,18 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <!-- ★ 1.5.2 新增：Legacy Fabric API（Modrinth 项目 legacy-fabric-api） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_legacy_fabric_api_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_fabric"
@@ -683,8 +683,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_legacy_fabric_api"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_legacy_fabric_api" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_legacy_fabric_api"
@@ -699,17 +699,17 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_quilt_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_quilt"
@@ -748,8 +748,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_quilt"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_quilt" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_quilt"
@@ -764,17 +764,17 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_quilt_api_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_quilt"
@@ -813,8 +813,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_quilt_api"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_quilt_api" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_quilt_api"
@@ -829,14 +829,14 @@
                 <!-- ★ 1.2.5：Risugami's ModLoader（远古版本专用，往 minecraft.jar 里注入 class）。
                      点一下 = 装；右边 × = 卸载。 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_modloader_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_modloader"
@@ -875,8 +875,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_modloader"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_modloader" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_modloader"
@@ -891,19 +891,19 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <!-- ★ 1.2.5：Babric（b1.7.3 的 Fabric 分支）。点一下 = 装最新稳定版；
                      右边 × = 卸（走版本 json 的 patch 移除）。 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/update_babric_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="42dp">
 
                     <ImageView
                         android:src="@drawable/ic_babric"
@@ -942,8 +942,8 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/uninstall_babric"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/uninstall_babric" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="2dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/update_babric"

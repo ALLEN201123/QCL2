@@ -40,6 +40,13 @@ public class SettingUI extends BaseUI implements View.OnClickListener {
         this.startFeedbackUI.setOnClickListener(this);
         this.startDonateUI.setOnClickListener(this);
         this.startAboutUsUI.setOnClickListener(this);
+        this.startGlobalGameSettingUI.setSelected(true);
+        com.qcl.launcher.utils.ui.LiquidGlass.bind(this.activity,
+                this.activity.launcherSetting.liquidGlass, enabled -> {
+                    this.activity.launcherSetting.liquidGlass = enabled;
+                    com.qcl.launcher.utils.gson.GsonUtils.saveLauncherSetting(this.activity.launcherSetting,
+                            com.qcl.launcher.manifest.AppManifest.SETTING_DIR + "/launcher_setting.json");
+                });
         this.settingUIManager = new SettingUIManager(this.context, this.activity);
     }
 

@@ -3,30 +3,30 @@
   "packageName": "com.qcl.launcher.v2",
   "releases": [
     {
-      "versionCode": 2,
-      "versionName": "Alpha 1.0.1",
+      "versionCode": 3,
+      "versionName": "Alpha 1.0.2",
       "channel": "alpha",
-      "notes": "修复旧版资源索引、重复下载、声音注册及特定 Indev 的空指针；改善深色模式、下载列表和联机滚动，重做启动检查面板。新增液态玻璃（默认关闭）。仅 32 位 x86 独立包支持 Android 7.0 起，其余包仍需 8.0。先备份存档，再用副本测试。真实设备的音频输出和帧率仍待测试。\nLegacy resource, sound registration and Indev fixes; updated launch checks, contrast and multiplayer scrolling. Liquid glass is off by default. Android 7.0+ for the 32-bit x86 APK only; 8.0+ for other builds. Back up saves first.",
+      "notes": "设置左上角新增液态玻璃开关，默认关闭，点击整行或开关即时切换。翻新首页、启动检查、下载、版本管理、联机、账户、工具及设置界面；关于页可查看全部发布（含预发布）。保留旧版声音与存档适配；32 位 x86 独立包支持 Android 7.0 起，其余包需 8.0。先备份存档。\nRedesigned launcher screens, a pinned Liquid glass switch (off by default), and a link to all releases including previews. Android 7.0+ for the 32-bit x86 APK only; 8.0+ for other builds. Back up saves first.",
       "artifacts": {
         "arm64": {
-          "bytes": 201641843,
-          "sha256": "dbe232efbc761547244c9469f3d95c708ffbb60e83b69d4eefee6f23c69de32f"
+          "bytes": 201773626,
+          "sha256": "b8cc3f5972ec889d41d8b3752fdfae86d1af89cdc7309eb12f4b65a92dcbd993"
         },
         "arm": {
-          "bytes": 193441652,
-          "sha256": "055ff0640b32b8d5c88d165e71438e5edd409d84cff606eb1970cca6bc5b1891"
+          "bytes": 193577531,
+          "sha256": "ed75a4348556eb6c24c185e62cd65c20277c4c3490810ce61fc4c6059877f1e1"
         },
         "x86_64": {
-          "bytes": 206073453,
-          "sha256": "fbdf64b30efb930f7f096b10560dc6fecdf11793648f3417a9d6a0fe834bea49"
+          "bytes": 206205236,
+          "sha256": "19b62232110555da9385dec61e99f38671fa65787dbae678dcd63ed2e1d6aa9c"
         },
         "x86": {
-          "bytes": 187338018,
-          "sha256": "b8a59bdb29d5b880c6b778f82e5307b63b08b4a1a36a478b97363a3464216dfe"
+          "bytes": 187473901,
+          "sha256": "57c33a05e3071aefaca3bb0c7073dbf3a604cad502a00b87059e69e1ac0fd4ba"
         },
         "universal": {
-          "bytes": 420239482,
-          "sha256": "b8c16d245b02c8d0811441a6aa54f47c9bd5cf0494d164cfc2936848fb2f0d97"
+          "bytes": 420375361,
+          "sha256": "fc37a587d640a7fe31b30ceec161d8a0ec5ef9807aa15747e7c98c2805ae347c"
         }
       }
     }

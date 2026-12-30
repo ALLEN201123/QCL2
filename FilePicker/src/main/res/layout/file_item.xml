@@ -1,52 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="?android:attr/listPreferredItemHeight"
-    android:padding="6dip" >
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="58dp" android:background="?attr/selectableItemBackground"
+    android:paddingStart="11dp" android:paddingEnd="5dp" android:paddingTop="7dp" android:paddingBottom="7dp">
 
-    <ImageView
-        android:id="@+id/file_icon"
-        android:layout_width="wrap_content"
-        android:layout_height="fill_parent"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentTop="true"
-        android:layout_marginEnd="6dip"
-        android:contentDescription="@string/file_image" />
-
-    <TextView
-        android:id="@+id/filemodifiedinfo"
-        android:layout_width="fill_parent"
-        android:layout_height="26dip"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentEnd="true"
-        android:layout_toEndOf="@id/file_icon"
-        android:ellipsize="marquee"
-        android:singleLine="true"
-        android:textSize="12sp" />
-
-    <TextView
-        android:id="@+id/filename"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:layout_above="@id/filemodifiedinfo"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentTop="true"
-        android:layout_alignWithParentIfMissing="true"
-        android:layout_toEndOf="@id/file_icon"
-        android:gravity="center_vertical"
-        android:maxLines="1"
-        android:textSize="16sp" />
-
-    <CheckBox
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_alignEnd="@id/filename"
-        android:visibility="visible"
-        android:clickable="true"
-        android:focusable="false"
-        android:longClickable="false"
-        android:id="@+id/selectFile"/>
-
+    <ImageView android:id="@+id/file_icon" android:layout_width="38dp" android:layout_height="38dp"
+        android:background="@drawable/picker_pill" android:tint="@color/picker_link"
+        android:scaleType="fitCenter" android:padding="8dp" android:layout_centerVertical="true"
+        android:layout_marginEnd="10dp" android:contentDescription="@string/file_image"/>
+    <CheckBox android:id="@+id/selectFile" android:layout_width="44dp" android:layout_height="44dp"
+        android:layout_alignParentEnd="true" android:layout_centerVertical="true"
+        android:buttonTint="@color/picker_link" android:focusable="false"
+        android:clickable="true" android:longClickable="false"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/file_icon" android:layout_toStartOf="@id/selectFile"
+        android:layout_alignWithParentIfMissing="true" android:layout_centerVertical="true"
+        android:orientation="vertical" android:paddingEnd="6dp">
+        <TextView android:id="@+id/filename" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/picker_body"
+            android:textSize="14sp" android:fontFamily="sans-serif-medium"
+            android:singleLine="true" android:ellipsize="middle"/>
+        <TextView android:id="@+id/filemodifiedinfo" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/picker_detail"
+            android:layout_marginTop="2dp" android:textSize="12sp"
+            android:singleLine="true" android:ellipsize="end"/>
+    </LinearLayout>
 </RelativeLayout>

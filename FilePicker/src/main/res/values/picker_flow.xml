@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="picker_scene">#EAF2F3</color>
+    <color name="picker_card">#FDFFFF</color>
+    <color name="picker_body">#112F3B</color>
+    <color name="picker_detail">#435E6B</color>
+    <color name="picker_link">#006256</color>
+    <color name="picker_pill">#D9F6ED</color>
+    <color name="picker_line">#D4E4E7</color>
+</resources>

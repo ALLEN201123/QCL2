@@ -3,7 +3,7 @@
     android:orientation="vertical"
     android:id="@+id/ui_install_neoforge_list"
     android:visibility="gone"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:padding="10dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -17,10 +17,10 @@
         android:layout_weight="1">
 
         <ListView
-            android:background="@drawable/launcher_view_white"
+            android:background="@drawable/flow_card"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:id="@+id/neoforge_version_list" />
+            android:id="@+id/neoforge_version_list"  android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row" android:divider="@color/qcl_hairline" android:dividerHeight="1dp"/>
 
         <ProgressBar
             android:tag="tint_accent_color"
@@ -36,11 +36,11 @@
             android:focusable="true"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center"
+            android:gravity="center_vertical"
             android:textColor="@color/colorLinkBlue"
             android:textSize="22sp"
             android:text="@string/no_available_version"
-            android:id="@+id/back_to_install_ui_neoforge"/>
+            android:id="@+id/back_to_install_ui_neoforge" android:background="@drawable/flow_button" android:fontFamily="sans-serif-medium" android:minHeight="44dp" android:drawableStart="@drawable/flow_i_back" android:drawablePadding="8dp" android:paddingStart="14dp"/>
 
     </RelativeLayout>
 

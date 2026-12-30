@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:id="@+id/ui_export_world"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:visibility="gone"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -32,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/launcher_view_white">
+                android:background="@drawable/flow_card">
 
                 <LinearLayout
                     android:paddingStart="15dp"
@@ -81,7 +81,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorDarkGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
                     android:paddingStart="15dp"
@@ -116,7 +116,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorDarkGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
                     android:paddingStart="15dp"
@@ -158,7 +158,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:background="@drawable/launcher_button_blue"
+                android:background="@drawable/flow_primary"
                 android:text="@string/export_world_ui_export"
                 android:textColor="@color/colorPureWhite"
                 android:textSize="@dimen/text_size_middle"
@@ -168,7 +168,7 @@
                 android:paddingBottom="8dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:id="@+id/export_world"/>
+                android:id="@+id/export_world" style="@style/FlowButton"/>
 
         </LinearLayout>
 

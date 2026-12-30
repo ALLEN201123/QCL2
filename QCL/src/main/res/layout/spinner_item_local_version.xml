@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:textColor="@color/colorPureBlack"
             android:textSize="@dimen/text_size_middle"
-            android:id="@+id/name"/>
+            android:id="@+id/name" android:fontFamily="sans-serif-medium"/>
 
         <TextView
             android:singleLine="true"

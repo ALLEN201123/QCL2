@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="horizontal"
-    android:background="@drawable/launcher_button_light_gray"
+    android:background="@drawable/flow_row"
     android:padding="10dp"
     android:id="@+id/local_version_item"
     android:clickable="true"
     android:focusable="true"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content" android:minHeight="54dp" android:paddingStart="5dp" android:paddingEnd="5dp">
 
     <RadioButton
         android:tag="tint_accent_color"
@@ -36,17 +36,17 @@
             android:singleLine="true"
             android:textColor="@color/colorPureBlack"
             android:id="@+id/version_name"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_middle"/>
+            android:textSize="14sp" android:fontFamily="sans-serif-medium" android:ellipsize="middle"/>
 
         <TextView
             android:singleLine="true"
             android:textColor="@color/qcl_detail"
             android:id="@+id/version_id"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_small"/>
+            android:textSize="12sp" android:ellipsize="middle"/>
 
     </LinearLayout>
 
@@ -54,28 +54,28 @@
          照 FCL 的 item_remote_version.xml（@+id/wiki，地球图标）。
          放在「启动」按钮左边，与它同款 20dp 图标按钮。 -->
     <ImageButton
-        android:layout_marginStart="10dp"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:background="@drawable/ic_baseline_earth_black"
+        android:layout_marginStart="0dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:background="@drawable/flow_option"
         android:layout_gravity="center"
         android:contentDescription="@string/wiki_jump_desc"
-        android:id="@+id/version_wiki"/>
+        android:id="@+id/version_wiki" android:gravity="center" android:padding="9dp" android:scaleType="fitCenter" android:src="@drawable/flow_i_world" android:tint="@color/colorLinkBlue"/>
 
     <ImageButton
-        android:layout_marginStart="10dp"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:background="@drawable/ic_baseline_launch_black"
+        android:layout_marginStart="0dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:background="@drawable/flow_button"
         android:layout_gravity="center"
-        android:id="@+id/test_game"/>
+        android:id="@+id/test_game" android:gravity="center" android:padding="9dp" android:contentDescription="@string/game_manager_ui_test_game" android:scaleType="fitCenter" android:src="@drawable/flow_i_play" android:tint="@color/colorLinkBlue"/>
 
     <ImageButton
-        android:layout_marginStart="10dp"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:background="@drawable/ic_baseline_more_vert_black"
+        android:layout_marginStart="0dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:background="@drawable/flow_option"
         android:layout_gravity="center"
-        android:id="@+id/more_vert"/>
+        android:id="@+id/more_vert" android:src="@drawable/ic_baseline_more_vert_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/colorLinkBlue" android:padding="9dp" android:contentDescription="@string/flow_more"/>
 
 </LinearLayout>

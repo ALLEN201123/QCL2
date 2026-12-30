@@ -251,8 +251,8 @@
     <string name="manage_menu_delete_libs">刪除所有庫文件</string>
     <string name="manage_menu_delete_logs">清理遊戲目錄</string>
     <string name="version_setting_ui_icon">遊戲圖標</string>
-    <string name="version_setting_ui_check">啟用遊戲特定設置（不影響其他遊戲版本）</string>
-    <string name="version_setting_ui_global">編輯全局版本設置</string>
+    <string name="version_setting_ui_check">僅對目前版本啟用獨立設定</string>
+    <string name="version_setting_ui_global">編輯全域設定</string>
     <string name="version_install_ui_local">從本地文件安裝/升級</string>
     <string name="version_list_ui_title">版本列表</string>
     <string name="version_list_ui_add_dir">添加遊戲目錄</string>

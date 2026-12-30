@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:paddingTop="20dp"
-    android:paddingLeft="20dp"
-    android:paddingRight="20dp"
+    android:paddingTop="11dp"
+    
+    
     android:paddingBottom="10dp"
     android:layout_width="400dp"
     android:layout_height="match_parent"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal" android:paddingStart="14dp" android:paddingEnd="14dp">
 
     <TextView
-        android:singleLine="true"
+        
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/dialog_install_world_name_title"
-        android:textSize="@dimen/text_size_big"
+        android:textSize="17sp"
         android:textColor="@color/colorPureBlack"
-        android:textStyle="bold"/>
+        android:textStyle="bold" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_world" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <EditText
         android:singleLine="true"
         android:layout_marginTop="10dp"
         android:layout_width="match_parent"
-        android:layout_height="36dp"
+        android:layout_height="40dp"
         android:textSize="@dimen/text_size_middle"
         android:textStyle="bold"
         android:paddingLeft="8dp"
         android:paddingRight="8dp"
         android:id="@+id/world_name"
-        android:background="@color/colorLightGray"/>
+        android:background="@drawable/flow_field" style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
 
     <LinearLayout
         android:layout_marginTop="10dp"
@@ -42,8 +42,8 @@
             android:layout_weight="1"/>
 
         <RelativeLayout
-            android:layout_width="60dp"
-            android:layout_height="40dp">
+            android:layout_width="92dp"
+            android:layout_height="42dp">
 
             <ProgressBar
                 android:visibility="gone"
@@ -56,27 +56,27 @@
                 android:singleLine="true"
                 android:textAllCaps="false"
                 android:id="@+id/install"
-                android:layout_width="60dp"
-                android:layout_height="40dp"
-                android:background="@drawable/launcher_button_parent"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:background="@drawable/flow_primary"
                 android:gravity="center"
                 android:text="@string/dialog_install_world_name_positive"
-                android:textColor="@color/colorLinkBlue"
-                android:textSize="15sp" />
+                android:textColor="@color/colorPureWhite"
+                android:textSize="13sp"  style="@style/FlowButton" android:minWidth="64dp" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="0dp" android:paddingBottom="0dp" android:minHeight="42dp" android:layout_marginStart="0dp"/>
 
         </RelativeLayout>
 
         <Button
             android:singleLine="true"
             android:textAllCaps="false"
-            android:layout_width="60dp"
-            android:layout_height="40dp"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
             android:gravity="center"
             android:text="@string/dialog_install_world_name_negative"
-            android:textSize="15sp"
-            android:textColor="@color/colorPureBlack"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/cancel"/>
+            android:textSize="13sp"
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/cancel" style="@style/FlowButton" android:minWidth="64dp" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="0dp" android:paddingBottom="0dp" android:minHeight="42dp" android:layout_marginStart="4dp"/>
 
     </LinearLayout>
 

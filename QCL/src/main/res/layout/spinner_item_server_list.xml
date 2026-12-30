@@ -18,7 +18,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/qcl_detail"
-        android:textSize="@dimen/text_size_small"
+        android:textSize="12sp"
         android:id="@+id/server_url"/>
 
 </LinearLayout>

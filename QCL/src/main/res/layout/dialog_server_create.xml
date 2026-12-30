@@ -13,7 +13,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:maxHeight="520dp">
+    android:maxHeight="520dp" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -36,7 +36,7 @@
             android:layout_marginTop="4dp"
             android:singleLine="true"
             android:hint="@string/server_ui_name"
-            android:inputType="text" />
+            android:inputType="text"  style="@style/FlowField" android:background="@drawable/flow_field" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:paddingStart="10dp" android:paddingEnd="10dp"/>
 
         <!-- 服务端核心 -->
         <TextView
@@ -52,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:minHeight="48dp" />
+            android:minHeight="48dp"  android:popupBackground="@drawable/flow_modal"/>
 
         <!-- 游戏版本 -->
         <TextView
@@ -69,7 +69,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:minHeight="48dp"
-            android:enabled="false" />
+            android:enabled="false"  android:popupBackground="@drawable/flow_modal"/>
 
         <!-- ★ 1.6.6：显示快照 / 远古版 -->
         <!--   之前只有正式版，b1.7.3 这类 old_beta/old_alpha 根本选不到，
@@ -80,7 +80,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/server_ui_show_snapshots"
-            android:textSize="13sp" />
+            android:textSize="13sp"  android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
 
         <!-- 正版验证开关（默认关闭 = 离线模式，局域网/朋友直连即可进入） -->
         <CheckBox
@@ -89,7 +89,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/server_ui_online_mode"
-            android:textSize="13sp" />
+            android:textSize="13sp"  android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
 
         <!-- 进度/错误提示 -->
         <!-- 内存分配（玩家自由设置堆大小） -->

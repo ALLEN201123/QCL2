@@ -5,7 +5,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_jar_launcher"
     android:orientation="vertical"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:visibility="gone"
     android:padding="12dp"
     android:layout_width="match_parent"
@@ -25,10 +25,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:lineSpacingExtra="3dp"
+        android:lineSpacingExtra="2dp"
         android:text="@string/jar_launcher_desc"
         android:textSize="12sp"
-        android:textColor="@color/colorPureBlack"/>
+        android:textColor="@color/qcl_detail"/>
 
     <!-- 主按钮：选择 jar 并启动 -->
     <Button
@@ -37,7 +37,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
         android:text="@string/jar_launcher_pick"
-        android:textSize="15sp"/>
+        android:textSize="15sp" style="@style/FlowButton" android:background="@drawable/flow_button" android:textColor="@color/flow_action_ink" android:textAllCaps="false"/>
 
     <TextView
         android:layout_width="match_parent"
@@ -54,7 +54,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="6dp"
-        android:background="@drawable/launcher_view_white">
+        android:background="@drawable/launcher_view_white" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <LinearLayout
             android:id="@+id/jar_launcher_java_list"

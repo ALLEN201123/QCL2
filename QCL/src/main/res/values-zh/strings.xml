@@ -304,8 +304,8 @@
     <string name="manage_menu_delete_logs">清理游戏目录</string>
 
     <string name="version_setting_ui_icon">游戏图标</string>
-    <string name="version_setting_ui_check">启用游戏特定设置（不影响其他游戏版本）</string>
-    <string name="version_setting_ui_global">编辑全局版本设置</string>
+    <string name="version_setting_ui_check">仅对当前版本启用独立设置</string>
+    <string name="version_setting_ui_global">编辑全局设置</string>
 
     <string name="version_install_ui_local">从本地文件安装/升级</string>
 
@@ -1380,7 +1380,7 @@
 
     <!-- ===== 1.6.6：服务端（开服） ===== -->
     <string name="server_ui_new_title">创建服务器</string>
-    <string name="server_ui_new_desc">选一个核心和游戏版本。服务端跑在本机上，运行期间请保持应用在前台。</string>
+    <string name="server_ui_new_desc">服务端在本机运行，请保持 QCL 在前台。</string>
     <string name="server_ui_list_title">我的服务器</string>
     <string name="server_ui_list_empty">还没有服务器。点上面的卡片创建一个。</string>
     <string name="server_ui_start">启动</string>

@@ -111,7 +111,7 @@ public final class PhoneChrome {
         visible(right, show);
         if (width <= 0 || height <= 0) return;
         float scale = activity.getResources().getConfiguration().fontScale;
-        int barHeight = height < 320 ? 50 : 58;
+        int barHeight = height < 320 ? 56 : 62;
         int taskWidth = Math.min(252, Math.max(172, width/3));
         size(activity.findViewById(R.id.new_right_root), px(taskWidth), -1);
         View header = activity.findViewById(R.id.new_left_nav_host);
@@ -124,41 +124,45 @@ public final class PhoneChrome {
         }
         int room = width - (atHome ? 0 : 46);
         int excess = Math.max(0, Math.round((scale-1)*370));
-        boolean identity = room >= 540 && scale < 1.45f;
-        boolean word = room >= 480 && scale < 1.65f;
+        boolean identity = room >= 550 && scale < 1.36f;
+        boolean word = room >= 496 && scale < 1.42f;
         visible(header.findViewById(R.id.q2_identity), identity);
         visible(header.findViewById(R.id.q2_wordmark), word);
         View routes = header.findViewById(R.id.q2_routes);
-        captions(routes, room >= 754 + excess);
+        captions(routes, room >= 727 + excess);
         size(routes, room < 405 ? px(Math.max(80,room-192)) : -2, -1);
 
         int usable = width - (show ? taskWidth : 0);
         View foot = activity.findViewById(R.id.q2_foot);
-        captions(foot, usable >= 578 + excess);
+        captions(foot, usable >= 558 + excess);
         visible(activity.findViewById(R.id.q2_channel), usable > 368 && scale < 1.65f);
-        size(foot, -1, px(height < 326 ? 46 : 54));
-        int inset = usable >= 700 ? 38 : usable >= 465 ? 24 : 12;
-        int focus = Math.min(372, Math.max(176,usable-2*inset));
+        size(foot, -1, px(height < 326 ? 44 : 50));
+        int inset = usable >= 700 ? 22 : usable >= 465 ? 15 : 9;
+        int focus = Math.min(412, Math.max(176,usable-2*inset));
         View column = activity.findViewById(R.id.q2_focus);
         ViewGroup.MarginLayoutParams cp = (ViewGroup.MarginLayoutParams)column.getLayoutParams();
         if (cp.getMarginStart()!=px(inset) || cp.width!=px(focus)) {
             cp.setMarginStart(px(inset)); cp.width=px(focus); column.setLayoutParams(cp);
         }
         TextView title = activity.findViewById(R.id.q2_title);
-        int titleDp = Math.min(focus/5, height < 312 ? 31 : height < 350 ? 40 : 48);
+        int pad = px(focus < 302 ? 8 : 16);
+        if (column.getPaddingStart() != pad) column.setPaddingRelative(pad,0,pad,0);
+        int titleDp = Math.min((focus-24)/5, height < 295 ? 30 : height < 350 ? 38 : 45);
         title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, titleDp);
-        visible(activity.findViewById(R.id.q2_eyebrow), height >= 298);
+        visible(activity.findViewById(R.id.q2_eyebrow), height >= 315);
         View actions = activity.findViewById(R.id.q2_actions);
         ViewGroup.MarginLayoutParams ap = (ViewGroup.MarginLayoutParams)actions.getLayoutParams();
-        int gap = px(height < 330 ? 4 : 14);
+        int gap = px(height < 330 ? 5 : 12);
         if (ap.topMargin != gap) {ap.topMargin=gap;actions.setLayoutParams(ap);}
-        size(actions, -1, px(height < 330 ? 48 : 54));
+        size(actions, -1, px(height < 330 ? 46 : 50));
         TextView transfer = activity.findViewById(R.id.q2_migrate_label);
-        String hint = activity.getString(focus < 342 || scale > 1.18f ? R.string.q2_migrate_short : R.string.q2_migrate);
+        String hint = activity.getString(focus < 370 || scale > 1.18f ? R.string.q2_migrate_short : R.string.q2_migrate);
         if (!hint.contentEquals(transfer.getText())) transfer.setText(hint);
         View model = activity.findViewById(R.id.account_model_container);
-        int modelWidth = Math.min(306, usable-focus-inset-22);
-        size(model, px(Math.max(1,modelWidth)), -1);
+        int modelWidth = Math.min(350, usable-focus-inset-24);
+        View illustration = activity.findViewById(R.id.flow_illustration);
+        size(illustration, px(Math.max(1,modelWidth)), -1);
+        visible(illustration, modelWidth >= 164);
         visible(model, modelAllowed.getAsBoolean() && modelWidth >= 164);
     }
 }

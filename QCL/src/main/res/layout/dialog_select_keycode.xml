@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:qcl="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:paddingTop="20dp"
-    android:background="@drawable/qcl_sheet"
+    android:paddingTop="16dp"
+    android:background="@drawable/flow_modal"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content">
 
@@ -31,7 +31,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <include
                 android:layout_marginTop="15dp"
@@ -51,7 +51,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:id="@+id/mouse"

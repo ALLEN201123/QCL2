@@ -9,7 +9,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -17,139 +17,158 @@
             android:padding="10dp"
             android:orientation="vertical">
 
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:id="@+id/flow_glass_sample" android:minHeight="72dp" android:orientation="horizontal"
+                android:padding="12dp" android:gravity="center_vertical" android:background="@drawable/flow_sample">
+                <ImageView android:layout_width="42dp" android:layout_height="42dp"
+                    android:importantForAccessibility="no" android:padding="9dp"
+                    android:background="@drawable/flow_plate" android:src="@drawable/flow_i_glass"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/flow_glass_demo" style="@style/FlowTitle"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/flow_glass_hint" android:layout_marginTop="4dp"
+                        android:text="@string/flow_glass_details" style="@style/FlowCaption"/>
+                </LinearLayout>
+            </LinearLayout>
             <TextView
-                android:singleLine="true"
+                
                 android:layout_marginTop="5dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/exterior_setting_ui_theme_title"
-                android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
+                android:textSize="14sp"
+                android:textColor="@color/colorLinkBlue" android:fontFamily="sans-serif-medium" android:minHeight="32dp" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_look" android:drawablePadding="7dp"/>
             
             <LinearLayout
                 android:layout_marginTop="10dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/launcher_view_light_gray">
+                android:background="@drawable/flow_card">
 
                 <LinearLayout
-                    android:padding="15dp"
+                    android:padding="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical" android:gravity="start" android:baselineAligned="false">
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_width="wrap_content"
+                        
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/exterior_setting_ui_theme"
                         android:textColor="@color/colorPureBlack"
-                        android:textSize="@dimen/text_size_middle"
-                        android:layout_gravity="center"/>
+                        android:textSize="13sp"
+                        android:layout_gravity="start" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <!-- ★★★ 1.5.0 用户要求：主题色入口改成**下拉框**（原来是"色块+十六进制"小按钮）。
                          点开列出预设配色，选一个即可全局应用。
                          ★ id 保留 select_theme（ExteriorSettingUI.onClick 里按它分叉），
                            改为 Spinner 后由 OnItemSelectedListener 处理选择。 -->
-                    <Spinner
-                        android:id="@+id/select_theme"
-                        android:layout_width="130dp"
-                        android:layout_height="32dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/launcher_button_gray"
-                        android:spinnerMode="dropdown"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="5dp">
+                        <Spinner
+                            android:id="@+id/select_theme"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/flow_field"
+                            android:spinnerMode="dropdown" android:popupBackground="@drawable/flow_modal" android:layout_weight="1" android:layout_marginStart="0dp"/>
 
-                    <!-- ★ 1.5.2 新增：**重置主题色**（玩家换过颜色后一键回默认） -->
-                    <TextView
-                        android:id="@+id/reset_theme_color"
-                        android:layout_width="wrap_content"
-                        android:layout_height="32dp"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="8dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
-                        android:gravity="center"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="@drawable/launcher_button_gray"
-                        android:text="@string/exterior_setting_ui_reset"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="@dimen/text_size_small"/>
-
+                        <!-- ★ 1.5.2 新增：**重置主题色**（玩家换过颜色后一键回默认） -->
+                        <TextView
+                            android:id="@+id/reset_theme_color"
+                            android:layout_width="wrap_content"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:paddingLeft="10dp"
+                            android:paddingRight="10dp"
+                            android:gravity="center"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:background="@drawable/flow_button"
+                            android:text="@string/exterior_setting_ui_reset"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp" android:fontFamily="sans-serif-medium" android:minWidth="54dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="1dp" android:paddingBottom="1dp"/>
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
-                    android:padding="15dp"
+                    android:padding="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical" android:gravity="start" android:baselineAligned="false">
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_width="wrap_content"
+                        
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/exterior_setting_ui_panel_color"
                         android:textColor="@color/colorPureBlack"
-                        android:textSize="@dimen/text_size_middle"
-                        android:layout_gravity="center"/>
+                        android:textSize="13sp"
+                        android:layout_gravity="start" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
-                    <LinearLayout
-                        android:id="@+id/select_panel_color"
-                        android:padding="6dp"
-                        android:layout_width="120dp"
-                        android:layout_height="28dp"
-                        android:layout_gravity="center"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="@drawable/launcher_button_gray"
-                        android:orientation="horizontal">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="5dp">
+                        <LinearLayout
+                            android:id="@+id/select_panel_color"
+                            android:padding="8dp"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:background="@drawable/flow_button"
+                            android:orientation="horizontal" android:layout_weight="1" android:layout_marginStart="0dp" android:gravity="center_vertical">
 
-                        <View
-                            android:layout_marginStart="6dp"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:id="@+id/panel_color_view"/>
+                            <View
+                                android:layout_marginStart="6dp"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:id="@+id/panel_color_view"/>
 
+                            <TextView
+                                android:singleLine="true"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/panel_color_text"
+                                android:textColor="#FFFFFF"
+                                android:background="#80000000"
+                                android:textSize="11sp"
+                                android:gravity="center" android:ellipsize="end" android:minHeight="24dp"/>
+
+                        </LinearLayout>
+
+                        <!-- ★ 1.5.2 新增：**重置面板（背景板）色**（用户要求：换了颜色要能一键回默认） -->
                         <TextView
-                            android:singleLine="true"
-                            android:layout_width="match_parent"
-                            android:layout_height="16dp"
-                            android:id="@+id/panel_color_text"
-                            android:textColor="#FFFFFFFF"
-                            android:background="#80000000"
-                            android:textSize="@dimen/text_size_small"
-                            android:gravity="center"/>
-
+                            android:id="@+id/reset_panel_color"
+                            android:layout_width="wrap_content"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:paddingLeft="10dp"
+                            android:paddingRight="10dp"
+                            android:gravity="center"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:background="@drawable/flow_button"
+                            android:text="@string/exterior_setting_ui_font_color_reset"
+                            android:textColor="@color/colorLinkBlue"
+                            android:textSize="12sp" android:fontFamily="sans-serif-medium" android:minWidth="54dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="1dp" android:paddingBottom="1dp"/>
                     </LinearLayout>
-
-                    <!-- ★ 1.5.2 新增：**重置面板（背景板）色**（用户要求：换了颜色要能一键回默认） -->
-                    <TextView
-                        android:id="@+id/reset_panel_color"
-                        android:layout_width="wrap_content"
-                        android:layout_height="28dp"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="8dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
-                        android:gravity="center"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="@drawable/launcher_button_gray"
-                        android:text="@string/exterior_setting_ui_font_color_reset"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="@dimen/text_size_small"/>
-
                 </LinearLayout>
 
                 <!-- ★★★ 1.5.0 用户要求：下拉框**下面显示两个自定义色块**
@@ -168,11 +187,11 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="44dp"
+                        android:layout_height="50dp"
                         android:layout_marginEnd="6dp"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:background="@drawable/launcher_button_gray">
+                        android:background="@drawable/flow_button">
 
                         <View
                             android:id="@+id/theme_color_view"
@@ -201,11 +220,11 @@
                         android:clickable="true"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="44dp"
+                        android:layout_height="50dp"
                         android:layout_marginStart="6dp"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:background="@drawable/launcher_button_gray">
+                        android:background="@drawable/flow_button">
 
                         <View
                             android:id="@+id/panel_color_block_view"
@@ -240,12 +259,12 @@
                     android:paddingBottom="15dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:gravity="start"
+                    android:orientation="vertical" android:baselineAligned="false">
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
+                        android:layout_width="match_parent"
+                        
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
@@ -260,59 +279,61 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/exterior_setting_ui_font_color_hint"
-                            android:textSize="@dimen/text_size_small"
-                            android:textColor="@color/qcl_detail"/>
+                            android:textSize="12sp"
+                            android:textColor="@color/qcl_detail" android:lineSpacingExtra="2dp"/>
 
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:id="@+id/select_font_color"
-                        android:padding="6dp"
-                        android:layout_width="110dp"
-                        android:layout_height="28dp"
-                        android:layout_gravity="center"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="@drawable/launcher_button_gray"
-                        android:orientation="horizontal">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="5dp">
+                        <LinearLayout
+                            android:id="@+id/select_font_color"
+                            android:padding="8dp"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:background="@drawable/flow_button"
+                            android:orientation="horizontal" android:layout_weight="1" android:layout_marginStart="0dp" android:gravity="center_vertical">
 
-                        <View
+                            <View
+                                android:layout_marginStart="6dp"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:id="@+id/font_color_view"/>
+
+                            <TextView
+                                android:singleLine="true"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/font_color_text"
+                                android:textColor="#FFFFFF"
+                                android:background="#80000000"
+                                android:textSize="11sp"
+                                android:gravity="center" android:ellipsize="end" android:minHeight="24dp"/>
+
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/reset_font_color"
+                            android:layout_width="wrap_content"
+                            android:layout_height="42dp"
                             android:layout_marginStart="6dp"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:id="@+id/font_color_view"/>
-
-                        <TextView
-                            android:singleLine="true"
-                            android:layout_width="match_parent"
-                            android:layout_height="16dp"
-                            android:id="@+id/font_color_text"
-                            android:textColor="#FFFFFFFF"
-                            android:background="#80000000"
-                            android:textSize="@dimen/text_size_small"
-                            android:gravity="center"/>
-
+                            android:minWidth="54dp"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:textSize="12sp"
+                            android:text="@string/exterior_setting_ui_font_color_reset"
+                            android:background="@drawable/flow_button"
+                            android:textColor="@color/colorLinkBlue" style="@style/FlowButton" android:paddingTop="1dp" android:paddingBottom="1dp" android:textAllCaps="false" android:gravity="center" android:paddingStart="8dp" android:paddingEnd="8dp"/>
                     </LinearLayout>
-
-                    <Button
-                        android:id="@+id/reset_font_color"
-                        android:layout_width="wrap_content"
-                        android:layout_height="32dp"
-                        android:layout_marginStart="6dp"
-                        android:minWidth="0dp"
-                        android:paddingLeft="8dp"
-                        android:paddingRight="8dp"
-                        android:textSize="@dimen/text_size_small"
-                        android:text="@string/exterior_setting_ui_font_color_reset"
-                        android:background="@drawable/launcher_button_gray"
-                        android:textColor="@color/colorPureBlack"/>
-
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorDarkGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <!-- ★★★ 1.5.0：**排版选择（旧排版 / 新排版）** —— 就放在原来「草方块 UI」开关的位置，
                      把那个已经下线的开关顶掉。
@@ -342,26 +363,26 @@
                         android:orientation="horizontal">
 
                         <RadioButton
-                            android:singleLine="true"
+                            
                             android:tag="tint_accent_color"
                             android:layout_margin="5dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/exterior_setting_ui_layout_old"
-                            android:textSize="@dimen/text_size_middle"
+                            android:textSize="13sp"
                             android:textColor="@color/colorPureBlack"
-                            android:id="@+id/select_layout_old"/>
+                            android:id="@+id/select_layout_old" android:minHeight="40dp"/>
 
                         <RadioButton
-                            android:singleLine="true"
+                            
                             android:tag="tint_accent_color"
                             android:layout_margin="5dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/exterior_setting_ui_layout_new"
-                            android:textSize="@dimen/text_size_middle"
+                            android:textSize="13sp"
                             android:textColor="@color/colorPureBlack"
-                            android:id="@+id/select_layout_new"/>
+                            android:id="@+id/select_layout_new" android:minHeight="40dp"/>
 
                     </LinearLayout>
 
@@ -370,7 +391,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorDarkGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <!-- 1.3.7 新增：主界面是否显示账号人物（默认开） -->
                 <LinearLayout
@@ -380,18 +401,18 @@
                     android:padding="15dp">
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_width="wrap_content"
+                        
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/exterior_setting_show_account_model"
                         android:textColor="@color/colorPureBlack"
-                        android:textSize="@dimen/text_size_middle"
-                        android:layout_gravity="center"/>
+                        android:textSize="14sp"
+                        android:layout_gravity="center_vertical" android:layout_weight="1" android:paddingEnd="8dp"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <androidx.appcompat.widget.SwitchCompat
                         android:tag="tint_accent_color"
@@ -399,14 +420,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:id="@+id/switch_show_account_model"
-                        tools:ignore="UseSwitchCompatOrMaterialXml" />
+                        tools:ignore="UseSwitchCompatOrMaterialXml"  android:minHeight="42dp" android:minWidth="48dp" android:gravity="center_vertical"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorDarkGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                   <!-- ★ 1.6.6：3D 人物动作选择**已从这里移除**。
                        原因：动作现在统一在**主界面双指点击人物**弹出的窗口里选
@@ -422,18 +443,18 @@
                     android:padding="15dp">
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_width="wrap_content"
+                        
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/exterior_setting_ui_transparent_bg"
                         android:textColor="@color/colorPureBlack"
-                        android:textSize="@dimen/text_size_middle"
-                        android:layout_gravity="center"/>
+                        android:textSize="14sp"
+                        android:layout_gravity="center_vertical" android:layout_weight="1" android:paddingEnd="8dp"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <androidx.appcompat.widget.SwitchCompat
                         android:tag="tint_accent_color"
@@ -441,38 +462,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:id="@+id/switch_transparent_bg"
-                        tools:ignore="UseSwitchCompatOrMaterialXml" />
+                        tools:ignore="UseSwitchCompatOrMaterialXml"  android:minHeight="42dp" android:minWidth="48dp" android:gravity="center_vertical"/>
 
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/q2_glass_row"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="15dp" android:minHeight="56dp"
-                    android:background="?attr/selectableItemBackground">
-
-                    <LinearLayout
-                        android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:orientation="vertical"
-                        android:paddingEnd="12dp">
-                        <TextView
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
-                            android:labelFor="@+id/q2_glass_switch"
-                            android:text="@string/q2_glass" android:textColor="@color/colorPureBlack"
-                            android:textSize="@dimen/text_size_middle"/>
-                        <TextView
-                            android:layout_width="match_parent" android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp" android:text="@string/q2_glass_info"
-                            android:textSize="12sp" android:textColor="@color/qcl_detail"/>
-                    </LinearLayout>
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@id/q2_glass_switch" android:tag="tint_accent_color"
-                        android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:minHeight="48dp" android:checked="false"/>
-                </LinearLayout>
+                
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -483,7 +477,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"/>
+                        android:background="@color/qcl_hairline"/>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -492,18 +486,18 @@
                         android:padding="15dp">
 
                         <TextView
-                            android:singleLine="true"
-                            android:layout_width="wrap_content"
+                            
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:text="@string/exterior_setting_ui_full_screen"
                             android:textColor="@color/colorPureBlack"
-                            android:textSize="@dimen/text_size_middle"
-                            android:layout_gravity="center"/>
+                            android:textSize="14sp"
+                            android:layout_gravity="center_vertical" android:layout_weight="1" android:paddingEnd="8dp"/>
 
                         <View
                             android:layout_width="0dp"
                             android:layout_height="0dp"
-                            android:layout_weight="1"/>
+                            />
 
                         <androidx.appcompat.widget.SwitchCompat
                             android:tag="tint_accent_color"
@@ -511,7 +505,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:id="@+id/switch_full_screen"
-                            tools:ignore="UseSwitchCompatOrMaterialXml" />
+                            tools:ignore="UseSwitchCompatOrMaterialXml"  android:minHeight="42dp" android:minWidth="48dp" android:gravity="center_vertical"/>
 
                     </LinearLayout>
 
@@ -524,8 +518,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/exterior_setting_ui_bg_title"
-                android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
+                android:textSize="14sp"
+                android:textColor="@color/colorLinkBlue" android:fontFamily="sans-serif-medium" android:minHeight="32dp" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_image" android:drawablePadding="7dp"/>
 
             <LinearLayout
                 android:layout_marginTop="10dp"
@@ -536,118 +530,120 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/launcher_view_light_gray">
+                android:background="@drawable/flow_card">
 
                 <RadioButton
-                    android:singleLine="true"
+                    
                     android:tag="tint_accent_color"
                     android:layout_margin="5dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/exterior_setting_ui_bg_default"
-                    android:textSize="@dimen/text_size_middle"
+                    android:textSize="13sp"
                     android:textColor="@color/colorPureBlack"
-                    android:id="@+id/select_bg_default"/>
+                    android:id="@+id/select_bg_default" android:minHeight="40dp"/>
 
                 <RadioButton
-                    android:singleLine="true"
+                    
                     android:tag="tint_accent_color"
                     android:layout_margin="5dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/exterior_setting_ui_bg_classic"
-                    android:textSize="@dimen/text_size_middle"
+                    android:textSize="13sp"
                     android:textColor="@color/colorPureBlack"
-                    android:id="@+id/select_bg_classic"/>
+                    android:id="@+id/select_bg_classic" android:minHeight="40dp"/>
 
                 <!-- ★ 1.5.0 新增：白天背景（固定显示白天图）。与「黑夜」成对，
                      上面「默认」则按现实时间在两者之间自动切换。 -->
                 <RadioButton
-                    android:singleLine="true"
+                    
                     android:tag="tint_accent_color"
                     android:layout_margin="5dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/exterior_setting_ui_bg_day"
-                    android:textSize="@dimen/text_size_middle"
+                    android:textSize="13sp"
                     android:textColor="@color/colorPureBlack"
-                    android:id="@+id/select_bg_day"/>
+                    android:id="@+id/select_bg_day" android:minHeight="40dp"/>
 
                 <LinearLayout
                     android:layout_margin="5dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical" android:gravity="start" android:baselineAligned="false">
 
                     <RadioButton
-                        android:singleLine="true"
+                        
                         android:tag="tint_accent_color"
-                        android:layout_gravity="center"
+                        android:layout_gravity="start"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/exterior_setting_ui_bg_custom"
-                        android:textSize="@dimen/text_size_middle"
+                        android:textSize="13sp"
                         android:textColor="@color/colorPureBlack"
-                        android:id="@+id/select_bg_custom"/>
+                        android:id="@+id/select_bg_custom" android:minHeight="40dp"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
-                    <EditText
-                        android:singleLine="true"
-                        android:layout_gravity="center"
-                        android:layout_width="140dp"
-                        android:layout_height="32dp"
-                        android:id="@+id/edit_bg_path"
-                        android:background="@color/colorLightGray"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
-                        android:textSize="@dimen/text_size_middle"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="5dp">
+                        <EditText
+                            android:singleLine="true"
+                            android:layout_gravity="center_vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:id="@+id/edit_bg_path"
+                            android:background="@drawable/flow_field"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:textSize="@dimen/text_size_middle" style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical" android:layout_weight="1" android:layout_marginStart="0dp"/>
 
-                    <ImageButton
-                        android:layout_marginStart="15dp"
-                        android:layout_gravity="center"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:background="@drawable/ic_baseline_folder_black"
-                        android:id="@+id/select_bg_path"/>
-
+                        <ImageButton
+                            android:layout_marginStart="6dp"
+                            android:layout_gravity="center"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/flow_button"
+                            android:id="@+id/select_bg_path" android:src="@drawable/flow_i_folder" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/colorLinkBlue" android:padding="10dp"/>
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_margin="5dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical" android:gravity="start" android:baselineAligned="false">
 
                     <RadioButton
-                        android:singleLine="true"
+                        
                         android:tag="tint_accent_color"
-                        android:layout_gravity="center"
+                        android:layout_gravity="start"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/exterior_setting_ui_bg_online"
-                        android:textSize="@dimen/text_size_middle"
+                        android:textSize="13sp"
                         android:textColor="@color/colorPureBlack"
-                        android:id="@+id/select_bg_online"/>
+                        android:id="@+id/select_bg_online" android:minHeight="40dp"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <EditText
                         android:singleLine="true"
                         android:layout_gravity="center"
-                        android:layout_width="140dp"
-                        android:layout_height="32dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
                         android:id="@+id/edit_bg_url"
-                        android:background="@color/colorLightGray"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
-                        android:textSize="@dimen/text_size_middle"/>
+                        android:background="@drawable/flow_field"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:textSize="@dimen/text_size_middle" style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical" android:layout_marginTop="5dp"/>
 
                 </LinearLayout>
 
@@ -746,8 +742,8 @@
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
                         android:text="@string/exterior_setting_ui_wait_bg_hint"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="@dimen/text_size_small"/>
+                        android:textColor="@color/qcl_detail"
+                        android:textSize="12sp" android:lineSpacingExtra="2dp"/>
 
                     <TextView
                         android:id="@+id/reset_wait_bg"
@@ -756,12 +752,12 @@
                         android:gravity="center"
                         android:clickable="true"
                         android:focusable="true"
-                        android:background="@drawable/launcher_button_gray"
+                        android:background="@drawable/flow_button"
                         android:layout_width="wrap_content"
-                        android:layout_height="28dp"
+                        android:layout_height="42dp"
                         android:text="@string/exterior_setting_ui_reset"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="@dimen/text_size_small"/>
+                        android:textColor="@color/colorLinkBlue"
+                        android:textSize="12sp" android:fontFamily="sans-serif-medium" android:minWidth="54dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="1dp" android:paddingBottom="1dp"/>
 
                 </LinearLayout>
 

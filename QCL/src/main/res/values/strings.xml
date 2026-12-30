@@ -347,8 +347,8 @@
     <string name="manage_menu_delete_libs">Delete All Libraries</string>
     <string name="manage_menu_delete_logs">Delete Log Files</string>
     <string name="version_setting_ui_icon">Icon</string>
-    <string name="version_setting_ui_check">Enable per-instance settings</string>
-    <string name="version_setting_ui_global">Edit Global Instance Settings</string>
+    <string name="version_setting_ui_check">Use separate settings</string>
+    <string name="version_setting_ui_global">Global settings</string>
     <string name="version_install_ui_local">Install/Update from Local File</string>
     <string name="version_list_ui_title">All Instances</string>
     <string name="version_list_ui_add_dir">New Directory</string>
@@ -506,7 +506,7 @@
     <string name="download_mod_ui_game">Games</string>
     <string name="download_mod_ui_source">Download Source</string>
     <string name="download_mod_ui_name">Name</string>
-    <string name="download_mod_ui_name_hint">Search queries support both Chinese and English</string>
+    <string name="download_mod_ui_name_hint">English / 中文</string>
     <string name="download_mod_ui_version">Game Version</string>
     <string name="download_mod_ui_type">Category</string>
     <string name="download_mod_ui_sort">Sort By</string>
@@ -517,7 +517,7 @@
     <string name="download_package_ui_version">Game Version</string>
     <string name="download_package_ui_type">Category</string>
     <string name="download_package_ui_sort">Sort By</string>
-    <string name="download_package_ui_name_hint">Search queries support both Chinese and English</string>
+    <string name="download_package_ui_name_hint">English / 中文</string>
     <string name="download_package_ui_install">Install a Modpack</string>
     <string name="download_package_ui_search">Search</string>
     <string name="download_resource_pack_ui_game">Games</string>
@@ -525,7 +525,7 @@
     <string name="download_resource_pack_ui_version">Game Version</string>
     <string name="download_resource_pack_ui_type">Category</string>
     <string name="download_resource_pack_ui_sort">Sort By</string>
-    <string name="download_resource_pack_ui_name_hint">Only English is supported</string>
+    <string name="download_resource_pack_ui_name_hint">English only</string>
     <string name="download_resource_pack_ui_search">Search</string>
     <string name="download_world_ui_name">Name</string>
     <string name="download_world_ui_version">Game Version</string>
@@ -1264,7 +1264,7 @@ Please add a Microsoft account first.</string>
 
     <!-- ===== 1.6.6：服务端（开服） ===== -->
     <string name="server_ui_new_title">Create a server</string>
-    <string name="server_ui_new_desc">Pick a core and a version. The server runs on this device — keep the app open while it is up.</string>
+    <string name="server_ui_new_desc">Keep QCL open while this device hosts the server.</string>
     <string name="server_ui_list_title">My servers</string>
     <string name="server_ui_list_empty">No servers yet. Tap the card above to create one.</string>
     <string name="server_ui_start">Start</string>

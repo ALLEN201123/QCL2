@@ -8,7 +8,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -17,68 +17,68 @@
             android:orientation="vertical">
 
             <TextView
-                android:singleLine="true"
+                
                 android:layout_marginTop="5dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/download_setting_ui_source"
-                android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
+                android:textSize="14sp"
+                android:textColor="@color/colorLinkBlue" android:fontFamily="sans-serif-medium" android:minHeight="32dp" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_network" android:drawablePadding="7dp"/>
 
             <LinearLayout
                 android:layout_marginTop="10dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/launcher_view_light_gray">
+                android:background="@drawable/flow_card">
 
                 <CheckBox
-                    android:singleLine="true"
+                    
                     android:tag="tint_accent_color"
                     android:layout_marginTop="10dp"
-                    android:layout_marginStart="20dp"
+                    android:layout_marginStart="11dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="@dimen/text_size_middle"
+                    android:textSize="14sp"
                     android:textColor="@color/colorPureBlack"
                     android:textStyle="bold"
                     android:text="@string/download_setting_ui_auto_select"
-                    android:id="@+id/auto_select_source"/>
+                    android:id="@+id/auto_select_source" android:minHeight="40dp" android:layout_marginEnd="9dp"/>
 
                 <LinearLayout
                     android:id="@+id/auto_source_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="45dp"
-                    android:paddingEnd="10dp"
-                    android:layout_marginTop="10dp">
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:layout_marginTop="6dp" android:gravity="start" android:baselineAligned="false">
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        
+                        android:layout_gravity="start"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/download_setting_ui_source"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <RelativeLayout
-                        android:padding="3dp"
-                        android:layout_width="wrap_content"
+                        android:padding="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/launcher_view_gray"
-                        android:layout_gravity="center">
+                        android:background="@drawable/flow_field"
+                        android:layout_gravity="center" android:layout_marginTop="5dp">
 
                         <Spinner
-                            android:layout_width="300dp"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/auto_source_spinner" />
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:id="@+id/auto_source_spinner"  android:popupBackground="@drawable/flow_modal"/>
 
                     </RelativeLayout>
 
@@ -88,37 +88,37 @@
                     android:id="@+id/fix_source_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="45dp"
-                    android:paddingEnd="10dp"
-                    android:layout_marginTop="18dp"
-                    android:layout_marginBottom="20dp">
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="20dp" android:gravity="start" android:baselineAligned="false">
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        
+                        android:layout_gravity="start"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/download_setting_ui_select"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <RelativeLayout
-                        android:padding="3dp"
-                        android:layout_width="wrap_content"
+                        android:padding="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/launcher_view_gray"
-                        android:layout_gravity="center">
+                        android:background="@drawable/flow_field"
+                        android:layout_gravity="center" android:layout_marginTop="5dp">
 
                         <Spinner
-                            android:layout_width="300dp"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/fix_source_spinner" />
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:id="@+id/fix_source_spinner"  android:popupBackground="@drawable/flow_modal"/>
 
                     </RelativeLayout>
 
@@ -127,13 +127,13 @@
             </LinearLayout>
 
             <TextView
-                android:singleLine="true"
+                
                 android:layout_marginTop="15dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/download_setting_ui_download"
-                android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
+                android:textSize="14sp"
+                android:textColor="@color/colorLinkBlue" android:fontFamily="sans-serif-medium" android:minHeight="32dp" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_down" android:drawablePadding="7dp"/>
 
             <LinearLayout
                 android:layout_marginTop="10dp"
@@ -141,67 +141,69 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/launcher_view_light_gray">
+                android:background="@drawable/flow_card">
 
                 <CheckBox
-                    android:singleLine="true"
+                    
                     android:tag="tint_accent_color"
                     android:layout_marginTop="10dp"
-                    android:layout_marginStart="20dp"
+                    android:layout_marginStart="11dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="@dimen/text_size_middle"
+                    android:textSize="14sp"
                     android:textColor="@color/colorPureBlack"
                     android:textStyle="bold"
                     android:text="@string/download_setting_ui_auto_download"
-                    android:id="@+id/auto_select_download_num"/>
+                    android:id="@+id/auto_select_download_num" android:minHeight="40dp" android:layout_marginEnd="9dp"/>
 
                 <LinearLayout
                     android:id="@+id/task_size_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="45dp"
-                    android:paddingEnd="10dp"
-                    android:layout_marginTop="10dp">
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:layout_marginTop="6dp" android:gravity="start" android:baselineAligned="false">
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        
+                        android:layout_gravity="start"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/download_setting_ui_download_num"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium"/>
 
-                    <SeekBar
-                        android:tag="tint_accent_color"
-                        android:id="@+id/task_size_seekbar"
-                        android:max="128"
-                        android:min="1"
-                        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
-                        android:layout_gravity="center"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="5dp">
+                        <SeekBar
+                            android:tag="tint_accent_color"
+                            android:id="@+id/task_size_seekbar"
+                            android:max="128"
+                            android:min="1"
+                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                            android:layout_gravity="center_vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"/>
 
-                    <EditText
-                        android:singleLine="true"
-                        android:padding="8dp"
-                        android:background="@drawable/launcher_view_gray"
-                        android:layout_width="60dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"
-                        android:inputType="number"
-                        android:id="@+id/edit_download_task_size" />
-
+                        <EditText
+                            android:singleLine="true"
+                            android:padding="8dp"
+                            android:background="@drawable/flow_field"
+                            android:layout_width="60dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:textSize="@dimen/text_size_middle"
+                            android:textColor="@color/colorPureBlack"
+                            android:inputType="number"
+                            android:id="@+id/edit_download_task_size"  style="@style/FlowField" android:textColorHint="@color/qcl_detail"/>
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
                     android:padding="10dp"
-                    android:background="@drawable/launcher_view_blue"
+                    android:background="@drawable/flow_bubble"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
@@ -254,7 +256,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:background="@drawable/launcher_button_light_gray">
+                    android:background="@drawable/flow_row" android:minHeight="46dp" android:gravity="center_vertical">
 
                     <LinearLayout
                         android:layout_gravity="center"
@@ -301,7 +303,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:background="@drawable/launcher_button_light_gray">
+                    android:background="@drawable/flow_row" android:minHeight="46dp" android:gravity="center_vertical">
 
                     <LinearLayout
                         android:layout_gravity="center"

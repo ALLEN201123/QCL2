@@ -125,7 +125,7 @@ public class ModManagerUI extends BaseUI implements View.OnClickListener {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(modManagerUI,activity,context,false);
         if (activity.isLoaded){
-            activity.uiManager.gameManagerUI.startModManager.setBackground(context.getResources().getDrawable(R.drawable.launcher_button_white));
+            activity.uiManager.gameManagerUI.startModManager.setSelected(true);
         }
     }
 
@@ -135,7 +135,7 @@ public class ModManagerUI extends BaseUI implements View.OnClickListener {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(modManagerUI,activity,context,false);
         if (activity.isLoaded){
-            activity.uiManager.gameManagerUI.startModManager.setBackground(context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            activity.uiManager.gameManagerUI.startModManager.setSelected(false);
         }
     }
 

@@ -58,7 +58,7 @@ import com.qcl.launcher.launcher.dialogs.control.ControllerManagerDialog;
 import com.qcl.launcher.launcher.uis.tools.BaseUI;
 import com.qcl.launcher.manifest.AppManifest;
 import com.qcl.launcher.utils.animation.CustomAnimationUtils;
-import com.qcl.launcher.utils.animation.HiddenAnimationUtils;
+import com.qcl.launcher.utils.ui.DetailsToggle;
 import com.qcl.launcher.utils.file.UriUtils;
 import com.qcl.launcher.utils.gson.GsonUtils;
 import com.qcl.launcher.utils.platform.MemoryUtils;
@@ -84,17 +84,14 @@ SeekBar.OnSeekBarChangeListener {
     private TextView javaPathText;
     private ImageView showJava;
     private LinearLayout javaSetting;
-    private int javaSettingHeight;
     private LinearLayout showGameDirSetting;
     public TextView gameDirText;
     private ImageView showGameDir;
     private LinearLayout gameDirSetting;
-    private int gameDirSettingHeight;
     private LinearLayout showGameLauncherSetting;
     private TextView currentLauncher;
     private ImageView showGameLauncher;
     private LinearLayout gameLauncherSetting;
-    private int gameLauncherSettingHeight;
     private LinearLayout showPojavRendererSetting;
     private TextView currentPojavRenderer;
     private RadioButton checkJavaAuto;
@@ -314,18 +311,9 @@ SeekBar.OnSeekBarChangeListener {
                 GsonUtils.savePrivateGameSetting(UniversalGameSettingUI.this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
             }
         });
-        this.javaSetting.post(() -> {
-            this.javaSettingHeight = this.javaSetting.getHeight();
-            this.javaSetting.setVisibility(8);
-        });
-        this.gameDirSetting.post(() -> {
-            this.gameDirSettingHeight = this.gameDirSetting.getHeight();
-            this.gameDirSetting.setVisibility(8);
-        });
-        this.gameLauncherSetting.post(() -> {
-            this.gameLauncherSettingHeight = this.gameLauncherSetting.getHeight();
-            this.gameLauncherSetting.setVisibility(8);
-        });
+        this.javaSetting.setVisibility(View.GONE);
+        this.gameDirSetting.setVisibility(View.GONE);
+        this.gameLauncherSetting.setVisibility(View.GONE);
     }
 
     @Override
@@ -334,7 +322,7 @@ SeekBar.OnSeekBarChangeListener {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft((View)this.universalGameSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startGlobalGameSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.settingUI.startGlobalGameSettingUI.setSelected(true);
         }
         this.init();
     }
@@ -345,12 +333,12 @@ SeekBar.OnSeekBarChangeListener {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft((View)this.universalGameSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startGlobalGameSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.settingUI.startGlobalGameSettingUI.setSelected(false);
         }
     }
 
     public void onLoaded() {
-        this.activity.uiManager.settingUI.startGlobalGameSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        this.activity.uiManager.settingUI.startGlobalGameSettingUI.setSelected(true);
     }
 
     @Override
@@ -574,13 +562,13 @@ SeekBar.OnSeekBarChangeListener {
         //   警告块整体移除后该控件不存在 → 这个分支一并删除。
         //   （想进版本设置还有别的入口：版本列表 → 点版本 → 版本设置。）
         if (v == this.showJavaSetting || v == this.showJava) {
-            HiddenAnimationUtils.newInstance(this.context, (View)this.javaSetting, (View)this.showJava, this.javaSettingHeight).toggle();
+            DetailsToggle.toggle(this.javaSetting, this.showJava);
         }
         if (v == this.showGameDirSetting || v == this.showGameDir) {
-            HiddenAnimationUtils.newInstance(this.context, (View)this.gameDirSetting, (View)this.showGameDir, this.gameDirSettingHeight).toggle();
+            DetailsToggle.toggle(this.gameDirSetting, this.showGameDir);
         }
         if (v == this.showGameLauncherSetting || v == this.showGameLauncher) {
-            HiddenAnimationUtils.newInstance(this.context, (View)this.gameLauncherSetting, (View)this.showGameLauncher, this.gameLauncherSettingHeight).toggle();
+            DetailsToggle.toggle(this.gameLauncherSetting, this.showGameLauncher);
         }
         if (v == this.showPojavRendererSetting) {
             // ★ 1.4.9：这是**全局**游戏设置页 → 必须写全局（perVersion=false）。

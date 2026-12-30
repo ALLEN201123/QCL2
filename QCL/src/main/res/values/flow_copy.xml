@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flow_glass_active">On</string>
+    <string name="flow_glass_idle">Off</string>
+    <string name="flow_glass_demo">Wallpaper lens</string>
+    <string name="flow_glass_details">Switch on Liquid glass in the sidebar to preview the effect.</string>
+    <string name="flow_glass_details_on">Glass is on. Switch it off in the sidebar for solid panels.</string>
+    <string name="flow_glass_a11y">Liquid glass, soften the wallpaper behind panels</string>
+    <string name="flow_game">Game</string>
+    <string name="flow_style">Display</string>
+    <string name="flow_download">Downloads</string>
+    <string name="flow_release">All releases, including previews</string>
+    <string name="flow_releases_short">All releases</string>
+    <string name="flow_release_info">Visit GitHub for published APKs, sources and checksums.</string>
+    <string name="flow_browser_missing">No browser available.</string>
+    <string name="flow_account_empty">No accounts yet</string>
+    <string name="flow_account_tip">Choose a sign-in method on the left.</string>
+    <string name="flow_account_list">Saved accounts</string>
+    <string name="flow_network">Multiplayer</string>
+    <string name="flow_resources">Browse</string>
+    <string name="flow_java">Java edition</string>
+    <string name="flow_local">Local instances</string>
+    <string name="flow_local_tip">Install a version from Downloads or select a game directory.</string>
+    <string name="flow_no_versions">No local versions</string>
+    <string name="flow_custom">Game controls</string>
+    <string name="flow_tasks">Downloads</string>
+    <string name="flow_launch">Launch</string>
+    <string name="flow_settings">Preferences</string>
+    <string name="flow_guide">Release notes</string>
+    <string name="flow_loading">Preparing</string>
+    <string name="flow_empty_tasks">No download tasks</string>
+    <string name="flow_home_title">Game library</string>
+</resources>

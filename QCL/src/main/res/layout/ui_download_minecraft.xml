@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_download_minecraft"
     android:visibility="gone"
-    android:padding="10dp"
+    android:padding="7dp"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -24,66 +24,66 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:background="@drawable/launcher_view_white">
+            android:background="@drawable/flow_card">
 
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fillViewport="true"
-                android:scrollbars="horizontal">
+                android:scrollbars="horizontal" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true" android:scrollbarSize="2dp">
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="8dp" android:paddingEnd="8dp"
                     android:orientation="horizontal">
                     <CheckBox
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/flow_filter_label"
                         android:singleLine="true"
                         android:tag="tint_accent_color"
                         android:layout_gravity="center"
                         android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
+                        android:layout_marginBottom="4dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/download_minecraft_ui_release"
-                        android:id="@+id/checkbox_release"/>
+                        android:id="@+id/checkbox_release" android:layout_marginEnd="6dp" android:paddingEnd="10dp" android:minHeight="36dp" android:gravity="center_vertical" android:textSize="13sp" android:background="@drawable/flow_filter" android:fontFamily="sans-serif-medium"/>
 
                     <CheckBox
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/flow_filter_label"
                         android:singleLine="true"
                         android:tag="tint_accent_color"
                         android:layout_gravity="center"
                         android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
+                        android:layout_marginBottom="4dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/download_minecraft_ui_snapshot"
-                        android:id="@+id/checkbox_snapshot"/>
+                        android:id="@+id/checkbox_snapshot" android:layout_marginEnd="6dp" android:paddingEnd="10dp" android:minHeight="36dp" android:gravity="center_vertical" android:textSize="13sp" android:background="@drawable/flow_filter" android:fontFamily="sans-serif-medium"/>
 
                     <CheckBox
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/flow_filter_label"
                         android:singleLine="true"
                         android:tag="tint_accent_color"
                         android:layout_gravity="center"
                         android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
+                        android:layout_marginBottom="4dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/download_minecraft_ui_old"
-                        android:id="@+id/checkbox_old"/>
+                        android:id="@+id/checkbox_old" android:layout_marginEnd="6dp" android:paddingEnd="10dp" android:minHeight="36dp" android:gravity="center_vertical" android:textSize="13sp" android:background="@drawable/flow_filter" android:fontFamily="sans-serif-medium"/>
 
                     <CheckBox
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/flow_filter_label"
                         android:singleLine="true"
                         android:tag="tint_accent_color"
                         android:layout_gravity="center"
                         android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
+                        android:layout_marginBottom="4dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/download_minecraft_ui_april"
-                        android:id="@+id/checkbox_april"/>
+                        android:id="@+id/checkbox_april" android:layout_marginEnd="6dp" android:paddingEnd="10dp" android:minHeight="36dp" android:gravity="center_vertical" android:textSize="13sp" android:background="@drawable/flow_filter" android:fontFamily="sans-serif-medium"/>
 
                 </LinearLayout>
             </HorizontalScrollView>
@@ -107,26 +107,26 @@
                     android:inputType="text"
                     android:imeOptions="actionSearch"
                     android:hint="@string/download_minecraft_ui_search_hint"
-                    android:background="@drawable/launcher_setting_button"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
-                    android:textSize="@dimen/text_size_small"/>
+                    android:background="@drawable/flow_field"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:textSize="13sp" style="@style/FlowField" android:drawableStart="@drawable/flow_i_find" android:drawablePadding="7dp" android:gravity="center_vertical"/>
 
                 <TextView
                     android:id="@+id/clear_version_search"
                     android:layout_width="wrap_content"
                     android:layout_height="42dp"
                     android:layout_gravity="center_vertical"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="6dp"
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
                     android:gravity="center"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/launcher_button_gray"
+                    android:background="@drawable/flow_button"
                     android:text="@string/exterior_setting_ui_reset"
-                    android:textColor="@color/colorPureBlack"
-                    android:textSize="@dimen/text_size_small"/>
+                    android:textColor="@color/colorLinkBlue"
+                    android:textSize="12sp" android:fontFamily="sans-serif-medium" android:minWidth="52dp" android:layout_marginEnd="5dp"/>
 
                 <LinearLayout
                     android:id="@+id/refresh_game_list"
@@ -134,27 +134,27 @@
                     android:focusable="true"
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
-                    android:background="@drawable/launcher_button_white_blue"
+                    android:background="@drawable/flow_button"
                     android:layout_gravity="center"
                     android:layout_width="wrap_content"
-                    android:layout_height="32dp"
-                    android:orientation="horizontal">
+                    android:layout_height="42dp"
+                    android:orientation="horizontal" android:gravity="center_vertical">
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_refresh_black"/>
+                         android:src="@drawable/flow_i_reset" android:tint="@color/colorLinkBlue"/>
 
                     <TextView
                         android:singleLine="true"
-                        android:layout_marginStart="2dp"
+                        android:layout_marginStart="4dp"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:text="@string/download_minecraft_ui_refresh"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/colorLinkBlue" android:fontFamily="sans-serif-medium"/>
 
                 </LinearLayout>
 
@@ -163,12 +163,12 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/colorGray"/>
+                android:background="@color/qcl_hairline" android:layout_marginTop="5dp"/>
 
             <ListView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:id="@+id/download_minecraft_version_list"/>
+                android:id="@+id/download_minecraft_version_list" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@android:color/transparent" android:divider="@color/qcl_hairline" android:dividerHeight="1px"/>
 
         </LinearLayout>
 

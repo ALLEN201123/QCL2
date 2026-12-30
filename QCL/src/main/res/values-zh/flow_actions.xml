@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flow_remove">移除</string>
+    <string name="flow_more">更多操作</string>
+    <string name="flow_resync">刷新账户</string>
+    <string name="flow_skin">更换皮肤</string>
+    <string name="flow_add_instance">安装游戏</string>
+    <string name="flow_add_pack">安装整合包</string>
+    <string name="flow_global">全局设置</string>
+    <string name="flow_add_folder">添加目录</string>
+    <string name="flow_folder_header">游戏目录</string>
+    <string name="flow_no_game_hint">还没有游戏版本，点击安装</string>
+    <string name="flow_panel_count">启动检查</string>
+    <string name="flow_join">连接</string>
+    <string name="flow_actions">操作</string>
+    <string name="flow_next_step">下一步</string>
+    <string name="flow_appearance">外观设置</string>
+    <string name="flow_network_tools">联机工具</string>
+</resources>

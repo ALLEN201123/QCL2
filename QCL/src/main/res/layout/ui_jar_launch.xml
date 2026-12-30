@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:padding="12dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -31,7 +31,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="8dp"
-        android:background="@drawable/launcher_view_white">
+        android:background="@drawable/launcher_view_white" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <TextView
             android:id="@+id/jar_launch_output"
@@ -55,7 +55,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/jar_launch_stop"/>
+            android:text="@string/jar_launch_stop" style="@style/FlowButton" android:background="@drawable/flow_button" android:textColor="@color/flow_action_ink" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:textAllCaps="false"/>
 
         <Button
             android:id="@+id/jar_launch_exit"
@@ -63,7 +63,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="8dp"
-            android:text="@string/jar_launch_exit"/>
+            android:text="@string/jar_launch_exit" style="@style/FlowButton" android:background="@drawable/flow_button" android:textColor="@color/flow_action_ink" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:textAllCaps="false"/>
     </LinearLayout>
 
 </LinearLayout>

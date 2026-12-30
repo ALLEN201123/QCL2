@@ -108,6 +108,8 @@ public final class DialogFit {
             View root = window.getDecorView();
             if (root != null) {
                 clampMaxHeight(root, maxH);
+                View content = root.findViewById(android.R.id.content);
+                if (content != null) LiquidGlass.attachWindow(content);
                 // ★★★★★ 2026-10-16 **修「整合包安装弹窗的取消按钮在手机上跑出屏幕外」**
                 //   （评测视频 + 用户实测：「安装整合包的取消按钮在手机上根本显示不到，
                 //     因为弹出来的窗口尺寸比例太大了，取消按钮已经在下面了」）。
@@ -138,7 +140,8 @@ public final class DialogFit {
             if (view == null) {
                 return;
             }
-            view.setMinimumHeight(0);
+            // Do not erase touch target and row minimums when fitting the outer window.
+            if (view.getMinimumHeight() > maxH) view.setMinimumHeight(maxH);
             if (view instanceof ViewGroup) {
                 ViewGroup g = (ViewGroup) view;
                 for (int i = 0; i < g.getChildCount(); i++) {

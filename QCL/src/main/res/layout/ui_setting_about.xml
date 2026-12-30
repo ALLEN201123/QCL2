@@ -8,14 +8,46 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="10dp"
             android:orientation="vertical"
-            android:background="@drawable/launcher_view_light_gray">
+            android:background="@drawable/flow_card">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:padding="12dp" android:orientation="horizontal"
+                android:background="@drawable/flow_bar">
+                <ImageView android:layout_width="40dp" android:layout_height="40dp"
+                    android:importantForAccessibility="no" android:src="@drawable/q2_mark"/>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:layout_marginStart="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium" android:text="Quanta Craft Launcher 2"
+                        android:textSize="17sp" android:textColor="#F4FCFF"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/q2_build_version" android:textColor="#98FFE0" android:textSize="13sp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout style="@style/FlowRow" android:id="@+id/flow_releases"
+                android:background="@drawable/flow_bubble" android:layout_marginTop="8dp" android:layout_marginBottom="6dp"
+                android:foreground="?android:attr/selectableItemBackground" android:minHeight="62dp"
+                android:contentDescription="@string/flow_release">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                    android:importantForAccessibility="no" android:src="@drawable/flow_i_down"/>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:layout_marginStart="12dp" android:layout_marginEnd="10dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/flow_release" android:textSize="15sp" android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/colorLinkBlue"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/flow_release_info" style="@style/FlowCaption"/>
+                </LinearLayout>
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:importantForAccessibility="no" android:src="@drawable/flow_i_link"/>
+            </LinearLayout>
 
             <!-- 下载镜像 -->
             <LinearLayout
@@ -44,7 +76,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_bangbang93_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -52,9 +84,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_bangbang93_sub"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/qcl_detail"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -62,17 +94,17 @@
                 <ImageButton
                     android:layout_gravity="center"
                     android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/download_mirror_link"/>
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/flow_option"
+                    android:id="@+id/download_mirror_link" android:src="@drawable/ic_baseline_jump_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp"/>
 
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <!-- Mod 百科 -->
             <LinearLayout
@@ -101,7 +133,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_mcmod_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -109,9 +141,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_mcmod_sub"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/qcl_detail"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -119,17 +151,17 @@
                 <ImageButton
                     android:layout_gravity="center"
                     android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/mcmod_link"/>
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/flow_option"
+                    android:id="@+id/mcmod_link" android:src="@drawable/ic_baseline_jump_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp"/>
 
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <!-- 原版项目与原作者 -->
             <LinearLayout
@@ -158,7 +190,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_upstream_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -166,9 +198,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_upstream_sub"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/qcl_detail"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -176,17 +208,17 @@
                 <ImageButton
                     android:layout_gravity="center"
                     android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/upstream_link"/>
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/flow_option"
+                    android:id="@+id/upstream_link" android:src="@drawable/ic_baseline_jump_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp"/>
 
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <!-- PojavLauncher -->
             <LinearLayout
@@ -215,7 +247,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_pojav_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -223,9 +255,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_pojav_sub"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/qcl_detail"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -235,7 +267,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <!-- Terracotta 陶瓷联机 -->
             <LinearLayout
@@ -264,7 +296,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_terracotta_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -272,9 +304,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_terracotta_sub"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/qcl_detail"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -284,7 +316,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 <!-- 第三方库 -->
             <LinearLayout
                 android:paddingTop="12dp"
@@ -312,7 +344,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_libs_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -320,9 +352,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_libs_sub"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/qcl_detail"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -332,7 +364,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <!-- FoldCraftLauncher（部分实现借用了 FCL 的代码与思路） -->
             <LinearLayout
@@ -361,7 +393,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_fcl_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -374,25 +406,25 @@
                         android:maxLines="3"
                         android:ellipsize="end"
                         android:text="@string/ui_about_fcl_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
+                        android:textColor="@color/qcl_detail"
+                        android:textSize="12sp"  android:lineSpacingExtra="2dp"/>
 
                 </LinearLayout>
 
                 <ImageButton
                     android:layout_gravity="center"
                     android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/fcl_link"/>
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/flow_option"
+                    android:id="@+id/fcl_link" android:src="@drawable/ic_baseline_jump_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp"/>
 
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <!-- HMCL-PE 仓库（已归档） -->
             <LinearLayout
@@ -421,7 +453,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_hmclpe_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -432,25 +464,25 @@
                         android:maxLines="3"
                         android:ellipsize="end"
                         android:text="@string/ui_about_hmclpe_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
+                        android:textColor="@color/qcl_detail"
+                        android:textSize="12sp"  android:lineSpacingExtra="2dp"/>
 
                 </LinearLayout>
 
                 <ImageButton
                     android:layout_gravity="center"
                     android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/hmclpe_link"/>
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/flow_option"
+                    android:id="@+id/hmclpe_link" android:src="@drawable/ic_baseline_jump_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp"/>
 
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <!-- 本作作者 -->
             <LinearLayout
@@ -479,7 +511,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_author_main"
                         android:textSize="14sp"
                         android:textColor="@color/colorPureBlack" />
@@ -487,9 +519,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
+                        android:singleLine="false"
                         android:text="@string/ui_about_author_sub"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="@color/qcl_detail"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -497,10 +529,10 @@
                 <ImageButton
                     android:layout_gravity="center"
                     android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/author_link"/>
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/flow_option"
+                    android:id="@+id/author_link" android:src="@drawable/ic_baseline_jump_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp"/>
 
             </LinearLayout>
 

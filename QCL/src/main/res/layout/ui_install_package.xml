@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:id="@+id/ui_install_package"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:visibility="gone"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -34,7 +34,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -56,9 +56,9 @@
                         android:singleLine="true"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="@dimen/text_size_middle"
+                        android:textSize="12sp"
                         android:text="@string/install_package_ui_local_sub"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="@color/qcl_detail"/>
 
                 </LinearLayout>
 
@@ -79,7 +79,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/flow_button"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -101,9 +101,9 @@
                         android:singleLine="true"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="@dimen/text_size_middle"
+                        android:textSize="12sp"
                         android:text="@string/install_package_ui_online_sub"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="@color/qcl_detail"/>
 
                 </LinearLayout>
 
@@ -120,7 +120,7 @@
 
         <LinearLayout
             android:visibility="gone"
-            android:background="@drawable/launcher_view_white"
+            android:background="@drawable/flow_card"
             android:id="@+id/install_package_layout"
             android:layout_centerInParent="true"
             android:layout_width="420dp"
@@ -162,7 +162,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -185,22 +185,22 @@
 
                 <EditText
                     android:singleLine="true"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:background="@color/colorLightGray"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:background="@drawable/flow_field"
                     android:layout_width="180dp"
-                    android:layout_height="30dp"
+                    android:layout_height="40dp"
                     android:id="@+id/edit_package_name"
                     android:textSize="12dp"
                     android:textColor="@color/colorPureBlack"
-                    android:layout_gravity="center"/>
+                    android:layout_gravity="center" style="@style/FlowField" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
 
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -237,7 +237,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -274,7 +274,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -311,7 +311,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -332,13 +332,13 @@
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:id="@+id/show_package_description"
-                    android:textColor="@color/colorLinkBlue"
-                    android:background="@drawable/launcher_setting_button"
+                    android:textColor="@color/flow_action_ink"
+                    android:background="@drawable/flow_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/install_package_ui_description"
                     android:textSize="@dimen/text_size_middle"
-                    android:layout_gravity="center"/>
+                    android:layout_gravity="center" style="@style/FlowButton"/>
 
                 <View
                     android:layout_width="0dp"
@@ -352,7 +352,7 @@
                     android:tag="tint_accent_color"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/launcher_button_transparent"
+                    android:background="@drawable/flow_primary"
                     android:text="@string/install_package_ui_install"
                     android:textColor="@color/colorPureWhite"
                     android:textSize="@dimen/text_size_middle"
@@ -362,7 +362,7 @@
                     android:paddingBottom="8dp"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
-                    android:id="@+id/install_package"/>
+                    android:id="@+id/install_package" style="@style/FlowButton"/>
 
             </LinearLayout>
 

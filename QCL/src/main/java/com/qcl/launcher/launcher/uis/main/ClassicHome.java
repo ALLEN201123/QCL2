@@ -62,6 +62,7 @@ public final class ClassicHome {
         FrameLayout body = new FrameLayout(dialog.getContext());
         DownloadSlidePanel panel = new DownloadSlidePanel(dialog.getContext(), body);
         body.addView(panel.getView(), new FrameLayout.LayoutParams(-1, -1));
+        com.qcl.launcher.utils.ui.LiquidGlass.attach(activity, body);
         LinearLayout content = (LinearLayout) panel.getView();
         ListView list = content.findViewById(R.id.download_panel_list);
         TextView empty = new TextView(dialog.getContext());

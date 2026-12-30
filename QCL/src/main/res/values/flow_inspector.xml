@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flow_class_viewer">Class viewer · Inspect or remove injected classes</string>
+</resources>

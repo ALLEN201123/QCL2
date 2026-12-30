@@ -6,7 +6,7 @@
     android:id="@+id/mainLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".FileBrowser">
+    tools:context=".FileBrowser" android:background="@color/picker_scene">
 
     <include
         android:id="@+id/filebrowser_tool_bar"
@@ -19,26 +19,20 @@
         android:orientation="vertical"
         android:layout_below="@+id/filebrowser_tool_bar">
 
-        <com.beardedhen.androidbootstrap.BootstrapWell
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_margin="8dp"
-            app:bootstrapSize="sm">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/currentPath"/>
-
-        </com.beardedhen.androidbootstrap.BootstrapWell>
+        <TextView android:id="@+id/currentPath" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginStart="9dp"
+            android:layout_marginEnd="9dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="7dp" android:paddingBottom="7dp"
+            android:gravity="center_vertical" android:ellipsize="middle" android:singleLine="true"
+            android:background="@drawable/picker_path" android:textSize="13sp"
+            android:textColor="@color/picker_link" android:fontFamily="sans-serif-medium"/>
 
         <com.roughike.bottombar.BottomBar
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="55dp"
             app:bb_tabXmlResource="@xml/path_change_menu"
             android:id="@+id/currPath_Nav"
-            app:bb_showShadow="false"/>
+            app:bb_showShadow="false" android:background="@color/picker_card" app:bb_inActiveTabColor="@color/picker_detail" app:bb_activeTabColor="@color/picker_link" app:bb_inActiveTabAlpha="1.0" app:bb_activeTabAlpha="1.0"/>
 
     </LinearLayout>
     <com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView
@@ -47,9 +41,9 @@
         android:id="@+id/recycler_view"
         android:scrollbars="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_below="@+id/address"
-        android:layout_above="@+id/bottom_navigation"/>
+        android:layout_above="@+id/bottom_navigation" android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:clipToPadding="false" android:background="@drawable/picker_sheet"/>
 
     <!--<android.support.design.widget.BottomNavigationView-->
         <!--android:id="@+id/bottom_navigation"-->
@@ -63,9 +57,9 @@
         <!--app:itemTextColor="@drawable/nav_selector"/>-->
     <com.roughike.bottombar.BottomBar
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="55dp"
         android:layout_alignParentBottom="true"
         app:bb_tabXmlResource="@xml/bottom_nav_items"
-        android:id="@+id/bottom_navigation"/>
+        android:id="@+id/bottom_navigation" android:background="@color/picker_card" app:bb_showShadow="false" app:bb_inActiveTabColor="@color/picker_detail" app:bb_activeTabColor="@color/picker_link" app:bb_inActiveTabAlpha="1.0" app:bb_activeTabAlpha="1.0"/>
 
 </RelativeLayout>

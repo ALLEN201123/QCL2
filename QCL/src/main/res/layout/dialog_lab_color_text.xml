@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:scrollbars="none"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
     <LinearLayout
         android:orientation="vertical"
@@ -12,13 +12,13 @@
         android:layout_height="wrap_content">
 
         <TextView
-            android:singleLine="true"
+            
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_big"
+            android:textSize="17sp"
             android:textColor="@color/colorPureBlack"
             android:textStyle="bold"
-            android:text="@string/lab_color_title"/>
+            android:text="@string/lab_color_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_look" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
         <EditText
             android:singleLine="true"
@@ -29,17 +29,17 @@
             android:paddingLeft="8dp"
             android:paddingRight="8dp"
             android:hint="@string/lab_color_input_hint"
-            android:background="@color/colorLightGray"
-            android:id="@+id/lab_color_input"/>
+            android:background="@drawable/flow_field"
+            android:id="@+id/lab_color_input" style="@style/FlowField" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail"/>
 
         <TextView
             android:layout_marginTop="12dp"
-            android:singleLine="true"
+            
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_middle"
+            android:textSize="17sp"
             android:textColor="@color/colorPureBlack"
-            android:text="@string/lab_color_preview_title"/>
+            android:text="@string/lab_color_preview_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_look" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
         <TextView
             android:layout_marginTop="4dp"
@@ -49,17 +49,17 @@
             android:padding="8dp"
             android:textColor="@color/qcl_detail"
             android:textSize="16sp"
-            android:background="@color/colorLightGray"
+            android:background="@drawable/flow_field"
             android:id="@+id/lab_color_preview"/>
 
         <TextView
             android:layout_marginTop="12dp"
-            android:singleLine="true"
+            
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_middle"
+            android:textSize="17sp"
             android:textColor="@color/colorPureBlack"
-            android:text="@string/lab_color_raw_title"/>
+            android:text="@string/lab_color_raw_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_look" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
         <TextView
             android:layout_marginTop="4dp"
@@ -68,7 +68,7 @@
             android:padding="8dp"
             android:textSize="@dimen/text_size_middle"
             android:textColor="@color/colorPureBlack"
-            android:background="@color/colorLightGray"
+            android:background="@drawable/flow_field"
             android:id="@+id/lab_color_raw"/>
 
         <LinearLayout
@@ -115,9 +115,9 @@
                 android:gravity="center"
                 android:text="@string/lab_color_copy_section"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorLinkBlue"
-                android:background="@drawable/launcher_button_parent"
-                android:id="@+id/lab_color_copy_section"/>
+                android:textColor="@color/flow_action_ink"
+                android:background="@drawable/flow_button"
+                android:id="@+id/lab_color_copy_section" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
             <Button
                 android:singleLine="true"
@@ -129,9 +129,9 @@
                 android:gravity="center"
                 android:text="@string/lab_color_clear"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"
-                android:background="@drawable/launcher_button_parent"
-                android:id="@+id/lab_color_clear"/>
+                android:textColor="@color/flow_action_ink"
+                android:background="@drawable/flow_button"
+                android:id="@+id/lab_color_clear" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         </LinearLayout>
 
@@ -150,9 +150,9 @@
                 android:gravity="center"
                 android:text="@string/lab_color_copy_amp"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorLinkBlue"
-                android:background="@drawable/launcher_button_parent"
-                android:id="@+id/lab_color_copy_amp"/>
+                android:textColor="@color/flow_action_ink"
+                android:background="@drawable/flow_button"
+                android:id="@+id/lab_color_copy_amp" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
             <Button
                 android:singleLine="true"
@@ -164,9 +164,9 @@
                 android:gravity="center"
                 android:text="@string/lab_color_close"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"
-                android:background="@drawable/launcher_button_parent"
-                android:id="@+id/lab_color_close"/>
+                android:textColor="@color/flow_action_ink"
+                android:background="@drawable/flow_button"
+                android:id="@+id/lab_color_close" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         </LinearLayout>
 

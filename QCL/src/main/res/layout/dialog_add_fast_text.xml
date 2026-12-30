@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:paddingLeft="20dp"
-    android:paddingRight="20dp"
-    android:paddingTop="20dp"
+    
+    
+    android:paddingTop="11dp"
     android:paddingBottom="10dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal" android:paddingStart="14dp" android:paddingEnd="14dp">
 
     <TextView
-        android:singleLine="true"
-        android:layout_width="wrap_content"
+        
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/text_size_big"
+        android:textSize="13sp"
         android:textColor="@color/colorPureBlack"
-        android:text="@string/dialog_add_fast_text_title"/>
+        android:text="@string/dialog_add_fast_text_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_spark" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2" android:layout_weight="1"/>
 
     <EditText
         android:layout_width="400dp"
@@ -24,7 +24,7 @@
         android:textColor="@color/colorPureBlack"
         android:layout_marginTop="15dp"
         android:singleLine="true"
-        android:id="@+id/edit_fast_text"/>
+        android:id="@+id/edit_fast_text" style="@style/FlowField" android:background="@drawable/flow_field" android:textColorHint="@color/qcl_detail" android:paddingStart="10dp" android:paddingEnd="10dp"/>
 
     <LinearLayout
         android:layout_marginTop="10dp"
@@ -40,26 +40,26 @@
         <Button
             android:singleLine="true"
             android:textAllCaps="false"
-            android:layout_width="60dp"
-            android:layout_height="40dp"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
             android:gravity="center"
             android:text="@string/dialog_add_fast_text_positive"
-            android:textSize="15sp"
-            android:textColor="@color/colorLinkBlue"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/add_fast_text"/>
+            android:textSize="13sp"
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/add_fast_text" style="@style/FlowButton" android:minWidth="64dp" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="0dp" android:paddingBottom="0dp" android:minHeight="42dp" android:layout_marginStart="4dp"/>
 
         <Button
             android:singleLine="true"
             android:textAllCaps="false"
-            android:layout_width="60dp"
-            android:layout_height="40dp"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
             android:gravity="center"
             android:text="@string/dialog_add_fast_text_negative"
-            android:textSize="15sp"
-            android:textColor="@color/colorPureBlack"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/exit"/>
+            android:textSize="13sp"
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/exit" style="@style/FlowButton" android:minWidth="64dp" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="0dp" android:paddingBottom="0dp" android:minHeight="42dp" android:layout_marginStart="4dp"/>
 
     </LinearLayout>
 

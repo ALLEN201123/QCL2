@@ -70,7 +70,7 @@ import com.qcl.launcher.launcher.uis.tools.BaseUI;
 import com.qcl.launcher.manifest.AppManifest;
 import com.qcl.launcher.utils.Architecture;
 import com.qcl.launcher.utils.animation.CustomAnimationUtils;
-import com.qcl.launcher.utils.animation.HiddenAnimationUtils;
+import com.qcl.launcher.utils.ui.DetailsToggle;
 import com.qcl.launcher.utils.file.DrawableUtils;
 import com.qcl.launcher.utils.file.FileUtils;
 import com.qcl.launcher.utils.file.UriUtils;
@@ -103,17 +103,14 @@ SeekBar.OnSeekBarChangeListener {
     private TextView javaPathText;
     private ImageView showJava;
     private LinearLayout javaSetting;
-    private int javaSettingHeight;
     private LinearLayout showGameDirSetting;
     private TextView gameDirText;
     private ImageView showGameDir;
     private LinearLayout gameDirSetting;
-    private int gameDirSettingHeight;
     private LinearLayout showGameLauncherSetting;
     private TextView currentLauncher;
     private ImageView showGameLauncher;
     private LinearLayout gameLauncherSetting;
-    private int gameLauncherSettingHeight;
     private LinearLayout showPojavRendererSetting;
     private TextView currentPojavRenderer;
     private RadioButton checkJavaAuto;
@@ -362,18 +359,9 @@ SeekBar.OnSeekBarChangeListener {
                 }
             }
         });
-        this.javaSetting.post(() -> {
-            this.javaSettingHeight = this.javaSetting.getHeight();
-            this.javaSetting.setVisibility(8);
-        });
-        this.gameDirSetting.post(() -> {
-            this.gameDirSettingHeight = this.gameDirSetting.getHeight();
-            this.gameDirSetting.setVisibility(8);
-        });
-        this.gameLauncherSetting.post(() -> {
-            this.gameLauncherSettingHeight = this.gameLauncherSetting.getHeight();
-            this.gameLauncherSetting.setVisibility(8);
-        });
+        this.javaSetting.setVisibility(View.GONE);
+        this.gameDirSetting.setVisibility(View.GONE);
+        this.gameLauncherSetting.setVisibility(View.GONE);
     }
 
     @Override
@@ -382,7 +370,7 @@ SeekBar.OnSeekBarChangeListener {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft((View)this.versionSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.gameManagerUI.startGameSetting.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.gameManagerUI.startGameSetting.setSelected(true);
         }
     }
 
@@ -392,14 +380,14 @@ SeekBar.OnSeekBarChangeListener {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft((View)this.versionSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.gameManagerUI.startGameSetting.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.gameManagerUI.startGameSetting.setSelected(false);
         }
     }
 
     @Override
     @SuppressLint(value={"UseCompatLoadingForDrawables"})
     public void onLoaded() {
-        this.activity.uiManager.gameManagerUI.startGameSetting.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        this.activity.uiManager.gameManagerUI.startGameSetting.setSelected(true);
     }
 
     @Override
@@ -603,7 +591,7 @@ SeekBar.OnSeekBarChangeListener {
     private void disableSettingLayout() {
         for (View view : this.getAllChild((ViewGroup)this.isolateSettingLayout)) {
             if (!(view instanceof ViewGroup)) {
-                view.setAlpha(0.4f);
+                view.setAlpha(0.76f);
             }
             view.setEnabled(false);
         }
@@ -809,13 +797,13 @@ SeekBar.OnSeekBarChangeListener {
             this.activity.uiManager.settingUI.settingUIManager.switchSettingUIs(this.activity.uiManager.settingUI.settingUIManager.universalGameSettingUI);
         }
         if (v == this.showJavaSetting || v == this.showJava) {
-            HiddenAnimationUtils.newInstance(this.context, (View)this.javaSetting, (View)this.showJava, this.javaSettingHeight).toggle();
+            DetailsToggle.toggle(this.javaSetting, this.showJava);
         }
         if (v == this.showGameDirSetting || v == this.showGameDir) {
-            HiddenAnimationUtils.newInstance(this.context, (View)this.gameDirSetting, (View)this.showGameDir, this.gameDirSettingHeight).toggle();
+            DetailsToggle.toggle(this.gameDirSetting, this.showGameDir);
         }
         if (v == this.showGameLauncherSetting || v == this.showGameLauncher) {
-            HiddenAnimationUtils.newInstance(this.context, (View)this.gameLauncherSetting, (View)this.showGameLauncher, this.gameLauncherSettingHeight).toggle();
+            DetailsToggle.toggle(this.gameLauncherSetting, this.showGameLauncher);
         }
         if (v == this.showPojavRendererSetting && this.showPojavRendererSetting != null) {
             this.showFullRendererDialog();

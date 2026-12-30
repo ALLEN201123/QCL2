@@ -96,7 +96,7 @@ public class WorldManagerUI extends BaseUI implements CompoundButton.OnCheckedCh
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(worldManagerUI,activity,context,false);
         if (activity.isLoaded){
-            activity.uiManager.gameManagerUI.startWorldManager.setBackground(context.getResources().getDrawable(R.drawable.launcher_button_white));
+            activity.uiManager.gameManagerUI.startWorldManager.setSelected(true);
         }
     }
 
@@ -106,7 +106,7 @@ public class WorldManagerUI extends BaseUI implements CompoundButton.OnCheckedCh
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(worldManagerUI,activity,context,false);
         if (activity.isLoaded){
-            activity.uiManager.gameManagerUI.startWorldManager.setBackground(context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            activity.uiManager.gameManagerUI.startWorldManager.setSelected(false);
         }
     }
 

@@ -16,11 +16,11 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_server"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="7dp"
     android:visibility="gone">
     <!-- ↑★★★ 1.6.6 修正：**必须初始 gone**。
          漏了这一个属性 → 这个面板默认 VISIBLE，于是它叠在**每一个**页面上
@@ -38,8 +38,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp"
-        android:background="@drawable/qcl_nav_panel_card"
+        android:padding="7dp"
+        android:background="@drawable/flow_bubble"
         android:clickable="true"
         android:focusable="true">
 
@@ -48,36 +48,36 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/server_ui_new_title"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:textStyle="bold"
-            android:textColor="?android:attr/textColorPrimary" />
+            android:textColor="@color/colorLinkBlue"  android:drawableStart="@drawable/flow_i_plus" android:drawablePadding="6dp" android:gravity="center_vertical"/>
 
         <TextView
             android:id="@+id/server_new_desc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:text="@string/server_ui_new_desc"
             android:textSize="12sp"
-            android:textColor="?android:attr/textColorSecondary" />
+            android:textColor="@color/qcl_detail"  android:maxLines="@integer/flow_server_lines" android:ellipsize="end"/>
     </LinearLayout>
 
     <!-- ② 服务端列表 -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginBottom="2dp"
         android:text="@string/server_ui_list_title"
-        android:textSize="14sp"
+        android:textSize="13sp"
         android:textStyle="bold"
-        android:textColor="?android:attr/textColorPrimary" />
+        android:textColor="@color/colorLinkBlue"  android:fontFamily="sans-serif-medium" android:layout_marginStart="5dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/server_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"  android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:background="@drawable/flow_card"/>
 
     <!-- 空列表提示 -->
     <TextView
@@ -88,94 +88,98 @@
         android:gravity="center"
         android:text="@string/server_ui_list_empty"
         android:textSize="13sp"
-        android:textColor="?android:attr/textColorSecondary"
-        android:visibility="gone" />
+        android:textColor="@color/qcl_detail"
+        android:visibility="gone"  android:background="@drawable/flow_card" android:padding="6dp"/>
 
     <!-- ③ 操作区 -->
     <!-- ★ 1.6.6 UI 统一：按钮原来是裸 <Button>，吃系统默认灰色实心方块（无圆角），
          和全站其他按钮（qcl_button_gray：透明底 + 12dp 圆角 + 按下高亮）完全不是一套，
          并排在「启动游戏」旁边就显得像临时拼上去的塑料件。
          这里统一换成 qcl_button_gray，并把文字色压到次色，与二级页面一致。 -->
-    <LinearLayout
-        android:id="@+id/server_action_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="horizontal"
-        android:visibility="gone">
-
-        <Button
-            android:id="@+id/server_btn_start"
-            android:layout_width="0dp"
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls" android:scrollbars="horizontal" android:layout_marginTop="4dp" android:paddingBottom="2dp" android:scrollbarSize="2dp">
+        <LinearLayout
+            android:id="@+id/server_action_bar"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/launcher_button_blue"
-            android:textColor="@color/colorPureWhite"
-            android:textAllCaps="false"
-            android:text="@string/server_ui_start" />
-
-        <Button
-            android:id="@+id/server_btn_stop"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/launcher_button_blue"
-            android:textColor="@color/colorPureWhite"
-            android:textAllCaps="false"
-            android:text="@string/server_ui_stop"
-            android:enabled="false" />
-
-        <Button
-            android:id="@+id/server_btn_console"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/launcher_button_blue"
-            android:textColor="@color/colorPureWhite"
-            android:textAllCaps="false"
-            android:text="@string/server_ui_console" />
-
-        <!-- ★ 1.6.6：删除服务器（用户反馈「建过的服务器没法删」） -->
-        <!-- ★ 1.6.9：卡片外观设置入口。
-             放在「控制台」右边，和玩家预期一致 —— 之前只在卡片长按里能进，
-             玩家根本找不到（用户反馈「你这设置按钮加在哪的呢？我咋没看见」）。 -->
-        <Button
-            android:id="@+id/server_btn_look"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/launcher_button_blue"
-            android:textColor="@color/colorPureWhite"
-            android:textAllCaps="false"
-            android:text="@string/server_ui_look" />
-
-        <Button
-            android:id="@+id/server_btn_delete"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@drawable/launcher_button_blue"
-            android:textColor="@color/colorPureWhite"
-            android:textAllCaps="false"
-            android:text="@string/server_ui_delete" />
-
-        <!-- ★ 1.6.6：内网穿透入口。
-             tunnel/ 包里 13 个后端（STUN 打洞 / bore / 自建 frps / 樱花 frp /
-             魅 frp / EasyTier）早就写好了，但一直没有入口能点到 ——
-             公告里承诺的「5 种穿透」点不出来就是这个原因。 -->
-        <Button
-            android:id="@+id/server_btn_tunnel"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@drawable/launcher_button_blue"
-            android:textColor="@color/colorPureWhite"
-            android:textAllCaps="false"
-            android:text="@string/server_ui_tunnel" />
-    </LinearLayout>
+            
+            android:orientation="horizontal"
+            android:visibility="gone">
+    
+            <Button
+                android:id="@+id/server_btn_start"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/flow_primary"
+                android:textColor="@color/colorPureWhite"
+                android:textAllCaps="false"
+                android:text="@string/server_ui_start"  style="@style/FlowButton" android:minWidth="70dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:minHeight="42dp" android:textSize="13sp"/>
+    
+            <Button
+                android:id="@+id/server_btn_stop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/flow_button"
+                android:textColor="@color/flow_danger"
+                android:textAllCaps="false"
+                android:text="@string/server_ui_stop"
+                android:enabled="false"  style="@style/FlowButton" android:minWidth="70dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:minHeight="42dp" android:textSize="13sp"/>
+    
+            <Button
+                android:id="@+id/server_btn_console"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/flow_button"
+                android:textColor="@color/flow_action_ink"
+                android:textAllCaps="false"
+                android:text="@string/server_ui_console"  style="@style/FlowButton" android:minWidth="70dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:minHeight="42dp" android:textSize="13sp"/>
+    
+            <!-- ★ 1.6.6：删除服务器（用户反馈「建过的服务器没法删」） -->
+            <!-- ★ 1.6.9：卡片外观设置入口。
+                 放在「控制台」右边，和玩家预期一致 —— 之前只在卡片长按里能进，
+                 玩家根本找不到（用户反馈「你这设置按钮加在哪的呢？我咋没看见」）。 -->
+            <Button
+                android:id="@+id/server_btn_look"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/flow_button"
+                android:textColor="@color/flow_action_ink"
+                android:textAllCaps="false"
+                android:text="@string/server_ui_look"  style="@style/FlowButton" android:minWidth="70dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:minHeight="42dp" android:textSize="13sp"/>
+    
+            <Button
+                android:id="@+id/server_btn_delete"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/flow_button"
+                android:textColor="@color/flow_danger"
+                android:textAllCaps="false"
+                android:text="@string/server_ui_delete"  style="@style/FlowButton" android:minWidth="70dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:minHeight="42dp" android:layout_marginEnd="4dp" android:textSize="13sp"/>
+    
+            <!-- ★ 1.6.6：内网穿透入口。
+                 tunnel/ 包里 13 个后端（STUN 打洞 / bore / 自建 frps / 樱花 frp /
+                 魅 frp / EasyTier）早就写好了，但一直没有入口能点到 ——
+                 公告里承诺的「5 种穿透」点不出来就是这个原因。 -->
+            <Button
+                android:id="@+id/server_btn_tunnel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/flow_button"
+                android:textColor="@color/flow_action_ink"
+                android:textAllCaps="false"
+                android:text="@string/server_ui_tunnel"  style="@style/FlowButton" android:minWidth="70dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:minHeight="42dp" android:layout_marginEnd="4dp" android:textSize="13sp"/>
+        </LinearLayout>
+    </HorizontalScrollView>
 
 </LinearLayout>

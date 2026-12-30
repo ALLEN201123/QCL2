@@ -3,8 +3,8 @@
     android:orientation="vertical"
     android:id="@+id/ui_install_game"
     android:visibility="gone"
-    android:padding="20dp"
-    android:background="@drawable/qcl_scene"
+    android:padding="9dp"
+    android:background="@drawable/flow_scene"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -13,13 +13,13 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:background="@drawable/launcher_view_white">
+        android:background="@drawable/flow_card">
 
         <LinearLayout
-            android:padding="20dp"
+            android:padding="10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal" android:gravity="center_vertical">
 
             <TextView
                 android:singleLine="true"
@@ -42,22 +42,22 @@
                 android:textColor="@color/colorPureBlack"
                 android:textColorHint="@color/qcl_detail"
                 android:layout_marginStart="10dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:background="@drawable/launcher_setting_button"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:background="@drawable/flow_field"
                 android:textSize="@dimen/text_size_middle"
-                android:id="@+id/edit_game_name"/>
+                android:id="@+id/edit_game_name" style="@style/FlowField"/>
 
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1px"
-            android:background="@color/colorGray"/>
+            android:background="@color/qcl_hairline"/>
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="0dp" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true" android:layout_weight="1" android:scrollbarSize="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -65,13 +65,13 @@
                 android:orientation="vertical">
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
-                    android:padding="12dp"
+                    android:background="@drawable/flow_option"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_grass"
@@ -81,29 +81,29 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_minecraft"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/minecraft_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageView
                         android:layout_width="20dp"
@@ -116,17 +116,17 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_forge_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_forge"
@@ -136,64 +136,64 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_forge"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/forge_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_forge"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_forge" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_forge"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 
                 <!-- ★ 1.5.2 新增：install_game_ui_cleanroom（图标抄 FCL） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_cleanroom_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_cleanroom"
@@ -203,62 +203,62 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_cleanroom"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/cleanroom_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_cleanroom"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_cleanroom" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_cleanroom"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 <!-- ★ 1.4.2：NeoForge 加载器行（照 FCL InstallerItemGroup：紧跟在 Forge 之后） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_neoforge_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_neoforge"
@@ -268,62 +268,62 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_neoforge"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/neoforge_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_neoforge"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_neoforge" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_neoforge"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_liteloader_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_chicken"
@@ -333,62 +333,62 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_liteloader"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/liteloader_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_liteloader"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_liteloader" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_lite_loader"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_optifine_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_command"
@@ -398,62 +398,62 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_optifine"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/optifine_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_optifine"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_optifine" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_optifine"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_fabric_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_fabric"
@@ -463,64 +463,64 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_fabric"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/fabric_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_fabric"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_fabric" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_fabric"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 
                 <!-- ★ 1.5.2 新增：install_game_ui_legacy_fabric（图标抄 FCL） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_legacy_fabric_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_legacy_fabric"
@@ -530,61 +530,61 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_legacy_fabric"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/legacy_fabric_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_legacy_fabric"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_legacy_fabric" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_legacy_fabric"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_fabric_api_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_fabric"
@@ -594,64 +594,64 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_fabric_api"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/fabric_api_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_fabric_api"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_fabric_api" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_fabric_api"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 
                 <!-- ★ 1.5.2 新增：install_game_ui_legacy_fabric_api（图标抄 FCL） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_legacy_fabric_api_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_legacy_fabric_api"
@@ -661,61 +661,61 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_legacy_fabric_api"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/legacy_fabric_api_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_legacy_fabric_api"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_legacy_fabric_api" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_legacy_fabric_api"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_quilt_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_quilt"
@@ -725,62 +725,62 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_quilt"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/quilt_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_quilt"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_quilt" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_quilt"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_quilt_api_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_quilt"
@@ -790,52 +790,52 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_quilt_api"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/quilt_api_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_quilt_api"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_quilt_api" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_quilt_api"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="@color/qcl_hairline"/>
 
                 <!-- ★ 1.2.3：Risugami's ModLoader。
                      跟上面几个加载器不一样：它没有「版本可以选」——
@@ -843,14 +843,14 @@
                      所以这一行显示的是「装没装」而不是版本号，
                      点一下就是装/再点一下取消。 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_modloader_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_modloader"
@@ -860,59 +860,59 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_modloader"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/modloader_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_modloader"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_modloader" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_modloader"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
                 <!-- ★ 1.2.3：Babric（b1.7.3 用的 Fabric 分支）。
                      点一下 = 装最新稳定版；再点一下 = 取消。 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
+                    android:background="@drawable/flow_option"
                     android:id="@+id/select_babric_version"
-                    android:padding="12dp"
+                    android:padding="7dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal" android:minHeight="48dp" android:gravity="center_vertical">
 
                     <ImageView
                         android:src="@drawable/ic_babric"
@@ -922,45 +922,45 @@
                         android:scaleType="centerInside" />
 
                     <TextView
-                        android:singleLine="true"
-                        android:layout_marginStart="12dp"
+                        
+                        android:layout_marginStart="8dp"
                         android:layout_gravity="center"
-                        android:layout_width="100dp"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_babric"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="13sp"
+                        android:textColor="@color/qcl_detail" android:layout_weight="1.1" android:minWidth="0dp" android:ellipsize="end" android:maxLines="2" android:paddingEnd="5dp"/>
 
                     <TextView
                         android:singleLine="true"
                         android:id="@+id/babric_version_text"
                         android:layout_gravity="center"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="14sp"
+                        android:textColor="@color/colorPureBlack" android:layout_weight="1.7" android:ellipsize="middle" android:fontFamily="sans-serif-medium"/>
 
                     <View
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:layout_weight="1"/>
+                        />
 
                     <ImageButton
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
-                        android:id="@+id/call_off_install_babric"/>
+                        android:background="@drawable/flow_option"
+                        android:id="@+id/call_off_install_babric" android:src="@drawable/ic_baseline_close_black" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/qcl_muted_icon" android:padding="8dp" android:contentDescription="@string/q2_close"/>
 
                     <ImageView
                         android:id="@+id/select_babric"
-                        android:layout_marginStart="12dp"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                          android:src="@drawable/flow_i_forward" android:tint="@color/colorLinkBlue"/>
 
                 </LinearLayout>
 
@@ -974,14 +974,14 @@
         android:singleLine="true"
         android:textAllCaps="false"
         android:tag="tint_accent_color"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="8dp"
         android:layout_gravity="right"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/launcher_button_transparent"
+        android:background="@drawable/flow_primary"
         android:textColor="@color/colorPureWhite"
         android:textSize="@dimen/text_size_middle"
         android:text="@string/install_game_ui_install"
-        android:id="@+id/install_game"/>
+        android:id="@+id/install_game" style="@style/FlowButton" android:minWidth="106dp" android:minHeight="44dp" android:drawableStart="@drawable/flow_i_down" android:drawableTint="@color/colorPureWhite" android:drawablePadding="8dp"/>
 
 </LinearLayout>

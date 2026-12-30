@@ -142,7 +142,18 @@ public final class ThemeTintWatcher {
             int disabled = (off & 0xffffff) | 0x55000000;
             int active = palette.control(color);
             ColorStateList accents = new ColorStateList(states,new int[]{disabled,active,off});
-            if (button instanceof Switch) {
+            if (button instanceof androidx.appcompat.widget.SwitchCompat) {
+                androidx.appcompat.widget.SwitchCompat sw = (androidx.appcompat.widget.SwitchCompat) button;
+                if (sw.getId() == com.qcl.launcher.R.id.q2_glass_switch) {
+                    // This one has its own accessible track and coloured knob in both palettes.
+                    sw.setThumbTintList(null);
+                    sw.setTrackTintList(null);
+                    return;
+                }
+                sw.setThumbTintList(accents);
+                sw.setTrackTintList(new ColorStateList(states,new int[]{disabled,
+                        (active & 0xffffff)|0x6f000000,(off & 0xffffff)|0x55000000}));
+            } else if (button instanceof Switch) {
                 Switch sw=(Switch)button;
                 sw.setThumbTintList(accents);
                 sw.setTrackTintList(new ColorStateList(states,new int[]{disabled,

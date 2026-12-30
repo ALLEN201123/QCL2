@@ -5,16 +5,16 @@
     android:orientation="vertical"
     android:layout_width="500dp"
     android:layout_height="265dp"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
 
     <TextView
-        android:singleLine="true"
+        
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/text_size_middle"
+        android:textSize="17sp"
         android:textColor="@color/colorPureBlack"
         android:textStyle="bold"
-        android:text="@string/dialog_check_mod_update_title"/>
+        android:text="@string/dialog_check_mod_update_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_mod" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <LinearLayout
         android:layout_marginTop="15dp"
@@ -48,7 +48,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginStart="27dp"
-        android:layout_marginTop="10dp" />
+        android:layout_marginTop="10dp"  android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false"/>
 
     <LinearLayout
         android:layout_marginTop="10dp"
@@ -74,13 +74,13 @@
             android:singleLine="true"
             android:textAllCaps="false"
             android:layout_width="50dp"
-            android:layout_height="32dp"
+            android:layout_height="40dp"
             android:gravity="center"
             android:text="@string/dialog_install_game_exit"
             android:textSize="@dimen/text_size_middle"
-            android:textColor="@color/colorPureBlack"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/cancel"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/cancel" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
     </LinearLayout>
 

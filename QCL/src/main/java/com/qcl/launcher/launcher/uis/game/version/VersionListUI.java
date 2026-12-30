@@ -320,7 +320,7 @@ public class VersionListUI extends BaseUI implements View.OnClickListener {
                 continue;
             }
             tabs[i].setSelected(i == cat);
-            tabs[i].setBackgroundResource(i == cat ? R.drawable.qcl_launch_block_bg : R.drawable.qcl_button_gray);
+            tabs[i].setBackgroundResource(R.drawable.flow_option);
             tabs[i].setTextColor(context.getColor(i == cat ? R.color.qcl_badge_ink : R.color.qcl_detail));
         }
         if (reading) return;

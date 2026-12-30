@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:padding="20dp"
+    android:padding="16dp"
     android:layout_width="500dp"
     android:layout_height="wrap_content"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
 
     <TextView
-        android:singleLine="true"
+        
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/dialog_create_child_title"
-        android:textSize="@dimen/text_size_big"
-        android:textColor="@color/colorPureBlack"/>
+        android:textSize="17sp"
+        android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_steps" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <ScrollView
         android:layout_width="match_parent"

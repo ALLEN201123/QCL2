@@ -2,26 +2,26 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="500dp"
-    android:paddingTop="20dp"
+    android:paddingTop="16dp"
     android:paddingStart="20dp"
     android:paddingEnd="20dp"
     android:paddingBottom="10dp"
     android:layout_height="match_parent"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
 
     <TextView
-        android:singleLine="true"
+        
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/dialog_update_title"
-        android:textSize="@dimen/text_size_big"
-        android:textColor="@color/colorPureBlack"/>
+        android:textSize="17sp"
+        android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_down" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <ScrollView
         android:layout_marginTop="15dp"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -157,9 +157,9 @@
             android:gravity="center"
             android:text="@string/dialog_update_update"
             android:textSize="15sp"
-            android:textColor="@color/colorLinkBlue"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/update"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/update" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         <Button
             android:singleLine="true"
@@ -172,9 +172,9 @@
             android:layout_marginStart="4dp"
             android:text="@string/dialog_update_github"
             android:textSize="13sp"
-            android:textColor="@color/colorLinkBlue"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/github"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/github" style="@style/FlowButton" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         <Button
             android:singleLine="true"
@@ -187,9 +187,9 @@
             android:layout_marginStart="4dp"
             android:text="@string/dialog_update_netdisk"
             android:textSize="13sp"
-            android:textColor="@color/colorLinkBlue"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/netdisk"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/netdisk" style="@style/FlowButton" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         <Button
             android:singleLine="true"
@@ -202,9 +202,9 @@
             android:layout_marginStart="4dp"
             android:text="@string/dialog_update_negative"
             android:textSize="13sp"
-            android:textColor="@color/colorPureBlack"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/negative"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/negative" style="@style/FlowButton" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
     </LinearLayout>
 

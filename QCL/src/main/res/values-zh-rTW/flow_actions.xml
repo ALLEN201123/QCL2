@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flow_remove">移除</string>
+    <string name="flow_more">更多操作</string>
+    <string name="flow_resync">重新整理帳戶</string>
+    <string name="flow_skin">變更外觀</string>
+    <string name="flow_add_instance">安裝遊戲</string>
+    <string name="flow_add_pack">安裝整合包</string>
+    <string name="flow_global">全域設定</string>
+    <string name="flow_add_folder">新增目錄</string>
+    <string name="flow_folder_header">遊戲目錄</string>
+    <string name="flow_no_game_hint">還沒有遊戲版本，點選安裝</string>
+    <string name="flow_panel_count">啟動檢查</string>
+    <string name="flow_join">連線</string>
+    <string name="flow_actions">操作</string>
+    <string name="flow_next_step">下一步</string>
+    <string name="flow_appearance">外觀設定</string>
+    <string name="flow_network_tools">連線工具</string>
+</resources>

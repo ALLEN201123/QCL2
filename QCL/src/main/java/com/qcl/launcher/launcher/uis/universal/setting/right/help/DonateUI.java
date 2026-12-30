@@ -33,7 +33,7 @@ public class DonateUI extends BaseUI implements View.OnClickListener {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.donateUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startDonateUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.settingUI.startDonateUI.setSelected(true);
         }
     }
 
@@ -42,7 +42,7 @@ public class DonateUI extends BaseUI implements View.OnClickListener {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.donateUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startDonateUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.settingUI.startDonateUI.setSelected(false);
         }
     }
 

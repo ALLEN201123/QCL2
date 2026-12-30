@@ -4,13 +4,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/q2_run_panel"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="horizontal" android:background="@drawable/qcl_sheet"
-    android:padding="12dp">
+    android:orientation="horizontal" android:background="@drawable/flow_modal"
+    android:padding="10dp">
 
     <LinearLayout
         android:id="@+id/q2_run_main"
         android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2"
-        android:orientation="vertical" android:padding="6dp">
+        android:orientation="vertical" android:padding="11dp" android:background="@drawable/flow_sample" android:layout_marginEnd="6dp">
 
         <ScrollView
             android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
@@ -26,15 +26,15 @@
                         android:src="@drawable/q2_mark" android:importantForAccessibility="no"/>
                     <TextView
                         android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                        android:layout_marginStart="9dp" android:text="QCL 2" android:letterSpacing=".06"
-                        android:textSize="16sp" android:textStyle="bold" android:textColor="@color/colorPureBlack"/>
+                        android:layout_marginStart="9dp" android:text="QCL 2" android:letterSpacing="0.05"
+                        android:textSize="16sp" android:textStyle="bold" android:textColor="@color/colorLinkBlue" android:fontFamily="sans-serif-medium"/>
                 </LinearLayout>
                 <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
                 <TextView
                     android:id="@+id/q2_run_version"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="10dp" android:ellipsize="middle" android:singleLine="true"
-                    android:textStyle="bold" android:textSize="22sp" android:textColor="@color/colorPureBlack"/>
+                    android:textStyle="bold" android:textSize="21sp" android:textColor="@color/colorPureBlack" android:fontFamily="sans-serif-medium"/>
                 <LinearLayout
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal">
@@ -46,15 +46,15 @@
                     <TextView
                         android:id="@+id/q2_run_count"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp" android:textSize="13sp"
-                        android:fontFeatureSettings="tnum" android:textColor="@color/qcl_detail"/>
+                        android:layout_marginStart="5dp" android:textSize="12sp"
+                        android:fontFeatureSettings="tnum" android:textColor="@color/qcl_badge_ink" android:background="@drawable/flow_chip" android:paddingTop="3dp" android:paddingBottom="3dp" android:paddingStart="7dp" android:paddingEnd="7dp"/>
                 </LinearLayout>
                 <ProgressBar
                     android:id="@+id/q2_run_progress"
                     style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent" android:layout_height="6dp"
-                    android:layout_marginTop="8dp" android:progressDrawable="@drawable/q2_run_meter"
-                    android:indeterminateOnly="false" android:max="6"/>
+                    android:layout_width="match_parent" android:layout_height="7dp"
+                    android:layout_marginTop="8dp" android:progressDrawable="@drawable/flow_progress"
+                    android:indeterminateOnly="false" android:max="6" android:maxHeight="7dp" android:minHeight="7dp"/>
                 <TextView
                     android:id="@+id/download_speed_text"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -67,17 +67,17 @@
             android:id="@+id/cancel_launch_game"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:minHeight="48dp" android:paddingTop="9dp" android:paddingBottom="9dp" android:paddingStart="8dp" android:paddingEnd="8dp"
-            android:background="@drawable/q2_run_button" android:backgroundTint="@null" android:stateListAnimator="@null"
+            android:background="@drawable/flow_button" android:backgroundTint="@null" android:stateListAnimator="@null"
             android:text="@string/q2_run_cancel" android:textSize="14sp"
-            android:textColor="@color/colorPureBlack" android:textAllCaps="false"/>
+            android:textColor="@color/colorPureBlack" android:textAllCaps="false" android:fontFamily="sans-serif-medium"/>
     </LinearLayout>
 
     <ScrollView
         android:id="@+id/check_scroll"
         android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3"
         android:layout_marginStart="8dp" android:fillViewport="true"
-        android:background="@drawable/qcl_deck" android:overScrollMode="ifContentScrolls"
-        android:scrollbars="vertical">
+        android:background="@drawable/flow_card" android:overScrollMode="ifContentScrolls"
+        android:scrollbars="vertical" android:padding="7dp">
         <LinearLayout
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:gravity="center_vertical" android:padding="8dp">
@@ -113,7 +113,7 @@
             <LinearLayout
                 android:id="@+id/check_game_version_row"
                 style="@style/Q2RunRow"
-                android:background="@drawable/qcl_button_gray">
+                android:background="@drawable/flow_row" android:layout_marginBottom="3dp">
                 <ImageView android:id="@+id/check_game_version_state" style="@style/Q2RunState"/>
                 <TextView
                     android:id="@+id/check_game_version_text"
@@ -129,7 +129,7 @@
             <LinearLayout
                 android:id="@+id/check_mod_row"
                 style="@style/Q2RunRow"
-                android:background="@drawable/qcl_button_gray">
+                android:background="@drawable/flow_row" android:layout_marginBottom="3dp">
                 <ImageView android:id="@+id/check_mod_state" style="@style/Q2RunState"/>
                 <TextView
                     android:id="@+id/check_mod_text"

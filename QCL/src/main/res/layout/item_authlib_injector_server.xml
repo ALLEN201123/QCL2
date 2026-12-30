@@ -4,22 +4,22 @@
     android:clickable="true"
     android:padding="10dp"
     android:id="@+id/add_authlib_injector_account"
-    android:background="@drawable/launcher_button_parent"
+    android:background="@drawable/flow_option"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="54dp" android:paddingStart="7dp" android:paddingEnd="3dp" android:paddingTop="5dp" android:paddingBottom="5dp">
 
     <ImageView
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:layout_gravity="center"
-        android:background="@drawable/ic_baseline_server_black"/>
+         android:src="@drawable/flow_i_server" android:tint="@color/colorLinkBlue"/>
 
     <LinearLayout
         android:layout_marginStart="12dp"
         android:layout_width="0dp"
-        android:layout_height="35dp"
+        android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:weightSum="2"
+        
         android:layout_gravity="center"
         android:orientation="vertical">
 
@@ -27,27 +27,27 @@
             android:singleLine="true"
             android:textColor="@color/colorPureBlack"
             android:id="@+id/server_name"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_middle"/>
+            android:textSize="14sp" android:ellipsize="end"/>
 
         <TextView
             android:singleLine="true"
             android:textColor="@color/qcl_detail"
             android:id="@+id/server_url"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_small"/>
+            android:textSize="12sp" android:ellipsize="middle"/>
 
     </LinearLayout>
 
     <ImageButton
-        android:layout_width="12dp"
-        android:layout_height="12dp"
-        android:background="@drawable/ic_baseline_close_black"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:background="@drawable/flow_option"
         android:id="@+id/delete_server"
         android:layout_gravity="center"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="5dp"/>
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="5dp" android:src="@drawable/flow_i_close" android:gravity="center" android:scaleType="fitCenter" android:tint="@color/flow_danger" android:padding="9dp" android:contentDescription="@string/flow_remove"/>
 
 </LinearLayout>

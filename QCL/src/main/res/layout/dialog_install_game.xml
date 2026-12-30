@@ -6,16 +6,16 @@
     android:layout_height="wrap_content"
     android:minWidth="320dp"
     android:maxWidth="500dp"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
     
     <TextView
-        android:singleLine="true"
+        
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/dialog_install_game_title"
         android:textColor="@color/colorPureBlack"
         android:textStyle="bold"
-        android:textSize="@dimen/text_size_middle"/>
+        android:textSize="17sp" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_down" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
     
     <androidx.recyclerview.widget.RecyclerView
         android:layout_marginTop="10dp"
@@ -23,7 +23,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:minHeight="200dp"
-        android:id="@+id/download_task_list"/>
+        android:id="@+id/download_task_list" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false"/>
     
     <LinearLayout
         android:layout_marginTop="10dp"
@@ -67,9 +67,9 @@
             android:gravity="center"
             android:text="@string/dialog_install_game_exit"
             android:textSize="@dimen/text_size_middle"
-            android:textColor="@color/colorPureBlack"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/cancel_install_game"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/cancel_install_game" style="@style/FlowButton"/>
         
     </LinearLayout>
 

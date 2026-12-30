@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:id="@+id/ui_mod_update"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:visibility="gone"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -16,7 +16,7 @@
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/colorDarkGray"
+            android:background="@color/qcl_hairline"
             android:layout_marginStart="50dp"/>
 
         <TextView
@@ -33,7 +33,7 @@
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/colorDarkGray" />
+            android:background="@color/qcl_hairline" />
 
         <TextView
             android:singleLine="true"
@@ -49,7 +49,7 @@
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/colorDarkGray" />
+            android:background="@color/qcl_hairline" />
 
         <TextView
             android:singleLine="true"
@@ -65,7 +65,7 @@
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/colorDarkGray" />
+            android:background="@color/qcl_hairline" />
 
         <TextView
             android:singleLine="true"
@@ -89,8 +89,8 @@
             android:id="@+id/update_mod_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:divider="@color/colorTransparent"
-            android:dividerHeight="0dp"/>
+            android:divider="@color/qcl_hairline"
+            android:dividerHeight="1dp" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row"/>
         
         <TextView
             android:singleLine="true"
@@ -127,12 +127,12 @@
             android:tag="tint_accent_color"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/launcher_button_blue"
+            android:background="@drawable/flow_primary"
             android:text="@string/mod_update_ui_update"
             android:textColor="@color/colorPureWhite"
             android:textSize="@dimen/text_size_middle"
             android:gravity="center"
-            android:id="@+id/update_mods"/>
+            android:id="@+id/update_mods" style="@style/FlowButton"/>
 
         <Button
             android:singleLine="true"
@@ -147,12 +147,12 @@
             android:layout_marginStart="5dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/launcher_button_blue"
+            android:background="@drawable/flow_button"
             android:text="@string/mod_update_ui_cancel"
-            android:textColor="@color/colorPureWhite"
+            android:textColor="@color/flow_action_ink"
             android:textSize="@dimen/text_size_middle"
             android:gravity="center"
-            android:id="@+id/cancel_update_mods"/>
+            android:id="@+id/cancel_update_mods" style="@style/FlowButton"/>
 
     </LinearLayout>
 

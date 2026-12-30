@@ -4,15 +4,15 @@
     android:padding="15dp"
     android:layout_width="450dp"
     android:layout_height="wrap_content"
-    android:background="@drawable/qcl_sheet">
+    android:background="@drawable/flow_modal">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/text_size_big"
+        android:textSize="17sp"
         android:textColor="@color/colorPureBlack"
         android:textStyle="bold"
-        android:text="@string/dialog_outdated_warning_title"/>
+        android:text="@string/dialog_outdated_warning_title" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:drawableStart="@drawable/flow_i_spark" android:drawablePadding="9dp" android:minHeight="32dp" android:ellipsize="end" android:maxLines="2"/>
 
     <TextView
         android:layout_width="match_parent"
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="@string/dialog_outdated_warning_hide"
-            android:id="@+id/hide"/>
+            android:id="@+id/hide" android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
 
         <View
             android:layout_width="0dp"
@@ -48,9 +48,9 @@
             android:gravity="center"
             android:text="Pojav"
             android:textSize="15sp"
-            android:textColor="@color/colorLinkBlue"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/pojav"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/pojav" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         <Button
             android:layout_marginStart="10dp"
@@ -61,9 +61,9 @@
             android:gravity="center"
             android:text="FCL"
             android:textSize="15sp"
-            android:textColor="@color/colorLinkBlue"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/fcl"/>
+            android:textColor="@color/flow_action_ink"
+            android:background="@drawable/flow_button"
+            android:id="@+id/fcl" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
         <Button
             android:layout_marginStart="10dp"
@@ -74,9 +74,9 @@
             android:gravity="center"
             android:text="@string/dialog_outdated_warning_positive"
             android:textSize="15sp"
-            android:textColor="@color/colorLinkBlue"
-            android:background="@drawable/launcher_button_parent"
-            android:id="@+id/positive"/>
+            android:textColor="@color/colorPureWhite"
+            android:background="@drawable/flow_primary"
+            android:id="@+id/positive" style="@style/FlowButton" android:minWidth="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
 
     </LinearLayout>
 

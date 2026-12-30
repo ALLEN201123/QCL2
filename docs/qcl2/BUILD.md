@@ -4,7 +4,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 应用名 / 版本 | QCL 2 / Alpha 1.0.1（versionCode 2） |
+| 应用名 / 版本 | QCL 2 / Alpha 1.0.2（versionCode 3） |
 | Android 安装包名 | `com.qcl.launcher.v2` |
 | Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
 | 最低 / 目标 API | 仅 x86 独立包 24 / 34，其余 26 / 34 |
@@ -37,7 +37,7 @@ Python 3.9+、JDK 17。`check_alpha.py` 优先使用 Gradle 缓存中本项目�
 ```powershell
 python -B -X utf8 tools/verify_input.py
 python -B -X utf8 tools/check_alpha.py
-python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.1-arm64.apk
+python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.2-arm64.apk
 ```
 
 - `verify_input.py` 核对输入与渲染锁中的 530 个文件以及 5 个仅作路径或品牌调整的适配文件。提供 APK 时还核对相应 ABI 的原生库、Java、LWJGL、触控资源与注入组件。锁文件为 `tools/input-1.7.6.json`。
@@ -58,6 +58,12 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.1-arm64.apk
 - 获得客户端 ID、通过格式校验、模拟登录和验证玩家拥有游戏是不同的事。准备发布时，应对每个启动及联网入口分别测试无账号、无许可、会话失效、拒绝授权、账户切换和验证服务不可用，确保这些情况不能降级为未验证的游戏访问。
 - [二代版本清单](../releases/qcl2_version.json)记录各通道最新版的版本号、说明及每个架构的字节数和 SHA-256。`tools/qcl2_version.example.json` 是与此源码版本对应的测试快照。两者在 Alpha 1.0.0 首发时相同。后续先公开 Release，再更新主分支清单；不要把未发布的候选文件当成可下载版本。
 - 图标是独立的矢量暂定稿，见 `qcl2-preview.svg`。更换正式标识时须同步普通、自适应和单色图层，不要改动游戏触控实现。
+
+## 界面回归
+
+- 设置首页左上角为液态玻璃开关，下方列表独立滚动。在浅色与深色主题中测试开关、整行点击、切换分类和冷启动恢复。旧设置不含该字段时应当关闭。关闭后原有背景仍可用。
+- 测试 480 × 270 dp 横屏、放大字体和 800 × 360 dp 横屏。滚到联机左栏最后一项，横向滚动下载和版本管理标签，切换账户页，查看启动检查，并测试无网络时的版本列表。
+- 设置的「关于」与工具面板均可直达 [GitHub 全部版本](https://github.com/ALLEN201123/QCL2/releases)，包括预发布。此入口不替代更新清单。
 
 ## 安装验证边界
 

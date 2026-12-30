@@ -99,7 +99,9 @@ public final class Toolbox {
         }
         LinearLayout cell=d.item(icon,a.getString(label),action);
         d.body.removeView(cell);
-        group.addView(cell,new LinearLayout.LayoutParams(0,-2,1));
+        LinearLayout.LayoutParams card=new LinearLayout.LayoutParams(0,-1,1);
+        card.setMargins(d.dp(3),d.dp(3),d.dp(3),d.dp(3));
+        group.addView(cell,card);
     }
     public void open(){
         Sheet d=new Sheet(a,R.string.q2_more);group=null;
@@ -129,6 +131,7 @@ public final class Toolbox {
                     if(a.updateChecker!=null)a.updateChecker.checkManually(null);
                 }).setNegativeButton(android.R.string.ok,null).show();
         });
+        tile(d,R.drawable.flow_i_link,R.string.flow_release,()->PublicReleases.open(a));
         group=null;d.show();
     }
 }

@@ -13,7 +13,7 @@
         <item name="colorSecondaryVariant">@color/colorPrimary</item>
         <item name="colorOnSecondary">@color/colorPrimary</item>
         <item name="android:statusBarColor" tools:targetApi="l">@color/colorPrimary</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorAccent">@color/colorLinkBlue</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowFullscreen">true</item>
@@ -22,8 +22,8 @@
         <item name="android:windowBackground">@color/qcl_panel_gray</item>
         <item name="android:colorBackground">@color/qcl_panel_gray</item>
         <item name="android:textColorPrimary">@color/colorPureBlack</item>
-        <item name="android:textColorSecondary">@color/colorLightWhite</item>
-        <item name="android:textColorHint">@color/colorLightWhite</item>
+        <item name="android:textColorSecondary">@color/qcl_detail</item>
+        <item name="android:textColorHint">@color/qcl_detail</item>
         <!-- ★★★ 1.5.0：系统 AlertDialog 的**夜间**主题 —— 深底浅字。
              修用户实测的「进多人联机只看到一片白、没有字」（白底+白字）。
              ★★ `android.app.AlertDialog` 只认平台属性 `android:alertDialogTheme`，
@@ -41,7 +41,7 @@
          ⇒ 这里**显式钉死窗口与面板的深色**，不依赖父主题的 DayNight 判断。
            文字色用 colorPureBlack（本目录里已翻成 #FFFFFF）。 -->
     <style name="QCLDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorAccent">@color/colorLinkBlue</item>
         <item name="android:textColorPrimary">@color/colorPureBlack</item>
         <item name="android:textColorSecondary">@color/qcl_detail</item>
         <!-- ★ 深色面板：windowBackground 决定 Dialog 卡片底色 -->

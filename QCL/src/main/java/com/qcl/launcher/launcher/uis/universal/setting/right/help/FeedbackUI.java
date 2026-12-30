@@ -36,7 +36,7 @@ public class FeedbackUI extends BaseUI implements View.OnClickListener {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.feedbackUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startFeedbackUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.settingUI.startFeedbackUI.setSelected(true);
         }
     }
 
@@ -45,7 +45,7 @@ public class FeedbackUI extends BaseUI implements View.OnClickListener {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.feedbackUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startFeedbackUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.settingUI.startFeedbackUI.setSelected(false);
         }
     }
 

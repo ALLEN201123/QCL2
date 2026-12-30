@@ -1,7 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="true"><shape android:shape="rectangle"><solid android:color="@color/qcl_pressed"/><stroke android:width="1dp" android:color="@color/qcl_hairline"/><corners android:radius="11dp"/></shape></item>
-    <item android:state_focused="true"><shape android:shape="rectangle"><solid android:color="@color/qcl_pressed"/><stroke android:width="1dp" android:color="@color/qcl_hairline"/><corners android:radius="11dp"/></shape></item>
-    <item android:state_selected="true"><shape android:shape="rectangle"><solid android:color="@color/qcl_selected"/><stroke android:width="1dp" android:color="@color/qcl_hairline"/><corners android:radius="11dp"/></shape></item>
-    <item><shape android:shape="rectangle"><solid android:color="@color/qcl_launch_block_bg"/><stroke android:width="1dp" android:color="@color/qcl_hairline"/><corners android:radius="11dp"/></shape></item>
-</selector>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/q2_glass_card"><shape android:shape="rectangle"><solid android:color="@color/qcl_card"/><stroke android:width="1dp" android:color="@color/qcl_hairline"/><corners android:radius="16dp"/></shape></item>
+</layer-list>

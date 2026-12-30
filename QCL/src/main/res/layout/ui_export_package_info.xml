@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:id="@+id/ui_export_package_info"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:visibility="gone"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -15,7 +15,7 @@
             android:layout_centerInParent="true"
             android:layout_width="420dp"
             android:layout_height="wrap_content"
-            android:background="@drawable/launcher_view_white"
+            android:background="@drawable/flow_card"
             android:orientation="vertical">
 
             <TextView
@@ -25,8 +25,8 @@
                 android:singleLine="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"
+                android:textSize="12sp"
+                android:textColor="@color/qcl_detail"
                 android:text="@string/qcl_export_pack_info_subtitle"/>
 
             <LinearLayout
@@ -50,21 +50,21 @@
 
                 <EditText
                     android:singleLine="true"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:background="@color/colorLightGray"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:background="@drawable/flow_field"
                     android:layout_width="220dp"
-                    android:layout_height="32dp"
+                    android:layout_height="40dp"
                     android:id="@+id/export_package_name_edit"
                     android:textSize="12sp"
                     android:textColor="@color/colorPureBlack"
-                    android:layout_gravity="center"/>
+                    android:layout_gravity="center" style="@style/FlowField" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -87,21 +87,21 @@
 
                 <EditText
                     android:singleLine="true"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:background="@color/colorLightGray"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:background="@drawable/flow_field"
                     android:layout_width="220dp"
-                    android:layout_height="32dp"
+                    android:layout_height="40dp"
                     android:id="@+id/export_package_version_edit"
                     android:textSize="12sp"
                     android:textColor="@color/colorPureBlack"
-                    android:layout_gravity="center"/>
+                    android:layout_gravity="center" style="@style/FlowField" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -124,21 +124,21 @@
 
                 <EditText
                     android:singleLine="true"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:background="@color/colorLightGray"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:background="@drawable/flow_field"
                     android:layout_width="220dp"
-                    android:layout_height="32dp"
+                    android:layout_height="40dp"
                     android:id="@+id/export_package_author_edit"
                     android:textSize="12sp"
                     android:textColor="@color/colorPureBlack"
-                    android:layout_gravity="center"/>
+                    android:layout_gravity="center" style="@style/FlowField" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <LinearLayout
                 android:paddingStart="15dp"
@@ -161,21 +161,21 @@
 
                 <EditText
                     android:singleLine="true"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:background="@color/colorLightGray"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:background="@drawable/flow_field"
                     android:layout_width="220dp"
-                    android:layout_height="32dp"
+                    android:layout_height="40dp"
                     android:id="@+id/export_package_filename_edit"
                     android:textSize="12sp"
                     android:textColor="@color/colorPureBlack"
-                    android:layout_gravity="center"/>
+                    android:layout_gravity="center" style="@style/FlowField" android:textColorHint="@color/qcl_detail" android:gravity="center_vertical"/>
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
+                android:background="@color/qcl_hairline"/>
 
             <Button
                 android:singleLine="true"
@@ -185,7 +185,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:background="@drawable/launcher_button_transparent"
+                android:background="@drawable/flow_primary"
                 android:text="@string/qcl_export_pack_next"
                 android:textColor="@color/colorPureWhite"
                 android:textSize="@dimen/text_size_middle"
@@ -195,7 +195,7 @@
                 android:paddingBottom="8dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:id="@+id/export_package_info_next"/>
+                android:id="@+id/export_package_info_next" style="@style/FlowButton"/>
 
         </LinearLayout>
 

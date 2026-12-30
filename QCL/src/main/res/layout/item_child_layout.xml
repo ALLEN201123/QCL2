@@ -34,7 +34,7 @@
                 android:layout_weight="1"
                 android:singleLine="true"
                 android:textColor="@color/colorPureBlack"
-                android:textSize="@dimen/text_size_middle"/>
+                android:textSize="@dimen/text_size_middle" android:fontFamily="sans-serif-medium"/>
 
             <ImageButton
                 android:layout_marginStart="10dp"

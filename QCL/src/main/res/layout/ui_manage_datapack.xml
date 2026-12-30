@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:id="@+id/ui_manage_datapack"
-    android:background="@drawable/qcl_scene"
+    android:background="@drawable/flow_scene"
     android:visibility="gone"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -177,9 +177,9 @@
             android:layout_marginTop="5dp"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:divider="@color/colorTransparent"
-            android:dividerHeight="0dp"
-            android:id="@+id/datapack_list"/>
+            android:divider="@color/qcl_hairline"
+            android:dividerHeight="1dp"
+            android:id="@+id/datapack_list" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:clipToPadding="false" android:listSelector="@drawable/flow_row"/>
 
     </RelativeLayout>
 

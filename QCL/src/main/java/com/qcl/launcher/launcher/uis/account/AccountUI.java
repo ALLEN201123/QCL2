@@ -62,7 +62,15 @@ public class AccountUI extends BaseUI implements View.OnClickListener {
         this.addLoginServer.setOnClickListener(this);
         this.externalServerList = (ListView) this.activity.findViewById(R.id.external_server_list);
         this.accountList = (ListView) this.activity.findViewById(R.id.account_list);
-        this.addMojangAccount.setVisibility(8);
+        this.addMojangAccount.setVisibility(View.GONE);
+        // One scroll owner: the sign-in methods lead the same list as additional servers.
+        View header = this.activity.findViewById(R.id.flow_login_header);
+        if (header != null && this.externalServerList.getHeaderViewsCount() == 0) {
+            ((android.view.ViewGroup) header.getParent()).removeView(header);
+            this.externalServerList.addHeaderView(header, null, false);
+            this.externalServerList.setItemsCanFocus(true);
+        }
+        this.accountList.setEmptyView(this.activity.findViewById(R.id.flow_empty_accounts));
         init();
     }
 

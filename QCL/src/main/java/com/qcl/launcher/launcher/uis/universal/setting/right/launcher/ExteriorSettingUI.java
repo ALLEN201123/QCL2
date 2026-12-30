@@ -211,10 +211,7 @@ CompoundButton.OnCheckedChangeListener {
         this.fullscreenSwitch = (SwitchCompat)this.activity.findViewById(R.id.switch_full_screen);
         this.showAccountModelSwitch = (SwitchCompat)this.activity.findViewById(R.id.switch_show_account_model);
         this.transBgSwitch = (SwitchCompat)this.activity.findViewById(R.id.switch_transparent_bg);
-        com.qcl.launcher.utils.ui.LiquidGlass.bind(this.activity, this.activity.launcherSetting.liquidGlass, enabled -> {
-            this.activity.launcherSetting.liquidGlass = enabled;
-            GsonUtils.saveLauncherSetting(this.activity.launcherSetting, AppManifest.SETTING_DIR + "/launcher_setting.json");
-        });
+        
         // ★ 1.5.0：3D 人物动作（站立/走路/跑步/旋转/挥手）
         // ★ 1.6.6：动作下拉已从设置页移除 —— 现在统一在**主界面双指点击人物**
         //   弹出的选择窗里选（照 FCL 的 AnimationDialog）。
@@ -479,7 +476,7 @@ CompoundButton.OnCheckedChangeListener {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft((View)this.exteriorSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startExteriorSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.settingUI.startExteriorSettingUI.setSelected(true);
         }
         this.colorView.setBackgroundColor(ExteriorSettingUI.parseThemeColorSafe(this.context, this.activity.launcherSetting.launcherTheme));
         this.colorText.setText((CharSequence)ExteriorSettingUI.getThemeColor(this.context, this.activity.launcherSetting.launcherTheme));
@@ -496,7 +493,7 @@ CompoundButton.OnCheckedChangeListener {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft((View)this.exteriorSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startExteriorSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.settingUI.startExteriorSettingUI.setSelected(false);
         }
     }
 

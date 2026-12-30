@@ -5,9 +5,9 @@
     android:padding="10dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/launcher_button_light_gray"
+    android:background="@drawable/flow_row"
     android:orientation="horizontal"
-    android:focusable="true">
+    android:focusable="true" android:minHeight="44dp">
 
     <ImageView
         android:src="@drawable/launcher_background_color_white"
