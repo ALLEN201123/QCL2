@@ -10,23 +10,23 @@
 >
 > QCL 2 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责。需要帮助请[提交项目工单](https://github.com/ALLEN201123/QCL2/issues/new/choose)。
 
-## Alpha 1.0.4 · 测试候选 · `versionCode 5`
+## Alpha 1.0.4 · 公开测试 · `versionCode 5`
 
 长按「启动游戏」只为选中的版本切换渲染器，不再连带修改全局选择。安卓 7 显示实际使用的 Holy GL4ES。Holy 与 Krypton 的远古版天空乱色修复在之前的内置库中就有，这次补上了[两份 C 补丁和可运行的检查](tools/renderer/)。
 
-`rd-161348` 按 G 生成人类后，修正动作停顿，不改手臂位置或游戏文件。可用 `-Dqcl2.humanMotion=false` 对照测试。此源码对应本地候选版；下方公开下载仍是上一版。
+`rd-161348` 按 G 生成人类后，修正动作停顿，不改手臂位置或游戏文件。可用 `-Dqcl2.humanMotion=false` 对照测试。
 
-## Alpha 1.0.3 · 公开测试 · `versionCode 4`
+## 选择安装包
 
 32 位 ARM 手机选 **arm（armeabi-v7a）**，32 位 Intel 设备或模拟器选 **x86**。这两个独立包最低 Android 7.0（API 24），在 Android 7.x 使用 Holy GL4ES。**arm64、x86_64 和 universal** 仍需 Android 8.0（API 26）。实际能运行的游戏还取决于 Java、内存和 GPU。
 
-**本次变化：** 32 位 ARM 独立包的最低安装版本从 Android 8.0 降到 7.0，与 x86 一致。旧包不变。请从下方手动下载，应用内更新清单未切换。
+**手动更新：** 请先备份存档，再从下方下载。应用内更新清单尚未切换到 1.0.4。真机 GPU 表现和声音仍需实测。
 
 **登录状态：** 已提交 App ID 申请，尚未确认获批。本版没有内置获批的 Microsoft 客户端 ID，仍有未验证游戏所有权的离线启动路径。**本地账户不能证明你拥有游戏。** 请将本轮测试限于启动器界面、运行环境、存档副本和更新检查。
 
 启动器不含游戏客户端，也不授予游戏许可。游玩须持有有效的 Java 版许可并完成身份与所有权验证。请使用获授权的游戏来源。参见[账户说明](docs/qcl2/ACCOUNT_ACCESS.md)、[Minecraft EULA](https://www.minecraft.net/en-us/eula) 和[使用指南](https://www.minecraft.net/en-us/usage-guidelines)。
 
-**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
+**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
 
 测试版在 GitHub 标记为 **Pre-release**。只看正式版的入口可能为空，请用上方链接查看。
 
@@ -34,13 +34,13 @@
 
 | 设备 | 安装包 | 最低 Android |
 | :-- | :-- | :-- |
-| 大多数安卓手机 | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-arm64.apk) | 8.0+ |
-| 32 位 ARM 手机 | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-arm.apk) | 7.0+ |
-| 32 位 Intel 设备或模拟器 | [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-x86.apk) | 7.0+ |
-| 64 位 Intel 设备或模拟器 | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-x86_64.apk) | 8.0+ |
-| 不确定架构 | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-universal.apk) | 8.0+ |
+| 大多数安卓手机 | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-arm64.apk) | 8.0+ |
+| 32 位 ARM 手机 | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-arm.apk) | 7.0+ |
+| 32 位 Intel 设备或模拟器 | [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-x86.apk) | 7.0+ |
+| 64 位 Intel 设备或模拟器 | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-x86_64.apk) | 8.0+ |
+| 不确定架构 | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-universal.apk) | 8.0+ |
 
-[源码 ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/QCL2-Alpha-1.0.3-source.zip) · [SHA-256 校验表](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.3/SHA256SUMS.txt) · [安装须知与签名指纹](RELEASE_NOTES.md) · [报告问题](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md)
+[源码 ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-source.zip) · [SHA-256 校验表](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/SHA256SUMS.txt) · [安装须知与签名指纹](RELEASE_NOTES.md) · [报告问题](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md)
 
 **先备份，再测试。** 旧调试包与公开版的签名不同。不要为覆盖安装而删除应用数据：卸载会清除应用专属目录和 Classic 存档登记，单独保留 `.mine` 文件不能恢复登记。
 
