@@ -10,6 +10,12 @@
 >
 > QCL 2 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责。需要帮助请[提交项目工单](https://github.com/ALLEN201123/QCL2/issues/new/choose)。
 
+## Alpha 1.0.4 · 测试候选 · `versionCode 5`
+
+长按「启动游戏」只为选中的版本切换渲染器，不再连带修改全局选择。安卓 7 显示实际使用的 Holy GL4ES。Holy 与 Krypton 的远古版天空乱色修复在之前的内置库中就有，这次补上了[两份 C 补丁和可运行的检查](tools/renderer/)。
+
+`rd-161348` 按 G 生成人类后，修正动作停顿，不改手臂位置或游戏文件。可用 `-Dqcl2.humanMotion=false` 对照测试。此源码对应本地候选版；下方公开下载仍是上一版。
+
 ## Alpha 1.0.3 · 公开测试 · `versionCode 4`
 
 32 位 ARM 手机选 **arm（armeabi-v7a）**，32 位 Intel 设备或模拟器选 **x86**。这两个独立包最低 Android 7.0（API 24），在 Android 7.x 使用 Holy GL4ES。**arm64、x86_64 和 universal** 仍需 Android 8.0（API 26）。实际能运行的游戏还取决于 Java、内存和 GPU。

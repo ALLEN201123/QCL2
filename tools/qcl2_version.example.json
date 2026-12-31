@@ -3,30 +3,30 @@
   "packageName": "com.qcl.launcher.v2",
   "releases": [
     {
-      "versionCode": 3,
-      "versionName": "Alpha 1.0.2",
+      "versionCode": 5,
+      "versionName": "Alpha 1.0.4",
       "channel": "alpha",
-      "notes": "设置左上角新增液态玻璃开关，默认关闭，点击整行或开关即时切换。翻新首页、启动检查、下载、版本管理、联机、账户、工具及设置界面；关于页可查看全部发布（含预发布）。保留旧版声音与存档适配；32 位 x86 独立包支持 Android 7.0 起，其余包需 8.0。先备份存档。\nRedesigned launcher screens, a pinned Liquid glass switch (off by default), and a link to all releases including previews. Android 7.0+ for the 32-bit x86 APK only; 8.0+ for other builds. Back up saves first.",
+      "notes": "Alpha 1.0.4：修正 rd-161348 按 G 生成人类后动作僵硬。长按启动可只给当前版本选择渲染器，切换不再影响全局。标明 Holy 与 Krypton 已内置的远古天空乱色修复。Android 7 使用 Holy，请选 ARM 或 x86 32 位包；其余包需 Android 8.0 以上。请先备份存档。",
       "artifacts": {
         "arm64": {
-          "bytes": 201773626,
-          "sha256": "b8cc3f5972ec889d41d8b3752fdfae86d1af89cdc7309eb12f4b65a92dcbd993"
+          "bytes": 201794108,
+          "sha256": "5ce3c8b53d718426c2d80006bfc7de4fda675184fdc98f164d01ae775eaf4d64"
         },
         "arm": {
-          "bytes": 193577531,
-          "sha256": "ed75a4348556eb6c24c185e62cd65c20277c4c3490810ce61fc4c6059877f1e1"
+          "bytes": 193745696,
+          "sha256": "201449eae22138738cd50cd20ed71f6ff251205ff66686ec3e4a0fabc0868300"
         },
         "x86_64": {
-          "bytes": 206205236,
-          "sha256": "19b62232110555da9385dec61e99f38671fa65787dbae678dcd63ed2e1d6aa9c"
+          "bytes": 206225718,
+          "sha256": "f23ba0bb62fc9a91630983fecfc7800467ae9eb840d11761ec987cc17e6a3052"
         },
         "x86": {
-          "bytes": 187473901,
-          "sha256": "57c33a05e3071aefaca3bb0c7073dbf3a604cad502a00b87059e69e1ac0fd4ba"
+          "bytes": 187494381,
+          "sha256": "22e4cd588337baab26ffd3d6d2909b55d737567183f0acb5c093f52ea32b7b1a"
         },
         "universal": {
-          "bytes": 420375361,
-          "sha256": "fc37a587d640a7fe31b30ceec161d8a0ec5ef9807aa15747e7c98c2805ae347c"
+          "bytes": 420395843,
+          "sha256": "4f7faecedbd49de069a3d8971b80d04fddd8ce2f5c9a3b0402511a828b2999fc"
         }
       }
     }

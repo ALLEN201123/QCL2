@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_renderer_title">Renderer</string>
+    <string name="q2_renderer_global">Global settings · Versions with their own settings keep their choice</string>
+    <string name="q2_renderer_version">This version only · %1$s</string>
+    <string name="q2_renderer_isolate">Choosing a renderer enables separate settings for this version, including any saved overrides.</string>
+    <string name="q2_renderer_nougat">Android 7 uses Holy GL4ES. Your saved renderer choice for Android 8 and later is unchanged.</string>
+    <string name="q2_renderer_no_version">Select an installed version first.</string>
+    <string name="q2_renderer_current">Current</string>
+    <string name="q2_renderer_recommended">Recommended</string>
+    <string name="q2_renderer_color">Built in · Classic sky color fix</string>
+    <string name="q2_renderer_legacy">Early versions through %1$s</string>
+    <string name="q2_renderer_builtin">Built in</string>
+    <string name="q2_renderer_external">External</string>
+    <string name="q2_renderer_missing">Library unavailable: %1$s</string>
+    <string name="q2_renderer_warning">%1$s is outside the expected range. The game may display incorrectly or fail to start.</string>
+    <string name="q2_renderer_failure">Could not save the renderer. Check the profile and write access.</string>
+    <string name="q2_renderer_saved">Next launch: %1$s</string>
+    <string name="q2_renderer_proceed">Use anyway</string>
+    <string name="q2_renderer_advanced">Advanced · Global · Applies next launch</string>
+    <string name="q2_renderer_plugins">Enable SFPEW fixed-function emulation for external plugins. Built-in renderers are handled automatically.</string>
+    <string name="q2_renderer_relaxed">SFPEW relaxed context checks. Leave off unless each thread uses a single GL context.</string>
+    <string name="q2_renderer_mod_warning">△ Sodium/Embeddium (%1$s) may crash with GL4ES. Try disabling this mod.</string>
+</resources>

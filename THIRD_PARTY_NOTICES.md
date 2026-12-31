@@ -49,7 +49,8 @@ QCL 的 **1.1.0 及更早版本**基于 **HMCL-PE（Hello Minecraft! Launcher: P
 | PojavLauncher | PojavLauncherTeam（已归档，后继 Amethyst-Android） | LGPL-3.0 | JVM 启动、LWJGL 移植、caciocavallo 等 |
 | Boat（Cosine / 摆渡人后端） | Cosine 相关作者 | 见其仓库 | 另一套启动后端与 lwjgl2 移植 |
 | LWJGL 2 / 3 | LWJGL 团队 | BSD-3-Clause | OpenGL / 输入 / 音频绑定 |
-| GL4ES | ptitSeb 等 | MIT | OpenGL 2.x → OpenGL ES 1.1/2.0 转换层 |
+| GL4ES | ptitSeb 等 | [MIT](tools/renderer/LICENSE.holy) | Holy GL4ES · [远古版顶点颜色修复](tools/renderer/) |
+| NG-GL4ES | Sebastien Chevalier、Ryan Hileman、BZLZHH | [MIT](tools/renderer/LICENSE.ng) | Krypton Wrapper · [对应补丁](tools/renderer/ng-c3f-v3f.patch) |
 | OpenAL Soft | kcat 等 | LGPL-2.0 | 音频 |
 | OpenJDK / 移动端 JRE 构建 | OpenJDK、FCL 项目 | GPL-2.0 with Classpath Exception | Java 运行时 |
 | **FoldCraftLauncher (FCL)** | **FCL-Team** | **GPL-3.0** | **部分实现参考/借用**：Java 运行时的选择与安装、authlib-injector 的引入与校验等（详见下方说明） |

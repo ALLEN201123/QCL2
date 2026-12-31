@@ -14,6 +14,8 @@ import java.util.zip.ZipFile;
 final class LegacyFont {
     final String id,font,load,save;
     final int mode,proxyPort,audioPlan;
+    static final LegacyFont RD_HUMAN = new LegacyFont("pc-161148",-2,
+            "com/mojang/minecraft/character/Zombie","","");
     static final LegacyFont PATCHED=new LegacyFont("",-1,"","","");
     LegacyFont(String id,int mode,String font,String load,String save){
         this(id,mode,font,load,save,0,0);
@@ -80,7 +82,20 @@ final class LegacyFont {
         if(!v.isJsonPrimitive()||!v.getAsJsonPrimitive().isString())throw new IllegalArgumentException(key);
         return v.getAsString().toLowerCase(Locale.ROOT);
     }
+    boolean motionEnabled(String flags){
+        if(this!=RD_HUMAN)return false;
+        for(String arg:flags.trim().split("\\s+")){
+            if(arg.equalsIgnoreCase("-Dqcl2.humanMotion=false"))return false;
+            // Do not combine the constructor probe with an unknown transformer/debugger.
+            if(arg.startsWith("-javaagent:")||arg.startsWith("-agentpath:")||arg.startsWith("-agentlib:"))return false;
+        }
+        return true;
+    }
     private boolean consistent(String name){
+        if(this==RD_HUMAN){
+            if(name.equals("rd-161348")||name.equals("rd161348")||name.equals("rd-20090515"))return true;
+            if(name.matches("rd[0-9].*"))return false;
+        }
         if(name.equals(id)||name.isEmpty()||id.equals("1.0")&&name.equals("1.0.0"))return true;
         // Never enable an Indev menu on an Infdev/modern instance, even if the wrong JAR was copied there.
         return !name.matches("(?:pc-|rd-|c0\\.|in-|inf-|a1\\.|b1\\.|[0-9]+\\.[0-9]|[0-9]{2}w[0-9]).*");

@@ -381,13 +381,9 @@ public final class LaunchPreflightChecks {
                 return "△ Replay Mod（" + name + "）需要 FFmpeg 插件才能录制 / 回放（本启动器暂未内置）";
             case "sodium":
             case "embeddium":
-                // ★ 照 FCL 的 `ModChecker.kt`：**只有 GL4ES 渲染器**才提示
-                //   （FCL 原文：bridge.renderer == RendererManager.RENDERER_GL4ES.name）。
-                //   ★ 2026-10-09 用户实测修复：我原来丢了这个条件 ⇒ 换成 mg 还在误报。
-                if (rendererId != null
-                        && rendererId.toLowerCase(java.util.Locale.ROOT).contains("gl4es")) {
-                    return "△ Sodium/Embeddium（" + name
-                            + "）在 GL4ES 渲染器下可能崩；建议改用 MobileGlues";
+                // Holy uses the id "opengles2"; a substring test missed it on Android 7.
+                if (com.qcl.launcher.launcher.q2.RendererSelection.usesGl4es(rendererId)) {
+                    return context.getString(com.qcl.launcher.R.string.q2_renderer_mod_warning, name);
                 }
                 return null;
             default:

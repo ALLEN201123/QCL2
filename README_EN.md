@@ -10,6 +10,12 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 >
 > [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
+## Alpha 1.0.4 · Release candidate · `versionCode 5`
+
+Hold Play to change the renderer for one version without changing the global choice. On Android 7 the panel shows the actual Holy GL4ES backend. The earlier built-in Holy and Krypton libraries already contained the legacy sky-color fix. See [both C patches and the executable checks](tools/renderer/).
+
+In `rd-161348` the motion fix addresses frozen animation after spawning humans with G. It does not move joints or edit game files. Use `-Dqcl2.humanMotion=false` for comparison. This source is a local candidate. The public downloads below still refer to the previous version.
+
 ## Alpha 1.0.3 · Public preview · `versionCode 4`
 
 Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devices. These two standalone APKs require Android 7.0 (API 24) or later and use Holy GL4ES on Nougat. **arm64, x86_64 and universal** still require Android 8.0 (API 26). Game compatibility also depends on the JVM, memory and GPU.

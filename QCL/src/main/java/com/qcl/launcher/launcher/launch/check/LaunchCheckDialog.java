@@ -661,34 +661,10 @@ public class LaunchCheckDialog extends Dialog implements View.OnClickListener {
         }
     }
 
-    /** 万一弹窗没能弹出来，别把启动永久卡死（12 秒兜底；弹窗真出来了就不兜底）。 */
-
-    /** ② 两项预检：模组检测 + 游戏版本检测（后台跑，结果回主线程上屏）。 */
-    /**
-     * ★ 2026-10-09：当前版本的渲染器 id。
-     * 优先读该版本的 qcl.cfg（玩家可能给单个版本单独设过渲染器），兜底用全局设置。
-     */
+    /** Match enabled instance settings, global fallback and Android 7's actual GL library. */
     private String currentRendererId() {
-        try {
-            com.qcl.launcher.launcher.setting.game.PrivateGameSetting p =
-                    com.qcl.launcher.utils.gson.GsonUtils.getPrivateGameSettingFromFile(this.launchVersion + "/qcl.cfg");
-            if (p != null && p.pojavLauncherSetting != null
-                    && p.pojavLauncherSetting.renderer != null
-                    && !p.pojavLauncherSetting.renderer.isEmpty()) {
-                return p.pojavLauncherSetting.renderer;
-            }
-        } catch (Throwable ignored) {
-        }
-        try {
-            // 兜底：全局私有设置里的渲染器（MainActivity 上没有 gameLaunchSetting 字段）
-            com.qcl.launcher.launcher.setting.game.PrivateGameSetting g = this.activity.privateGameSetting;
-            if (g != null && g.pojavLauncherSetting != null
-                    && g.pojavLauncherSetting.renderer != null) {
-                return g.pojavLauncherSetting.renderer;
-            }
-        } catch (Throwable ignored) {
-        }
-        return null;
+        return com.qcl.launcher.launcher.q2.RendererSelection.current(
+                this.activity == null ? null : this.activity.privateGameSetting, this.launchVersion);
     }
 
     private void startPreflightChecks() {

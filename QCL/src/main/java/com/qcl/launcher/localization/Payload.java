@@ -5,11 +5,11 @@ final class Payload {
     private Payload() {}
     static String sha(String name) {
         switch(name) {
-            case "bridge.jar": return "08f243b564116209ab9b90e1f1140a827464ab7df56a2ac0f5cda0b31af58dff";
-            case "arm64-v8a/libqcl2zh.so": return "04f3030be1a2c70ec90811ff950259f4b1b0676031687b057e697eeea87ce9ec";
-            case "armeabi-v7a/libqcl2zh.so": return "6ddcb5de362ed57e5c0a4b4a795abf7037624c7fd494db4cd67ae6baf88eb4de";
-            case "x86_64/libqcl2zh.so": return "6071097f0f18f287b39061da11848b2f68bff4cee4e2b86596d69d149e9234ef";
-            case "x86/libqcl2zh.so": return "6cb9fd990bffa34926049704d5048dbe5ba79a30c4b095523d62d42d41fa49d6";
+            case "bridge.jar": return "7392aaa318c5dec8e91d3141e6a111aeffcf81c8cc8246316fb186479d3931a0";
+            case "arm64-v8a/libqcl2zh.so": return "3ea421baeff0ace43b135be43cccaafffd5490fdb1eddd6e072f57d90f294929";
+            case "armeabi-v7a/libqcl2zh.so": return "0f9d4d9aee4bd7b6a71a144f2231991ed83e086f660fc7ffd8b8c337f55f6e7b";
+            case "x86_64/libqcl2zh.so": return "254a20d57776a75ef7ceb86590a19fbd78932c2027578693b44b0ea5fd91f51a";
+            case "x86/libqcl2zh.so": return "da71650576771eba7a054b0bd83da08f2b73945b8cb6346f83059347ba007533";
             default: throw new IllegalArgumentException("Unknown QCL2 language resource");
         }
     }

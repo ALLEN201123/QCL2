@@ -11,6 +11,8 @@
 
 static char target[192], jar[1024], menu[192], save[192], directory[1024];
 static int mode;
+static int humanOnly;
+static jmethodID humanCtor, onSpawn;
 static jclass bridge;
 static jmethodID measure, resolve, paint, widthEntry, drawEntry;
 static jclass pinned, menuClass;
@@ -65,6 +67,11 @@ static int parse(const char *s) {
     size_t n=0;
     while(jar[n]) ++n;
     if (n<5 || !same(jar+n-4,".jar"))return 0;
+    if (mode==8 && same(s,",human1") &&
+        same(target,"Lcom/mojang/minecraft/character/Zombie;")) {
+        humanOnly=1;
+        return 1;
+    }
     if (!parseAudio(&s)) return 0;
     if (!*s) return mode<8 || audioId;
     s=namepart(s+1,menu);
@@ -90,6 +97,16 @@ static void drop(jvmtiEnv *ti,void *v) {
 }
 static void JNICALL entry(jvmtiEnv *ti,JNIEnv *env,jthread thread,jmethodID fn,jlocation loc) {
     if (!bridge || (*env)->ExceptionCheck(env)) return;
+    if (humanOnly) {
+        // A single callback per new entity. Never suppress the constructor or trap a frame.
+        jobject instance=NULL;
+        if (fn==humanCtor && loc==58 && !(*ti)->GetLocalObject(ti,thread,0,0,&instance) && instance) {
+            (*env)->CallStaticVoidMethod(env,bridge,onSpawn,instance);
+            failed(env);
+            (*env)->DeleteLocalRef(env,instance);
+        }
+        return;
+    }
     if (fn==musicEntry) { guardMusic(ti,env,thread,loc);return; }
     if (loc && fn!=pauseEntry) return;
     if (fn==listEntry) {
@@ -164,7 +181,7 @@ static void JNICALL ready(jvmtiEnv *ti,JNIEnv *env,jthread thread,jclass type) {
     int isPause=menuEnabled && local24 && same(signature,"Lcom/mojang/minecraft/c/m;");
     int isResource=audioId && same(signature,audioPlans[audioId].signature);
     int isMusic=audioId && audioPlans[audioId].guard && same(signature,"Lnet/minecraft/client/e/c;");
-    int match=isResource || isMusic || isPause || isMenu || isSave || (textEnabled && same(target,signature));
+    int match=isResource || isMusic || isPause || isMenu || isSave || ((textEnabled || humanOnly) && same(target,signature));
     drop(ti,signature);
     if (!match || (*ti)->RawMonitorEnter(ti,lock)) return;
     jint count=0;
@@ -185,11 +202,30 @@ static void JNICALL ready(jvmtiEnv *ti,JNIEnv *env,jthread thread,jclass type) {
         int a=(isMenu || isSave)?(same(name,"run") && same(desc,"()V")):same(desc,"(Ljava/lang/String;)I");
         int b=(isMenu || isSave)?(same(name,"a") && (same(desc,"(II)V") || same(desc,"(IIF)V"))):
                        same(desc,"(Ljava/lang/String;IIIZ)V");
+        if (humanOnly) {
+            a=same(name,"<init>") && same(desc,"(Lcom/mojang/minecraft/level/Level;FFF)V");
+            b=same(name,"render") && same(desc,"(F)V");
+        }
         if (isPause) { a=same(name,"a") && same(desc,"()V");b=0; }
         drop(ti,name);drop(ti,desc);
         if ((a && one) || (b && two)) goto done;
         if (a) one=ids[i];
         if (b) two=ids[i];
+    }
+    if (humanOnly) {
+        // Exact rd-161348 constructor return and renderer shape, including the last BCI.
+        jlocation begin=0,end=0;
+        if (!one || !two || (*ti)->GetMethodLocation(ti,two,&begin,&end) || begin!=0 || end!=186 ||
+            (*ti)->GetMethodLocation(ti,one,&begin,&end) || begin!=0 || end!=58) goto done;
+        pinned=(jclass)(*env)->NewGlobalRef(env,type);
+        if (failed(env) || !pinned) goto done;
+        humanCtor=one;
+        if ((*ti)->SetBreakpoint(ti,one,end)!=JVMTI_ERROR_NONE) {
+            humanCtor=NULL;
+            (*env)->DeleteGlobalRef(env,pinned);
+            pinned=NULL;
+        }
+        goto done;
     }
     if (isPause) {
         jlocation begin=0,end=0;
@@ -259,6 +295,17 @@ static int startMenu(JNIEnv *env,jclass type) {
 static void JNICALL start(jvmtiEnv *ti, JNIEnv *env,jthread thread) {
     (void)thread;
     if ((*env)->ExceptionCheck(env)) return;
+    if (humanOnly) {
+        jclass helper=(*env)->FindClass(env,"dev/qcl2/zh/HumanMotion");
+        if (failed(env) || !helper) return;
+        onSpawn=(*env)->GetStaticMethodID(env,helper,"spawned","(Ljava/lang/Object;)V");
+        if (failed(env) || !onSpawn) return;
+        bridge=(jclass)(*env)->NewGlobalRef(env,helper);
+        if (failed(env) || !bridge) return;
+        if ((*ti)->SetEventNotificationMode(ti,JVMTI_ENABLE,JVMTI_EVENT_BREAKPOINT,NULL)) return;
+        (*ti)->SetEventNotificationMode(ti,JVMTI_ENABLE,JVMTI_EVENT_CLASS_PREPARE,NULL);
+        return;
+    }
     jclass type=(*env)->FindClass(env,"dev/qcl2/zh/Bridge");
     if (failed(env) || !type) return;
     jmethodID setup=(*env)->GetStaticMethodID(env,type,"setup","(Ljava/lang/String;I)Z");
@@ -293,7 +340,7 @@ JNIEXPORT jint JNICALL Agent_OnLoad(JavaVM *vm,char *options,void *reserved) {
     if ((*vm)->GetEnv(vm,(void**)&ti,JVMTI_VERSION_1_2)!=JNI_OK || !ti) return JNI_OK;
     caps.can_access_local_variables=1;
     caps.can_generate_breakpoint_events=1;
-    caps.can_force_early_return=1;
+    caps.can_force_early_return=!humanOnly;
     if ((*ti)->AddCapabilities(ti,&caps)) return JNI_OK;
     if ((*ti)->CreateRawMonitor(ti,"qcl2.zh",&lock)) return JNI_OK;
     if ((*ti)->AddToBootstrapClassLoaderSearch(ti,jar)) return JNI_OK;

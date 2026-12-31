@@ -1,3 +1,27 @@
+# QCL 2 · Alpha 1.0.4 测试候选
+
+**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 5
+
+> **非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，与二者无关联。**
+>
+> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+>
+> 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责 · [联系维护者（公开工单）](https://github.com/ALLEN201123/QCL2/issues/new/choose) · [English](https://github.com/ALLEN201123/QCL2/blob/main/README_EN.md)
+
+
+## 渲染器与远古版本
+
+- 现在从首页长按启动、版本设置和全局设置打开同一套可滚动面板。修改单个版本不再改动全局对象。停用的独立设置不再干扰启动前的模组提示，Holy 与 Krypton 都能识别为 GL4ES。
+- 内置 Holy GL4ES 与 Krypton Wrapper 沿用一代修好的 `GL_C3F_V3F`。仓库补充可复查的[差异与测试](tools/renderer/)，不是要求玩家安装新驱动。此结论不延伸到第三方渲染器。
+- `rd-161348` 修正 G 键生成人类后动作僵硬。仅在匹配客户端指纹后调整一次动画相位，不修改游戏 JAR、手臂位置、鼠标、中文翻译和存档。对照测试加 `-Dqcl2.humanMotion=false` 并重启。
+- 32 位 ARM 与 x86 单架构包最低 Android 7.0（API 24）。Android 7.x 只启用 Holy。arm64、x86_64、universal 最低 Android 8.0（API 26）。没有测量真机 GPU、帧率或音频。
+
+**English:** The renderer panel now separates per-version and global choices, shows the actual Android 7 backend and checks both GL4ES variants. The original sky-color fix is documented and tested. The `rd-161348` fix targets animation timing, not limb placement or input.
+
+此份源码与本地候选包配套。应用内公开更新清单未切换。以下为上一版说明与公开下载，**不是 1.0.4 附件**。
+
+---
+
 # QCL 2 · Alpha 1.0.3 公开测试
 
 **运行 Android 7.0 / 7.1 的 32 位 ARM 手机现在可以安装 QCL 2 了。** 请下载 arm 包；32 位 Intel 设备请选 x86。Android 7 不要选 Universal。

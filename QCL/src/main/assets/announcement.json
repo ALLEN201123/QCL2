@@ -1,11 +1,48 @@
 {
   "announcements": [
     {
+      "id": 5,
+      "significant": false,
+      "outdated": false,
+      "minVersion": 5,
+      "maxVersion": 5,
+      "specificLang": [],
+      "title": [
+        {
+          "lang": "zh_CN",
+          "text": "QCL 2 · Alpha 1.0.4"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "QCL 2 · Alpha 1.0.4"
+        },
+        {
+          "lang": "en_US",
+          "text": "QCL 2 · Alpha 1.0.4"
+        }
+      ],
+      "date": "2026-12-31",
+      "content": [
+        {
+          "lang": "zh_CN",
+          "text": "长按「启动游戏」可为当前版本选渲染器，通用设置只改全局。Holy GL4ES 和 Krypton 都内置远古版天空乱色修复。Android 7 固定使用 Holy。修复 rd-161348 按 G 生成人类后动作僵硬的问题，不修改游戏文件。"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "長按「啟動遊戲」可為目前版本選擇算繪器，通用設定只改全域。Holy GL4ES 和 Krypton 都內建遠古版天空色塊修正。Android 7 固定使用 Holy。修正 rd-161348 按 G 生成人類後動作僵硬的問題，不修改遊戲檔案。"
+        },
+        {
+          "lang": "en_US",
+          "text": "Hold Play to choose a renderer for one version, or use global settings. Holy GL4ES and Krypton include the classic sky color fix. Android 7 uses Holy. In rd-161348, humans spawned with G animate smoothly without editing game files."
+        }
+      ]
+    },
+    {
       "id": 1,
       "significant": false,
       "outdated": false,
       "minVersion": 1,
-      "maxVersion": 2147483647,
+      "maxVersion": 4,
       "specificLang": [],
       "title": [
         {

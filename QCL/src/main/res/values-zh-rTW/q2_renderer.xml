@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_renderer_title">算繪器</string>
+    <string name="q2_renderer_global">全域設定 · 已啟用獨立設定的版本不受影響</string>
+    <string name="q2_renderer_version">僅此版本 · %1$s</string>
+    <string name="q2_renderer_isolate">選擇後將啟用此版本的獨立設定，之前儲存的獨立選項也會生效。</string>
+    <string name="q2_renderer_nougat">Android 7 固定使用 Holy GL4ES。為 Android 8 及以上儲存的選擇不會被改寫。</string>
+    <string name="q2_renderer_no_version">請先選擇已安裝的版本。</string>
+    <string name="q2_renderer_current">目前使用</string>
+    <string name="q2_renderer_recommended">推薦</string>
+    <string name="q2_renderer_color">內建 · 遠古天空色塊修正</string>
+    <string name="q2_renderer_legacy">遠古版至 %1$s</string>
+    <string name="q2_renderer_builtin">內建</string>
+    <string name="q2_renderer_external">外部程式庫</string>
+    <string name="q2_renderer_missing">缺少程式庫：%1$s</string>
+    <string name="q2_renderer_warning">%1$s 不在建議範圍內，畫面可能異常或無法啟動。</string>
+    <string name="q2_renderer_failure">未能儲存算繪器，請檢查設定檔和寫入權限。</string>
+    <string name="q2_renderer_saved">下次啟動使用 %1$s</string>
+    <string name="q2_renderer_proceed">仍要使用</string>
+    <string name="q2_renderer_advanced">進階 · 全域設定 · 下次啟動套用</string>
+    <string name="q2_renderer_plugins">為外部算繪器外掛啟用 SFPEW 固定管線相容層。內建算繪器會自動處理。</string>
+    <string name="q2_renderer_relaxed">放寬 SFPEW 上下文檢查。僅在每個執行緒只使用一個 GL 上下文時開啟。</string>
+    <string name="q2_renderer_mod_warning">△ Sodium/Embeddium (%1$s) 在 GL4ES 下可能當機，建議先停用此模組。</string>
+</resources>

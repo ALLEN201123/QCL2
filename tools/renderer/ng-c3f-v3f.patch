@@ -1,0 +1,11 @@
+--- a/src/gl/gl4es.c
++++ b/src/gl/gl4es.c
+@@ -219,7 +219,7 @@
+         break;
+     case GL_C3F_V3F:
+         color = 3;
+-        vert = 4;
++        vert = 3;
+         break;
+     case GL_N3F_V3F:
+         normal = 3;

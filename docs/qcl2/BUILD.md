@@ -4,7 +4,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 应用名 / 版本 | QCL 2 / Alpha 1.0.3（versionCode 4） |
+| 应用名 / 版本 | QCL 2 / Alpha 1.0.4（versionCode 5） |
 | Android 安装包名 | `com.qcl.launcher.v2` |
 | Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
 | 最低 / 目标 API | arm（armeabi-v7a）和 x86 独立包 24 / 34；arm64、x86_64、all 为 26 / 34 |
@@ -36,8 +36,9 @@ Python 3.9+、JDK 17。`check_alpha.py` 优先使用 Gradle 缓存中本项目�
 
 ```powershell
 python -B -X utf8 tools/verify_input.py
+python -B -X utf8 tools/renderer/verify_gl4es.py
 python -B -X utf8 tools/check_alpha.py
-python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.3-arm.apk
+python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.4-arm.apk
 ```
 
 - `verify_input.py` 核对输入与渲染锁中的 530 个文件以及 5 个仅作路径或品牌调整的适配文件。提供 APK 时还核对相应 ABI 的原生库、Java、LWJGL、触控资源与注入组件。锁文件为 `tools/input-1.7.6.json`。
@@ -68,3 +69,7 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.3-arm.apk
 ## 安装验证边界
 
 在同一个新库中用小型测试文件验证原版、Fabric 与 Quilt 的下载、校验、合并、写入和版本识别；模拟镜像失败以及校验不通过。未下载或随包提供游戏客户端。Forge、NeoForge 等沿用一代路径，仍需分别联调。首次真实设备验收应依次检查安装、冷启动、权限选择、存档副本、空库与已有版本、游戏首帧、鼠标锁定/释放、按键焦点、触控多指、恢复前后台和不同渲染器。
+
+## Alpha 1.0.4 渲染器与动作
+
+[渲染器检查与真机复核](../../tools/renderer/)包含可选的 CPU 回归。原始库 SHA-256 锁保持不变。[动作模块](../../tools/qcl2zh/README.md)只在识别到对应客户端时调整相位。五包更新选择与校验使用 tools/qcl2_version.example.json 做离线测试，不能据此判断线上已推送。

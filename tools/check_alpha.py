@@ -28,9 +28,11 @@ def classic(gson):
         root=Path(folder)
         cp=os.pathsep.join([str(root),str(gson.resolve()),str(bridge)])
         subprocess.run([executable('javac'),'-J-Xmx144m','-encoding','UTF-8','-proc:none','--release','8',
-                        '-cp',cp,'-d',root,*sources,tests/'GL11.java',tests/'ClassicSmoke.java'],check=True)
+                        '-cp',cp,'-d',root,*sources,tests/'GL11.java',tests/'ClassicSmoke.java',tests/'HumanMotionTest.java'],check=True)
         subprocess.run([executable('java'),'-Xmx112m','-ea','-Dfile.encoding=UTF-8','-cp',cp,
                         'com.qcl.launcher.localization.ClassicSmoke',root,tests/'clients.tsv',bridge],check=True)
+        subprocess.run([executable('java'),'-Xmx48m','-ea','-cp',cp,
+                        'dev.qcl2.zh.HumanMotionTest'],check=True)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -47,6 +49,7 @@ def main():
     classic(gson)
     if args.classic_only:return
     subprocess.run([sys.executable,'-B',HERE/'verify_input.py',*args.apk],check=True)
+    subprocess.run([sys.executable,'-B',HERE/'renderer/verify_gl4es.py',*args.apk],check=True)
     sources=[JAVA/(name+'.java') for names in TESTS.values() for name in names]
     fixtures=[HERE/'alpha_tests'/(cls.split('.')[-1]+'.java') for cls in TESTS]
     fixtures.append(HERE/'alpha_tests/FeedTest.java')

@@ -7,6 +7,8 @@ final class Catalog {
     private Catalog() {}
     static LegacyFont lookup(String digest) {
         switch (digest) {
+            // Pre-Classic: no font/menu/audio; same content under the official and archive IDs.
+            case "cb8bda0074ac44d8d26bfe0c101f08edeb2291915f32ad1d2909831cd84934e0": return LegacyFont.RD_HUMAN;
             case "2ca13b43ea3efc0388c5c1d4613854f6412f97d4c02f4b18729f648e46f02d1f": return new LegacyFont("c0.0.12a-dev", 0, "com/mojang/minecraft/gui/Font", "", "", 0, 0);
             case "44b51f5493c676bb2bdffa3c52b26d426a3307945e304db7dd0c59f34e767be9": return new LegacyFont("c0.0.12a_03-200018", 0, "com/mojang/minecraft/e/a", "", "", 0, 0);
             case "b3b5a88834c2351c948950c6d60c822d0d1d60f88c5adad4794f8ad6fe5b3a33": return new LegacyFont("c0.0.13a-dev", 0, "com/mojang/minecraft/gui/Font", "", "", 0, 0);
