@@ -6,6 +6,12 @@
 
 原始数据权利归各自权利人，工程自身许可不等同于对第三方字模和语言资源的再许可。数据来源：[QCL 1.7.6](https://github.com/ALLEN201123/Quanta-Craft-Launcher/tree/6f9dbdc4ad808afae0e7b3fc9d396cb54af776d1) 的文本表、语言文件与字模。整理时所用 228 个输入文件与该标签对应的 Git 对象一致。来源比对不是第三方的额外授权；再分发时请分别核对素材许可。
 
+## Android 7 证书兼容
+
+仅在 32 位 Android 7 变体中使用两份 [ISRG 公开根证书](https://letsencrypt.org/certificates/)（X1、X2），保留平台信任验证；文件为公开 DER 证书，不包含私钥。x86 解包工具取自项目原先内置的 JRE 8 x86 归档，未替换 Java 运行库。
+
+本候选沿用原有 1.0.4 中文补丁。游戏客户端和背景音乐均不随此次补丁提供。
+
 ## 本项目自身的许可
 QCL 是基于 **HMCL-PE**（Hello Minecraft! Launcher Pocket Edition）重构的衍生作品。
 本项目以 **GNU GPL-3.0** 授权（继承 HMCL-PE），

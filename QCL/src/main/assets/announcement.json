@@ -1,6 +1,43 @@
 {
   "announcements": [
     {
+      "id": 6,
+      "significant": false,
+      "outdated": false,
+      "minVersion": 6,
+      "maxVersion": 6,
+      "specificLang": [],
+      "title": [
+        {
+          "lang": "zh_CN",
+          "text": "QCL 2 · Alpha 1.0.5"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "QCL 2 · Alpha 1.0.5"
+        },
+        {
+          "lang": "en_US",
+          "text": "QCL 2 · Alpha 1.0.5"
+        }
+      ],
+      "date": "2027-01-01",
+      "content": [
+        {
+          "lang": "zh_CN",
+          "text": "Android 7：修复 x86 安装 Java 8 时卡在 7/8、账户页和游戏输入初始化崩溃。覆盖安装后点「重试」或「安装组件」即可，不用清数据。修正远古版下载和重复显示的问题。"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "Android 7：修正 x86 安裝 Java 8 時停在 7/8、帳戶頁面與遊戲輸入初始化當機。更新後點「重試」或「安裝元件」即可，不必清除資料。修正遠古版下載與重複列出問題。"
+        },
+        {
+          "lang": "en_US",
+          "text": "Android 7: fixes Java 8 setup stuck at 7/8 on x86 and crashes in Accounts and game input. After updating, tap Retry or Install components. No data wipe is needed. Also fixes classic version downloads and duplicate listings."
+        }
+      ]
+    },
+    {
       "id": 5,
       "significant": false,
       "outdated": false,

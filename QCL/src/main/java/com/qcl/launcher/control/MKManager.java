@@ -6,7 +6,7 @@ import android.view.View;
 import org.lwjgl.glfw.CallbackBridge;
 
 /* loaded from: classes2.dex */
-public class MKManager implements View.OnKeyListener, View.OnCapturedPointerListener, View.OnGenericMotionListener {
+public class MKManager implements View.OnKeyListener, View.OnGenericMotionListener {
     private final MenuHelper menuHelper;
     private final long[] downEpoch = new long[KeyEvent.getMaxKeyCode() + 1];
 
@@ -35,14 +35,82 @@ public class MKManager implements View.OnKeyListener, View.OnCapturedPointerList
     public void enableCursor() {
     }
 
+    // Do not put the API 26 listener on MKManager itself: Android N resolves
+    // every implemented interface before it can run any SDK_INT guard.
+    @android.annotation.TargetApi(26)
+    private static final class CaptureApi26 {
+        static void attach(View view, MKManager manager) {
+            view.setOnCapturedPointerListener(manager::onCapturedPointer);
+        }
+        static void change(View view, boolean capture) {
+            if (capture) view.requestPointerCapture();
+            else view.releasePointerCapture();
+        }
+    }
+
+    // TouchCharInput is also initialized before the game window gains focus.
+    public static void setCapture(MenuHelper helper, boolean capture) {
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            CaptureApi26.change(helper.baseLayout, capture);
+        } else if (helper.mkManager != null) {
+            helper.mkManager.positionValid = false;
+        }
+    }
+
+    private boolean positionValid;
+    private float lastX, lastY;
+    private int lastDevice;
+    private long lastEpoch;
+
+    // N has no pointer capture. Menu coordinates are absolute; camera input
+    // uses only deltas from two consecutive events on the same device/scene.
+    private boolean onUncapturedMouse(MotionEvent event) {
+        if (!event.isFromSource(android.view.InputDevice.SOURCE_MOUSE)) return false;
+        menuHelper.syncCursorMode();
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_HOVER_EXIT || action == MotionEvent.ACTION_CANCEL) {
+            positionValid = false;
+            return false;
+        }
+        if (action == MotionEvent.ACTION_HOVER_ENTER || action == MotionEvent.ACTION_HOVER_MOVE
+                || action == MotionEvent.ACTION_MOVE) {
+            float x = event.getX(), y = event.getY();
+            if (menuHelper.gameCursorMode == 0) {
+                InputBridge.setMenuPointer(menuHelper, x, y);
+                if (menuHelper.viewManager != null) menuHelper.viewManager.touchPad.invalidate();
+                positionValid = false;
+            } else {
+                if (positionValid && action != MotionEvent.ACTION_HOVER_ENTER
+                        && lastDevice == event.getDeviceId() && lastEpoch == menuHelper.gestureEpoch) {
+                    InputBridge.moveCamera(menuHelper, (x - lastX) * menuHelper.scaleFactor,
+                            (y - lastY) * menuHelper.scaleFactor);
+                }
+                lastDevice = event.getDeviceId();
+                lastEpoch = menuHelper.gestureEpoch;
+                lastX = x;
+                lastY = y;
+                positionValid = true;
+            }
+            return true;
+        }
+        if (action != MotionEvent.ACTION_BUTTON_PRESS && action != MotionEvent.ACTION_BUTTON_RELEASE
+                && action != MotionEvent.ACTION_SCROLL) return false;
+        if (action == MotionEvent.ACTION_BUTTON_PRESS && menuHelper.gameCursorMode == 0) {
+            InputBridge.setMenuPointer(menuHelper, menuHelper.cursorX, menuHelper.cursorY);
+        }
+        return handleMouseEvent(event);
+    }
+
     public MKManager(MenuHelper menuHelper) {
         this.menuHelper = menuHelper;
         menuHelper.baseLayout.setFocusable(true);
-        menuHelper.baseLayout.setOnCapturedPointerListener(this);
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            CaptureApi26.attach(menuHelper.baseLayout, this);
+        }
         menuHelper.baseLayout.setOnGenericMotionListener(this);
         menuHelper.baseLayout.setOnKeyListener(this);
         menuHelper.baseLayout.requestFocus();
-        menuHelper.baseLayout.requestPointerCapture();
+        setCapture(menuHelper, true);
         System.out.println("----------------------------------MKManager initialized!");
     }
 
@@ -84,15 +152,16 @@ public class MKManager implements View.OnKeyListener, View.OnCapturedPointerList
 
     @Override // android.view.View.OnGenericMotionListener
     public boolean onGenericMotion(View view, MotionEvent motionEvent) {
-        if (this.menuHelper.touchCharInput.isEnabled()) {
+        if (menuHelper.touchCharInput != null && menuHelper.touchCharInput.isEnabled()) {
+            positionValid = false;
             return true;
         }
+        if (android.os.Build.VERSION.SDK_INT < 26) return onUncapturedMouse(motionEvent);
         this.menuHelper.baseLayout.requestFocus();
-        this.menuHelper.baseLayout.requestPointerCapture();
+        setCapture(menuHelper, true);
         return true;
     }
 
-    @Override // android.view.View.OnCapturedPointerListener
     public boolean onCapturedPointer(View view, MotionEvent motionEvent) {
         menuHelper.syncCursorMode();
         int action = motionEvent.getActionMasked();

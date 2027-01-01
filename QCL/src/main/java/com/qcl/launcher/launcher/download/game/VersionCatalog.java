@@ -13,6 +13,49 @@ public final class VersionCatalog {
     private static final int LIMIT=4*1024*1024;
     private VersionCatalog(){}
 
+    // These four pc/rd names identify byte-identical Pre-Classic clients.
+    // Other archive "otherName" values can be descriptions or distinct builds.
+    private static final String[][] PRE_CLASSIC = {
+        {"pc-132011", "rd-132211"},
+        {"pc-132128", "rd-132328"},
+        {"pc-152252", "rd-160052"},
+        {"pc-161148", "rd-161348"},
+    };
+
+    /** Merge for display only. The archive itself remains complete for modpacks. */
+    public static void addArchive(Map<String,VersionManifest.Version> rows, VersionManifest.Version row) {
+        if (row == null || row.id == null || rows.containsKey(row.id)) return;
+        for (String[] pair : PRE_CLASSIC) {
+            if (row.id.equals(pair[0]) && rows.containsKey(pair[1])) return;
+        }
+        rows.put(row.id, row);
+    }
+
+    public static boolean matchesAlternate(String id, String query) {
+        if (id == null || query == null || query.isEmpty()) return false;
+        for (String[] pair : PRE_CLASSIC) {
+            if (id.equals(pair[0])) return pair[1].contains(query);
+            if (id.equals(pair[1])) return pair[0].contains(query);
+        }
+        return false;
+    }
+
+    // A historical .info file can still name an HTTP endpoint. Never retry it
+    // in cleartext on a TLS error; stick to the platform HTTPS verifier.
+    static String archiveHttps(String address) throws IOException {
+        if (address == null) throw new IOException("Missing archive URL");
+        try {
+            URI uri = URI.create(address);
+            if (uri.getHost() != null && uri.getRawUserInfo() == null && uri.getRawFragment() == null) {
+                if ("https".equalsIgnoreCase(uri.getScheme())) return address;
+                if ("http".equalsIgnoreCase(uri.getScheme())) return "https:" + uri.getRawSchemeSpecificPart();
+            }
+        } catch (IllegalArgumentException invalid) {
+            throw new IOException("Invalid archive URL", invalid);
+        }
+        throw new IOException("Unsupported archive URL");
+    }
+
     private static boolean typed(VersionManifest.Version v) {
         return v.type!=null && !v.type.trim().isEmpty();
     }

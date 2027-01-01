@@ -45,6 +45,34 @@ public class CatalogTest {
         clone.clear();ok(!VersionCatalog.restore(tmp,clone));ok(clone.isEmpty());
         try(RandomAccessFile oversized=new RandomAccessFile(cache.toFile(),"rw")){oversized.setLength(5L<<20);}
         ok(!VersionCatalog.restore(tmp,clone));ok(clone.isEmpty());
-        System.out.println("PASS "+tests+" version catalog checks: merge precedence, numeric fallback, invalid sources, cache and corruption");
+        VersionManifest owner=new VersionManifest(null,new VersionManifest.Version[0]);
+        for(String[] p:new String[][]{{"pc-132011","rd-132211"},{"pc-132128","rd-132328"},
+                {"pc-152252","rd-160052"},{"pc-161148","rd-161348"}}) {
+            VersionManifest.Version saved=owner.new Version(p[0],"old_alpha",one+".info",null,null);
+            Map<String,VersionManifest.Version> visible=new LinkedHashMap<>();
+            VersionCatalog.addArchive(visible,saved);
+            ok(visible.size()==1 && visible.get(p[0])==saved);
+            ok(VersionCatalog.matchesAlternate(p[0],p[1]));
+            visible.clear();
+            VersionCatalog.merge(list(entry(p[1],"old_alpha",two)),visible);
+            VersionCatalog.addArchive(visible,saved);
+            ok(visible.size()==1 && two.equals(visible.get(p[1]).url));
+            ok(VersionCatalog.matchesAlternate(p[1],p[0]));
+            ok(!VersionCatalog.matchesAlternate(p[1],"pc-123456"));
+        }
+        for(String k:new String[]{"pc-161149","c0.30-c-1900-renew","in-20100223","b1.7.3"}) {
+            VersionManifest.Version saved=owner.new Version(k,"archive",one+".info",null,null);
+            VersionCatalog.addArchive(rows,saved);
+            VersionCatalog.addArchive(rows,owner.new Version(k,"archive",two,null,null));
+            ok(rows.get(k)==saved && !VersionCatalog.matchesAlternate(k,"rd-161348"));
+        }
+        ok(VersionCatalog.archiveHttps(one).equals(one));
+        ok(VersionCatalog.archiveHttps("http://test.invalid/a%20b?c=1").equals("https://test.invalid/a%20b?c=1"));
+        for(String invalid:new String[]{null,"","about:blank","file:///tmp","//host/path",
+                "https://u@test.invalid/","https://test.invalid/a#b","https://bad path/"}) {
+            try{VersionCatalog.archiveHttps(invalid);throw new AssertionError("bad archive URL");}
+            catch(IOException expected){ok(true);}
+        }
+        System.out.println("PASS "+tests+" version catalog checks: Pre-Classic aliases, archive HTTPS, merge precedence, numeric fallback, invalid sources, cache and corruption");
     }
 }

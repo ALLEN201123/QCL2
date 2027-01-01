@@ -3,30 +3,30 @@
   "packageName": "com.qcl.launcher.v2",
   "releases": [
     {
-      "versionCode": 5,
-      "versionName": "Alpha 1.0.4",
+      "versionCode": 6,
+      "versionName": "Alpha 1.0.5",
       "channel": "alpha",
-      "notes": "Alpha 1.0.4：修正 rd-161348 按 G 生成人类后动作僵硬。长按启动可只给当前版本选择渲染器，切换不再影响全局。标明 Holy 与 Krypton 已内置的远古天空乱色修复。Android 7 使用 Holy，请选 ARM 或 x86 32 位包；其余包需 Android 8.0 以上。请先备份存档。",
+      "notes": "Android 7：修复 x86 上 Java 8 安装停在 7/8、账户列表与输入初始化崩溃。备份后覆盖安装，无需清除数据。修正远古版重复项及部分证书错误；中文补丁保持不变。\nAndroid 7: fixes x86 Java 8 setup at 7/8 and crashes in Accounts and input setup. Back up first, then update in place. Includes archive fixes. Language patch unchanged.",
       "artifacts": {
         "arm64": {
           "bytes": 201794108,
-          "sha256": "5ce3c8b53d718426c2d80006bfc7de4fda675184fdc98f164d01ae775eaf4d64"
+          "sha256": "5d5683b4a99483d100511ace42f9279c2bf18c725631dffae7cda2c60e543994"
         },
         "arm": {
-          "bytes": 193745696,
-          "sha256": "201449eae22138738cd50cd20ed71f6ff251205ff66686ec3e4a0fabc0868300"
+          "bytes": 193749961,
+          "sha256": "0ac37da1540daccbfae3a57230f59f4e8796bbe5fc7763970b9c84f0f65f5830"
         },
         "x86_64": {
           "bytes": 206225718,
-          "sha256": "f23ba0bb62fc9a91630983fecfc7800467ae9eb840d11761ec987cc17e6a3052"
+          "sha256": "e8d1b175175f24bccda127ac8c3c8cb68adb0c332b83c2d1434d0c18db0916b0"
         },
         "x86": {
-          "bytes": 187494381,
-          "sha256": "22e4cd588337baab26ffd3d6d2909b55d737567183f0acb5c093f52ea32b7b1a"
+          "bytes": 187498646,
+          "sha256": "1de5eb2a82888dd4bb43f91326a718e9d8dff0d265917c8e679d13dc1d6da820"
         },
         "universal": {
           "bytes": 420395843,
-          "sha256": "4f7faecedbd49de069a3d8971b80d04fddd8ce2f5c9a3b0402511a828b2999fc"
+          "sha256": "a0d49646282ea07c81509543b388af35ccb46d5ed6e1ebbd7db1bc618b5e5b1e"
         }
       }
     }

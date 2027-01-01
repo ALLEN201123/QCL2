@@ -170,9 +170,7 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
             if(v.type==null || v.type.trim().isEmpty())v.type=VersionKind.classify(v.id,v.type,AprilFools.isAprilFools(v));
         }
         for (VersionManifest.Version version : LegacyVersionArchive.entries(this.context)) {
-            if (!linkedHashMap.containsKey(version.id)) {
-                linkedHashMap.put(version.id, version);
-            }
+            VersionCatalog.addArchive(linkedHashMap, version);
         }
         // ★ 1.5.0：官方清单**漏收**的版本 —— Combat Test 12 个分支快照、
         //   1.18_experimental-snapshot-1..7、1.19_deep_dark_experimental_snapshot-1、
@@ -268,7 +266,7 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
                     String id = next.id == null ? "" : next.id.toLowerCase(java.util.Locale.ROOT);
                     String type = category.toLowerCase(java.util.Locale.ROOT);
                     CheckBox categoryBox=april?checkApril:release?checkRelease:snapshotLike?checkSnapshot:checkOld;
-                    boolean hit = id.contains(kw) || type.contains(kw) ||
+                    boolean hit = id.contains(kw) || VersionCatalog.matchesAlternate(id, kw) || type.contains(kw) ||
                             categoryBox.getText().toString().toLowerCase(java.util.Locale.ROOT).contains(kw);
                     if (!hit) {
                         if (april && ("愚人节版".contains(kw) || "april".contains(kw))) {

@@ -35,7 +35,9 @@ public final class AddMicrosoftAccountDialog {
         EditText input=new EditText(activity);
         input.setHint(R.string.q2_msa_id);
         input.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        }
         input.setSingleLine(true);input.setText(OAuthClient.clientId(activity));
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(64)});
         int margin=Math.round(20*activity.getResources().getDisplayMetrics().density);

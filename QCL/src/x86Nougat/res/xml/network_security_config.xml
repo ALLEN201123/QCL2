@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <base-config cleartextTrafficPermitted="true" />
+    <!-- Public ISRG roots missing on Nougat. No subdomains, user CAs or HTTP fallback. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">files.betacraft.uk</domain>
+        <domain includeSubdomains="false">zkitefly.github.io</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
+            <certificates src="@raw/isrg_root_x2" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

@@ -32,6 +32,9 @@ android {
     packagingOptions {
         jniLibs {
             useLegacyPackaging = true
+            // Packaged as a native library but executed by RuntimePlatform.
+            // Preserve the exact checked JRE8 PIE tool, including its entry point.
+            keepDebugSymbols += ["**/x86/libunpack200.so"]
         }
     }
      
@@ -45,6 +48,8 @@ android {
         sourceSets {
             debug.manifest.srcFile "src/x86Nougat/AndroidManifest.xml"
             release.manifest.srcFile "src/x86Nougat/AndroidManifest.xml"
+            debug.res.srcDir "src/x86Nougat/res"
+            release.res.srcDir "src/x86Nougat/res"
         }
     }
 
@@ -68,8 +73,8 @@ android {
         applicationId "com.qcl.launcher.v2"
         minSdk (rootProject.ext.qcl2Nougat32 ? 24 : 26)
         targetSdk 34
-        versionCode 5
-        versionName "Alpha 1.0.4"
+        versionCode 6
+        versionName "Alpha 1.0.5"
 
         def client = (System.getenv('QCL2_OAUTH_CLIENT_ID') ?: '').trim()
         if (client && !(client ==~ /(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)) {

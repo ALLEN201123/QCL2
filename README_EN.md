@@ -10,11 +10,15 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 >
 > [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
-## Alpha 1.0.4 · Public preview · `versionCode 5`
+## Alpha 1.0.5 · Local candidate · `versionCode 6`
 
-Hold Play to change the renderer for one version without changing the global choice. On Android 7 the panel shows the actual Holy GL4ES backend. The earlier built-in Holy and Krypton libraries already contained the legacy sky-color fix. See [both C patches and the executable checks](tools/renderer/).
+**Java 8 stuck at 7/8 on x86?** Back up your worlds, then install the identically signed 1.0.5 x86 APK over your existing copy. Tap Retry or Install components if prompted. There is no need to wipe data or uninstall.
 
-In `rd-161348` the motion fix addresses frozen animation after spawning humans with G. It does not move joints or edit game files. Use `-Dqcl2.humanMotion=false` for comparison.
+- Android 7: fixed startup crashes in Accounts and in input initialization. Nougat uses ordinary mouse events, not OS-level pointer capture.
+- Early versions: four verified byte-identical PC/RD pairs now share a listing, searchable by either name. Two archive hosts get additional certificate-chain support on Nougat only.
+- The Chinese patch, its bundled font, save picker and audio hooks are unchanged from 1.0.4. You do not need to install any external language files.
+
+### The download links below are for the published 1.0.4, not 1.0.5
 
 ## Choose an APK
 
@@ -22,7 +26,7 @@ Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devic
 
 **Manual update:** Back up your saves, then use the links below. The in-app feed has not switched to 1.0.4. On-device GPU performance and audio still need testing.
 
-**Sign-in status:** The App ID has been submitted for review. Approval is not confirmed. This build has no approved Microsoft client ID built in and still has an offline launch path that does not verify game ownership. **A local account is not proof of ownership.** Please limit testing to the launcher UI, runtimes, copies of your worlds and update checks.
+**Microsoft sign-in:** The maintainer reports that the QCL 2 App ID was added to the Minecraft API allowlist. This is not a product endorsement. The maintainer’s 1.0.5 test APKs receive the public identifier at build time; the source tree omits its value. Live sign-in is unverified. An offline launch path still does not verify ownership. **A local account is not a game license.**
 
 The APK does not include the game client or grant a license. Playing requires a valid Java Edition entitlement, authentication and ownership verification. Obtain game files only from authorized sources. See [account details](docs/qcl2/ACCOUNT_ACCESS.md), the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and [Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).
 
@@ -77,7 +81,7 @@ These builds are marked **Pre-release**, not stable. If a stable-only view looks
 
 ## Source and license
 
-Mouse, touch, virtual controls, JNI, LWJGL and native rendering come from **QCL 1.7.6**, not QCL-CE. Only the numeric fallback for missing version metadata draws on CE; explicit snapshot metadata takes precedence. [Input verification](tools/verify_input.py)
+Mouse, touch, virtual controls, JNI, LWJGL and native rendering come from **QCL 1.7.6**, not QCL-CE. The Nougat mouse fallback, text input changes and x86 unpacker are pinned separately. Only the numeric fallback for missing version metadata draws on CE; explicit snapshot metadata takes precedence. [Input verification](tools/verify_input.py)
 
 The launcher code is licensed under [GNU GPL-3.0](LICENSE). APK redistribution requires corresponding source. The license does not grant rights to the game or third-party assets. See [third-party notices](THIRD_PARTY_NOTICES.md).
 

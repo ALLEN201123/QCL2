@@ -98,7 +98,7 @@ public class LegacyArchiveInstallTask extends AsyncTask<VersionManifest.Version,
      *   `gameBuilder().name(name).gameVersion(...)`），再往里合并 jarmods / patch。
      */
     public static String resolveJarUrl(String infoUrl) throws IOException {
-        String info = NetworkUtils.doGet(NetworkUtils.toURL(infoUrl));
+        String info = NetworkUtils.doGet(NetworkUtils.toURL(VersionCatalog.archiveHttps(infoUrl)));
         if (info == null) throw new IOException("Empty archive metadata: " + infoUrl);
 
         // ① Betacraft 归档格式（纯文本，每行 `键: 值`，其中 url: 就是客户端 jar）
@@ -106,7 +106,7 @@ public class LegacyArchiveInstallTask extends AsyncTask<VersionManifest.Version,
             String line = rawLine.trim();
             if (line.startsWith("url:")) {
                 String url = line.substring(4).trim();
-                if (!url.isEmpty()) return url;
+                if (!url.isEmpty()) return VersionCatalog.archiveHttps(url);
             }
         }
 
@@ -122,7 +122,7 @@ public class LegacyArchiveInstallTask extends AsyncTask<VersionManifest.Version,
                 java.util.regex.Pattern.DOTALL).matcher(info);
         if (m.find()) {
             String url = m.group(1).trim();
-            if (!url.isEmpty()) return url;
+            if (!url.isEmpty()) return VersionCatalog.archiveHttps(url);
         }
 
         throw new IOException("No client url in archive metadata: " + infoUrl);
@@ -184,18 +184,13 @@ public class LegacyArchiveInstallTask extends AsyncTask<VersionManifest.Version,
 
             boolean ok = false;
             IOException last = null;
-            // 同一个 jar 试 http / https 两种源：海外站点在国内的可达性说不准，多一手总比单点强
-            String secureUrl = jarUrl.startsWith("http://")
-                    ? "https://" + jarUrl.substring("http://".length()) : jarUrl;
-            String[] candidates = secureUrl.equals(jarUrl)
-                    ? new String[]{jarUrl} : new String[]{jarUrl, secureUrl};
             for (int attempt = 0; attempt < 3 && !ok; attempt++) {
                 // ★ 1.2.3：每次重试前先看有没有被取消 —— 取消了就别再下第二遍、第三遍
                 if (isCancelled()) {
                     android.util.Log.i("LegacyArchive", "已取消，停止下载 " + id);
                     return null;
                 }
-                String url = candidates[attempt % candidates.length];
+                String url = jarUrl;
                 try {
                     ok = DownloadUtil.downloadFile(url, jarFile.getAbsolutePath(), null, feedback);
                 } catch (DownloadCancelledException cancelled) {

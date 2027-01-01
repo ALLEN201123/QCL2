@@ -67,6 +67,11 @@ public class AccountUI extends BaseUI implements View.OnClickListener {
         View header = this.activity.findViewById(R.id.flow_login_header);
         if (header != null && this.externalServerList.getHeaderViewsCount() == 0) {
             ((android.view.ViewGroup) header.getParent()).removeView(header);
+            // N's ListView resets header state before measuring it. The old
+            // parent left LinearLayout.LayoutParams attached to this view.
+            header.setLayoutParams(new android.widget.AbsListView.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
             this.externalServerList.addHeaderView(header, null, false);
             this.externalServerList.setItemsCanFocus(true);
         }

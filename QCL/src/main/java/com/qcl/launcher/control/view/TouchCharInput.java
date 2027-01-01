@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.appcompat.widget.AppCompatEditText;
 import com.qcl.launcher.control.CharacterSenderStrategy;
 import com.qcl.launcher.control.MenuHelper;
+import com.qcl.launcher.control.MKManager;
 
 import com.qcl.launcher.R;
 /* loaded from: classes2.dex */
@@ -73,10 +74,10 @@ public class TouchCharInput extends AppCompatEditText {
             clear();
             disable();
             this.menuHelper.baseLayout.requestFocus();
-            this.menuHelper.baseLayout.requestPointerCapture();
+            MKManager.setCapture(this.menuHelper, true);
             return false;
         }
-        this.menuHelper.baseLayout.releasePointerCapture();
+        MKManager.setCapture(this.menuHelper, false);
         this.menuHelper.baseLayout.clearFocus();
         enable();
         inputMethodManager.showSoftInput(this, 1);
@@ -134,7 +135,7 @@ public class TouchCharInput extends AppCompatEditText {
         clear();
         disable();
         this.menuHelper.baseLayout.requestFocus();
-        this.menuHelper.baseLayout.requestPointerCapture();
+        MKManager.setCapture(this.menuHelper, true);
         return false;
     }
 
