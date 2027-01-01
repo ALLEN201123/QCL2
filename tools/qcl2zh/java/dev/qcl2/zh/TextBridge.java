@@ -3,38 +3,15 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.jar.*;
 
-/** Loaded once by Agent_OnLoad. The only arguments from the game are the text, position, color and shade. */
-public final class Bridge {
+/** Text domain entry. Loaded once by Agent_OnLoad. The only arguments from the game are the
+ *  text, position, color and shade. Reads its own book.tsv and glyphs.qf from this JAR. */
+public final class TextBridge {
     private static final String DIR="dev/qcl2/zh/";
     private static final ThreadLocal<Ink> INK=new ThreadLocal<>();
-    private static volatile Bridge active;
-    private static volatile WorldPicker picker;
-    public static synchronized boolean worlds(String menu,String saving,String folder){
-        if(picker!=null)return false;
-        try{
-            picker=new WorldPicker(menu,saving,folder);
-            System.err.println("[QCL2-SAVES] local picker ready");
-            return true;
-        }catch(Exception|LinkageError unavailable){
-            System.err.println("[QCL2-SAVES] inactive: "+unavailable.getClass().getSimpleName());
-            return false;
-        }
-    }
-    /** Only reached for the SHA-pinned Classic 0.24 survival test, with the picker enabled. */
-    public static void pause24(Object screen,boolean armed){
-        if(picker==null||screen==null)return;
-        try{ClassicIndex.pause(screen,armed);}
-        catch(ReflectiveOperationException|RuntimeException|LinkageError mismatch){
-            System.err.println("[QCL2-SAVES] Original pause menu: "+mismatch.getClass().getSimpleName());
-        }
-    }
-    public static boolean frame(Object screen){
-        WorldPicker p=picker;
-        return p!=null && p.frame(screen);
-    }
+    private static volatile TextBridge active;
     private final Labels words;
     private final Glyphs font;
-    private Bridge(Labels words,Glyphs font){this.words=words;this.font=font;}
+    private TextBridge(Labels words,Glyphs font){this.words=words;this.font=font;}
     private static InputStream entry(JarFile f,String name)throws IOException{
         JarEntry e=f.getJarEntry(DIR+name);
         if(e==null || e.getSize()<1 || e.getSize()>2500000)throw new IOException("Bad text asset");
@@ -54,7 +31,7 @@ public final class Bridge {
             byte[] bytes=raw.toByteArray();
             Labels words=new Labels(new ByteArrayInputStream(bytes),mode);
             Glyphs font=new Glyphs(entry(jar,"glyphs.qf"),new String(bytes,StandardCharsets.UTF_8));
-            active=new Bridge(words,font);
+            active=new TextBridge(words,font);
             System.err.println("[QCL2-ZH] font data ready; mode="+mode);
             return true;
         } catch(Exception|LinkageError unavailable){
@@ -63,7 +40,7 @@ public final class Bridge {
         }
     }
     public static int measure(String source){
-        Bridge p=active;
+        TextBridge p=active;
         if(p==null)return -1;
         String text=p.words.resolve(source);
         if(text==null)return -1;
@@ -76,18 +53,15 @@ public final class Bridge {
         }
         return total;
     }
-    public static boolean resources(Object worker,int profile){
-        return LocalAudio.register(worker,profile);
-    }
     public static String resolve(String source){
-        Bridge p=active;
+        TextBridge p=active;
         return p==null?null:p.words.resolve(source);
     }
     public static boolean paint(Object renderer,String source,int x,int y,int color,boolean shade){
         return paintResolved(renderer,resolve(source),x,y,color,shade);
     }
     public static boolean paintResolved(Object renderer,String text,int x,int y,int color,boolean shade){
-        Bridge p=active;
+        TextBridge p=active;
         if(p==null || renderer==null || text==null)return false;
         try{
             ClassLoader loader=renderer.getClass().getClassLoader();

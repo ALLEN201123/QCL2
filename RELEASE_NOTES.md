@@ -1,8 +1,8 @@
-# QCL 2 · Alpha 1.0.5 公开测试版
+# QCL 2 · Alpha 1.0.6 测试版
 
-[GitHub Release](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [对应源码标签](https://github.com/ALLEN201123/QCL2/tree/qcl2-alpha-1.0.5) · 2027-01-01 UTC
+[全部版本与可用附件](https://github.com/ALLEN201123/QCL2/releases) · [上一版 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5)
 
-**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 6
+**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 7
 
 > **非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，与二者无关联。**
 >
@@ -10,36 +10,35 @@
 >
 > 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责 · [联系维护者（公开工单）](https://github.com/ALLEN201123/QCL2/issues/new/choose) · [English](README_EN.md)
 
-## Android 7：先备份，再覆盖安装
+## 旧版游戏：单独打开手动选档
 
-- **x86 Java 8 停在 7/8**：内置解包工具换为同一份 JRE 8 内的 PIE 版本。旧版不能执行的文件不再参与解包。仍然检查运行环境完整性，不跳过校验。旧版出现报错时可直接更新，不用清除数据。
-- **账户列表崩溃**：列表表头先换成 ListView 接受的布局参数。
-- **微软登录**：本页的签名 APK不要求玩家填写应用 ID。自行编译、未配置 ID 的 Alpha 在 Android 7.0/7.1 打开测试输入框时不再调用 Android 8 才提供的接口。
-- **游戏窗口开启前退出**：仅在 Android 8+ 注册指针捕获接口。7.x 使用普通鼠标事件；首次移动、切换设备或切换视角时不沿用上一次的位移。
-- **远古版**：7.x 为 `files.betacraft.uk` 和 `zkitefly.github.io` 补充 ISRG 公共根证书，保留证书与域名验证。只合并四组经摘要核对的 PC/RD 重复项。搜索 `pc-161148` 也能找到 `rd-161348`，不改存档或已安装版本。
-- **沿用 1.0.4**：中文词典、字模仍打包在原版 `bridge.jar` 内，加载代码、注入库和存档界面均未替换。人类动作与渲染器修复同样保留。
+现在可以只开「手动选档」，把「旧版中文」和「旧版声音」都关掉，再从支持的游戏菜单保存、载入本地世界。不需要另装补丁，也不需要转换已有存档。
+
+- 感谢 CreatorCSIE 的 [组件拆分提案](https://github.com/ALLEN201123/QCL2/pull/3)。本版额外修正了选档依赖声音包的问题，按实际成功装入的组件登记回调。某个可选组件缺失或摘要不符时，不会接管该项功能，其余可用组件仍能工作。
+- 译文、字模和原有核心处理保持不变。继续支持 174 份文字配置，以及 25 个 Classic 和 19 个 Indev 的手动选档。`20100223` 包含在内，`20100227` 起不接管选档。
+- 保留 1.0.5 的 Android 7 兼容修复。此次没有移植 CE 的输入或渲染代码，也不改写游戏 JAR。
 
 ### 安装包 / APK selection
 
-先备份存档，再从下面选择一个匹配设备架构的 APK。**Android 7 只选 32 位 ARM 或 x86，不要下载通用包。** 二代用户也可从「工具 → 检查更新」查看[当前更新清单](docs/releases/qcl2_version.json)中的可用版本。
+先备份存档。请选与当前安装包架构相同的签名 APK 覆盖安装。**Android 7 只选 32 位 ARM 或 x86，不要选通用包。** 测试快照和发布页不是手机更新清单。
 
-Download **one** APK for your device. Android 7 requires the 32-bit ARM or x86 build, not Universal.
+Choose one signed APK with the same ABI as your current installation. Android 7 requires the 32-bit ARM or x86 build, not Universal.
 
 | 架构 | APK 文件名 | 最低系统 |
 | --- | --- | --- |
-| 32 位 Intel | [QCL2-Alpha-1.0.5-x86.apk](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-x86.apk) | Android 7.0 |
-| 32 位 ARM | [QCL2-Alpha-1.0.5-arm.apk](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-arm.apk) | Android 7.0 |
-| 64 位 ARM | [QCL2-Alpha-1.0.5-arm64.apk](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-arm64.apk) | Android 8.0 |
-| 64 位 Intel | [QCL2-Alpha-1.0.5-x86_64.apk](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-x86_64.apk) | Android 8.0 |
-| 通用 | [QCL2-Alpha-1.0.5-universal.apk](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-universal.apk) | Android 8.0 |
+| 32 位 Intel | `QCL2-Alpha-1.0.6-x86.apk` | Android 7.0 |
+| 32 位 ARM | `QCL2-Alpha-1.0.6-arm.apk` | Android 7.0 |
+| 64 位 ARM | `QCL2-Alpha-1.0.6-arm64.apk` | Android 8.0 |
+| 64 位 Intel | `QCL2-Alpha-1.0.6-x86_64.apk` | Android 8.0 |
+| 通用 | `QCL2-Alpha-1.0.6-universal.apk` | Android 8.0 |
 
-**English:** Fixes the Java 8 setup failure on x86, the account header crash and the Android 7 input class-loading error. Adds archive-specific TLS compatibility on Nougat, and deduplicates four verified early client pairs. The 1.0.4 translation bundle and save, sound and animation code are unchanged. Back up your worlds before installing over your current build. If Tools → Check for updates does not offer this release, use the matching APK above. Provisioned APKs skip the client ID prompt. Unconfigured developer builds now guard the Android 8 autofill call on Android 7.
+**English:** The manual world picker now works with both Chinese text and legacy audio turned off. Text, saves, audio and human motion load independently. No new save format, dictionary download or change to the input or renderer libraries is required.
 
 ### 验证范围 / Test coverage
 
-Android 7.0 x86 模拟器上，1.0.4 首装复现 Java 8 校验停在 7/8，保留数据覆盖安装 1.0.5 后进入首页。Android 7.1.1 x86 模拟器全新安装也进入首页。两台模拟器均通过冷启动和账户页三轮开关测试。以上结果不等于真机游戏或微软账号登录已通过。
+离线回归覆盖四种 ABI 的 756 组加载组合，其中 24 组只剩选档可用；另有 28 项保护检查。830 项旧版断言使用合成存档和模拟绘制环境，不代表已在所有游戏版本中实机游玩。
 
-On x86 emulators, Android 7.0 recovered from the 1.0.4 setup failure after an in-place upgrade. A fresh Android 7.1.1 install also reached the home screen. Both passed a cold start and three account-screen cycles. This does not verify gameplay or live sign-in.
+The offline suite exercises 756 loading combinations, including 24 picker-only cases, plus 28 guard checks. The legacy tests use synthetic worlds and simulated drawing. They do not certify real-device gameplay, audio output or sign-in.
 
 ## 安装前：登录与许可
 
@@ -57,7 +56,7 @@ The maintainer reports that the QCL 2 App ID is allowlisted. Public client flows
 
 [报告问题](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md) 时请注明机型、Android 版本、APK 架构和复现步骤。工单公开可见，切勿附上邮箱、密码、设备码、令牌、账号文件、完整日志或私人存档。
 
-[对应源码 / Source ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-source.zip) · [文件校验 / SHA256SUMS.txt](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/SHA256SUMS.txt)
+对应源码 / Source ZIP：`QCL2-Alpha-1.0.6-source.zip` · SHA-256：`SHA256SUMS.txt`
 
 APK 签名证书 SHA-256 / APK signing certificate SHA-256：
 
@@ -65,4 +64,4 @@ APK 签名证书 SHA-256 / APK signing certificate SHA-256：
 2c319796bc0bb73bf1e4b67b909226ebf828d14adffc05c36a93d6cabe91473b
 ```
 
-**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
+**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)

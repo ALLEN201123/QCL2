@@ -1,6 +1,43 @@
 {
   "announcements": [
     {
+      "id": 7,
+      "significant": false,
+      "outdated": false,
+      "minVersion": 7,
+      "maxVersion": 7,
+      "specificLang": [],
+      "title": [
+        {
+          "lang": "zh_CN",
+          "text": "QCL 2 · Alpha 1.0.6"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "QCL 2 · Alpha 1.0.6"
+        },
+        {
+          "lang": "en_US",
+          "text": "QCL 2 · Alpha 1.0.6"
+        }
+      ],
+      "date": "2027-01-01",
+      "content": [
+        {
+          "lang": "zh_CN",
+          "text": "旧版中文、手动选档、声音与人类动作现在分开加载。关闭中文或声音，仍可在支持的版本手动存取世界。词典和字模已内置。升级前请备份存档，用同架构安装包覆盖安装。"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "舊版中文、手動選檔、音效與人類動作現在分開載入。關閉中文或音效，仍可在支援的版本手動存取世界。詞典與字模已內建。更新前請備份存檔，使用相同架構的安裝包覆蓋安裝。"
+        },
+        {
+          "lang": "en_US",
+          "text": "Early-version text, save selection, audio and human motion now load independently. You can still select a world in supported builds with text and audio turned off. Fonts and translations stay bundled. Back up your worlds, then update in place with the same APK variant."
+        }
+      ]
+    },
+    {
       "id": 6,
       "significant": false,
       "outdated": false,

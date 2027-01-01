@@ -104,12 +104,24 @@ public final class ClassicChinese {
                     session=Files.createTempDirectory(root.toPath(),"play-").toFile();
                 }catch(Exception e){Log.w(TAG,"World folder unavailable: "+e.getClass().getSimpleName());}
             }
-            String option=AgentFiles.option(root,key->ctx.getAssets().open(key),arch,info,style,session,audio);
-            if(option.isEmpty())return original;
-            if(session!=null)new WorldSession(app,store,session).register();
-            if(motion)Log.i(TAG,"rd-161348: requested human motion timing correction");
-            else Log.i(TAG,"Profile "+info.id+"; text="+style+"; local picker="+(session!=null)+"; audio plan="+(audio?info.audioPlan:0));
-            return original.trim().isEmpty()?option:option+" "+original.trim();
+            boolean registered=false;
+            try{
+                AgentFiles.Prepared plan=AgentFiles.prepare(root,key->ctx.getAssets().open(key),arch,info,style,session,audio);
+                if(plan.option.isEmpty())return original;
+                if(plan.picker){
+                    new WorldSession(app,store,session).register();
+                    registered=true;
+                }
+                if(motion)Log.i(TAG,"rd-161348: requested human motion timing correction");
+                else Log.i(TAG,"Profile "+info.id+"; text="+(plan.text?style:2)+"; local picker="+plan.picker+"; audio plan="+(plan.audio?info.audioPlan:0));
+                return original.trim().isEmpty()?plan.option:plan.option+" "+original.trim();
+            }finally{
+                // Only this launch's new, empty, app-private play-* directory. Never recurse.
+                if(session!=null&&!registered){
+                    try{Files.deleteIfExists(session.toPath());}
+                    catch(java.io.IOException|SecurityException ignored){Log.w(TAG,"Unused picker directory retained");}
+                }
+            }
         }catch(Exception|LinkageError unavailable){
             Log.w(TAG,"Original client: "+unavailable.getClass().getSimpleName());
             return original;

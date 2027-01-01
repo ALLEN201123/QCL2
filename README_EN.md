@@ -10,35 +10,33 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 >
 > [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
-## [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · Pre-release · `versionCode 6`
+## Alpha 1.0.6 · Test build · `versionCode 7`
+
+**[Find a build on GitHub Releases](https://github.com/ALLEN201123/QCL2/releases)** · [1.0.6 installation notes and signing certificate](RELEASE_NOTES.md) · [Previous release: 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5)
 
 **Android 7 requires a 32-bit ARM or x86 build, not Universal.** Most phones running Android 8 or later use ARM64. Back up your worlds, then update in place using the same architecture and signing certificate.
 
 | Device | APK | Android |
 | :-- | :-- | :-- |
-| Most Android phones | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-arm64.apk) | 8.0+ |
-| 32-bit ARM phones | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-arm.apk) | 7.0+ |
-| 32-bit Intel devices or emulators | [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-x86.apk) | 7.0+ |
-| 64-bit Intel devices or emulators | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-x86_64.apk) | 8.0+ |
-| Unsure of architecture | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-universal.apk) | 8.0+ |
+| Most Android phones | `QCL2-Alpha-1.0.6-arm64.apk` | 8.0+ |
+| 32-bit ARM phones | `QCL2-Alpha-1.0.6-arm.apk` | 7.0+ |
+| 32-bit Intel devices or emulators | `QCL2-Alpha-1.0.6-x86.apk` | 7.0+ |
+| 64-bit Intel devices or emulators | `QCL2-Alpha-1.0.6-x86_64.apk` | 8.0+ |
+| Unsure of architecture | `QCL2-Alpha-1.0.6-universal.apk` | 8.0+ |
 
-[Source ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-source.zip) · [SHA-256 checksums](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/SHA256SUMS.txt) · [Installation notes and certificate](RELEASE_NOTES.md) · [Report a bug](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md)
-
-Already using QCL 2? Open **Tools → Check for updates**. If no update appears, download the matching APK above. Android asks for confirmation before installation.
+The table identifies the matching **1.0.6** file. Only install a build actually attached to its release or supplied by the maintainer. Check the name and SHA-256 before installing. **Tools → Check for updates** uses a separate published index; this source snapshot does not push an update.
 
 ### What changed
 
-**Java 8 stuck at 7/8 on x86?** Back up your worlds, then install the identically signed 1.0.5 x86 APK over your existing copy. Tap Retry or Install components if prompted. There is no need to wipe data or uninstall.
+- **Keep manual saves without enabling Chinese or audio.** Select the world picker, turn off both other features and open a supported Classic or Indev build. The local picker still loads. The last supported Indev build is `20100223`.
+- Based on [CreatorCSIE’s proposal](https://github.com/ALLEN201123/QCL2/pull/3), QCL 2 now loads the text, save, audio and human-motion components separately. A missing audio component no longer suppresses the save picker. The translation table and glyphs remain bundled. No new save format or change to the audio registration algorithm.
+- Android 7 retains the 1.0.5 fixes for Java 8 setup, the account screen and pointer capture. The system pointer lock still requires Android 8. No change to the renderer or input libraries.
 
-- Android 7: fixed startup crashes in Accounts and in input initialization. Nougat uses ordinary mouse events, not OS-level pointer capture.
-- Early versions: four verified byte-identical PC/RD pairs now share a listing, searchable by either name. Two archive hosts get additional certificate-chain support on Nougat only.
-- The Chinese patch, its bundled font, save picker and audio hooks are unchanged from 1.0.4. You do not need to install any external language files.
-
-On x86 emulators, an Android 7.0 upgrade from 1.0.4 and a fresh Android 7.1.1 install both reached the home screen. Each passed a cold start and three account-screen cycles.
+**Upgrading from 1.0.5?** Use the same variant and signing certificate. Do not uninstall or clear app data to update.
 
 ### Sign-in and licensing
 
-**Microsoft sign-in:** The maintainer reports that the QCL 2 App ID was added to the Minecraft API allowlist. This is not a product endorsement. The signed APKs above are already configured. Players do not need to enter a client ID. Its value is not in the source tree. Live sign-in is unverified. An offline launch path still does not verify ownership. **A local account is not a game license.**
+**Microsoft sign-in:** The maintainer reports that the QCL 2 App ID was added to the Minecraft API allowlist. This is not a product endorsement. The maintainer-signed 1.0.6 APKs are already configured. Players do not need to enter a client ID. Its value is not in the source tree. Live sign-in is unverified. An offline launch path still does not verify ownership. **A local account is not a game license.**
 
 The APK does not include the game client or grant a license. Playing requires a valid Java Edition entitlement, authentication and ownership verification. Obtain game files only from authorized sources. See [account details](docs/qcl2/ACCOUNT_ACCESS.md), the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and [Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).
 
