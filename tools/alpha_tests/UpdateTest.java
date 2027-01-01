@@ -21,6 +21,22 @@ public class UpdateTest {
             +"\"notes\":\"preview\",\"artifacts\":{\"arm64\":{\"bytes\":4,\"sha256\":\""+sha+"\"}}}";
         String data="{\"schema\":2,\"packageName\":\"com.qcl.launcher.v2\",\"releases\":["+item+"]}";
         LauncherVersion v=pick(data);
+        String app=UpdateJSON.APPLICATION;
+        String old="Alpha 1.0.0", now="Alpha 1.0.1";
+        UpdateJSON.Selection equal=UpdateJSON.inspect(data,app,"arm64",2,now);
+        ok(equal.includesInstalled && equal.offer==null);
+        UpdateJSON.Selection stale=UpdateJSON.inspect(data,app,"arm64",7,"Alpha 1.0.6");
+        ok(!stale.includesInstalled && stale.offer==null);
+        ok(!UpdateJSON.inspect(data,app,"arm64",2,old).includesInstalled);
+        ok(!UpdateJSON.inspect(data,app,"x86",2,now).includesInstalled);
+        ok(!UpdateJSON.inspect(data,app,"arm64",2,"1.0.1").includesInstalled);
+        ok(!UpdateJSON.inspect(data.replace(item,""),app,"arm64",2,now).includesInstalled);
+        String first=item.replace("Code\":2","Code\":1").replace(now,old);
+        for(String entries:new String[]{item+","+first,first+","+item}) {
+            UpdateJSON.Selection mixed=UpdateJSON.inspect(data.replace(item,entries),app,"arm64",1,old);
+            ok(mixed.includesInstalled && mixed.offer!=null && mixed.offer.versionCode==2);
+        }
+        bad(()->UpdateJSON.inspect(data.replace(sha,"corrupt"),app,"arm64",2,now));
         ok(v!=null && v.versionCode==2 && v.sha256.equals(sha) && v.notes.equals("preview"));
         ok(v.url().equals("https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.1/QCL2-Alpha-1.0.1-arm64.apk"));
         ok(LauncherVersion.allowed(URI.create(v.url())));

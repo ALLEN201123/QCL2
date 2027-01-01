@@ -9,4 +9,7 @@
     <string name="q2_update_failed">Could not download, verify or open the update. Your current app was not changed.</string>
     <string name="q2_update_auto">Check for QCL 2 updates at startup</string>
     <string name="q2_update_about">Update preferences</string>
+    <string name="q2_update_no_offer">Installed: %1$s. No newer build is listed on this channel.</string>
+    <string name="q2_update_unlisted">Installed: %1$s. This build is not listed on the update channel.</string>
+    <string name="q2_update_versions">Releases</string>
 </resources>
