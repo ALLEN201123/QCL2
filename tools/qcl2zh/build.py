@@ -1,4 +1,6 @@
-"""Reproducible offline build. JDK 17 and NDK r27 required. Does not read or open a game JAR."""
+"""Reproducible offline build. JDK 17 and NDK r27 required. Does not read or open a game JAR.
+Domain targets: --text/--saves/--audio rebuild the shared bridge JAR and the payload table without
+the NDK, --native rebuilds the four agent libraries, --all (default) runs the full chain."""
 import argparse, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -23,15 +25,32 @@ def write_or_check(path,data,check):
         path.write_bytes(data)
     assert path.read_bytes()==data,path
     print(path.name,len(data),digest(data))
-def build(jdk,ndk,temp,check=False,host=None):
+TARGETS=('text','saves','audio','native')
+def pin(path):
+    return '            case "'+path+'": return "'+digest((OUT/path).read_bytes())+'";'
+def build(jdk,ndk,temp,check=False,host=None,domains=frozenset({'all'})):
     windows=sys.platform.startswith('win')
     platform='windows-x86_64' if windows else 'darwin-x86_64' if sys.platform=='darwin' else 'linux-x86_64'
     exe='.exe' if windows else ''
+    full='all' in domains
+    native=full or 'native' in domains
+    jar=full or bool({'text','saves','audio'}&set(domains))
+    entries=['bridge.jar']+[abi+'/libqcl2zh.so' for abi in ABIS]
+    payload=OUT.parents[1]/'java/com/qcl/launcher/localization/Payload.java'
+    # A partial build must never bless an unrelated changed binary in Payload.java.
+    if native != jar:
+        pinned=payload.read_text(encoding='ascii').splitlines()
+        for path in (entries[:1] if native else entries[1:]):
+            if not (OUT/path).is_file() or pin(path) not in pinned:
+                raise SystemExit('Unselected asset missing or different from Payload.java: '+path+
+                                 '. Restore the checked-in asset or rebuild with --all.')
     gcc=ndk/'toolchains/llvm/prebuilt'/platform/'bin'
     clang=gcc/('clang'+exe)
     source=HERE/'native/zh.c'
     common=['-O2','-fno-ident','-ffunction-sections','-fdata-sections','-std=c11','-Wall','-Wextra','-Werror']
-    if host is not None:
+    if host is not None and not native:
+        raise SystemExit('The optional JNI fixture belongs to the native target.')
+    if native and host is not None:
         if not windows:raise SystemExit('The optional JNI fixture target needs Windows.')
         # clang's freestanding Windows target uses only JVM function tables; no CRT.
         (temp/'stdio.h').write_bytes(b'/* The JNI headers use no stdio interfaces here. */\n')
@@ -40,38 +59,39 @@ def build(jdk,ndk,temp,check=False,host=None):
         run([gcc/'ld.lld.exe','-flavor','link','/dll','/noentry','/nodefaultlib','/timestamp:0','/out:zh.dll','zh.obj'],temp)
         write_or_check(host,(temp/'zh.dll').read_bytes(),False)
         (temp/'stdio.h').unlink()
-    # Use the JDK's portable JVMTI table with the NDK's Android-specific jni.h.
-    shutil.copyfile(jdk/'include/jvmti.h',temp/'jvmti.h')
-    original=source.read_bytes()
-    for abi,cpu in ABIS.items():
-        lib=temp/('qcl2zh-'+abi+'.so')
-        run([clang,'--target='+cpu+'-linux-android'+('eabi' if cpu=='armv7a' else '')+('24' if cpu in ('armv7a','i686') else '26'),
-            *common,'-I.','-fvisibility=hidden','-fPIC','-shared','-nostdlib','-fno-stack-protector',
-            '-Wl,-z,max-page-size=16384,-z,relro,-z,now,-z,noexecstack,--no-undefined,--gc-sections,--build-id=sha1',
-            '-Wl,-soname,libqcl2zh.so','-s',source,'-o',lib.name],temp)
-        data=lib.read_bytes()
-        assert data[:4]==b'\x7fELF' and b'Agent_OnLoad\0' in data
-        write_or_check(OUT/abi/'libqcl2zh.so',data,check)
-    assert source.read_bytes()==original
-    classes=temp/'classes';classes.mkdir()
-    java=sorted((HERE/'java').rglob('*.java'))
-    run([jdk/'bin'/('javac'+exe),'-J-Xmx128m','-J-XX:+UseSerialGC','-J-Dfile.encoding=UTF-8',
-        '--release','8','-g:none','-proc:none','-encoding','UTF-8','-d',classes,*java],temp)
-    files={p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob('*.class')}
-    assert 'dev/qcl2/zh/Bridge.class' in files
-    assert all(n.startswith('dev/qcl2/zh/')and v[:8]==b'\xca\xfe\xba\xbe\0\0\0\x34'for n,v in files.items())
-    for name in ('book.tsv','glyphs.qf'):
-        files['dev/qcl2/zh/'+name]=(HERE/'data'/name).read_bytes()
-    files['META-INF/MANIFEST.MF']=b'Manifest-Version: 1.0\r\nImplementation-Title: QCL 2 Chinese text bridge\r\nImplementation-Version: 1\r\n\r\n'
-    pack(temp/'bridge.jar',files)
-    write_or_check(OUT/'bridge.jar',(temp/'bridge.jar').read_bytes(),check)
-    entries=['bridge.jar']+[abi+'/libqcl2zh.so' for abi in ABIS]
+    if native:
+        # Use the JDK's portable JVMTI table with the NDK's Android-specific jni.h.
+        shutil.copyfile(jdk/'include/jvmti.h',temp/'jvmti.h')
+        original=source.read_bytes()
+        for abi,cpu in ABIS.items():
+            lib=temp/('qcl2zh-'+abi+'.so')
+            run([clang,'--target='+cpu+'-linux-android'+('eabi' if cpu=='armv7a' else '')+('24' if cpu in ('armv7a','i686') else '26'),
+                *common,'-I.','-fvisibility=hidden','-fPIC','-shared','-nostdlib','-fno-stack-protector',
+                '-Wl,-z,max-page-size=16384,-z,relro,-z,now,-z,noexecstack,--no-undefined,--gc-sections,--build-id=sha1',
+                '-Wl,-soname,libqcl2zh.so','-s',source,'-o',lib.name],temp)
+            data=lib.read_bytes()
+            assert data[:4]==b'\x7fELF' and b'Agent_OnLoad\0' in data
+            write_or_check(OUT/abi/'libqcl2zh.so',data,check)
+        assert source.read_bytes()==original
+    if jar:
+        classes=temp/'classes';classes.mkdir()
+        java=sorted((HERE/'java').rglob('*.java'))
+        run([jdk/'bin'/('javac'+exe),'-J-Xmx128m','-J-XX:+UseSerialGC','-J-Dfile.encoding=UTF-8',
+            '--release','8','-g:none','-proc:none','-encoding','UTF-8','-d',classes,*java],temp)
+        files={p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob('*.class')}
+        assert 'dev/qcl2/zh/Bridge.class' in files
+        assert all(n.startswith('dev/qcl2/zh/')and v[:8]==b'\xca\xfe\xba\xbe\0\0\0\x34'for n,v in files.items())
+        for name in ('book.tsv','glyphs.qf'):
+            files['dev/qcl2/zh/'+name]=(HERE/'data'/name).read_bytes()
+        files['META-INF/MANIFEST.MF']=b'Manifest-Version: 1.0\r\nImplementation-Title: QCL 2 Chinese text bridge\r\nImplementation-Version: 1\r\n\r\n'
+        pack(temp/'bridge.jar',files)
+        write_or_check(OUT/'bridge.jar',(temp/'bridge.jar').read_bytes(),check)
     lines=['package com.qcl.launcher.localization;','','// Derived from the built-in assets by tools/qcl2zh/build.py.',
         'final class Payload {','    private Payload() {}','    static String sha(String name) {','        switch(name) {']
     for path in entries:
-        lines.append('            case "'+path+'": return "'+digest((OUT/path).read_bytes())+'";')
+        lines.append(pin(path))
     lines+=['            default: throw new IllegalArgumentException("Unknown QCL2 language resource");','        }','    }','}','']
-    write_or_check(OUT.parents[1]/'java/com/qcl/launcher/localization/Payload.java','\n'.join(lines).encode('ascii'),check)
+    write_or_check(payload,'\n'.join(lines).encode('ascii'),check)
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Run Python without -O')
     ap=argparse.ArgumentParser()
@@ -80,7 +100,16 @@ if __name__=='__main__':
     ap.add_argument('--check',action='store_true')
     ap.add_argument('--host',type=Path)
     ap.add_argument('--work',type=Path)
+    for name in TARGETS:
+        ap.add_argument('--'+name,action='store_true',
+            help='Rebuild only the '+name+' domain artifacts plus the payload table; repeatable.')
+    ap.add_argument('--all',action='store_true',help='Rebuild every target (default).')
     args=ap.parse_args()
     if not args.java:raise SystemExit('Specify --java or JAVA_HOME')
+    domains={name for name in TARGETS if getattr(args,name)}
+    if args.all or not domains:domains={'all'}
+    ndk=Path(args.ndk).resolve()
+    if ('all' in domains or 'native' in domains) and not ndk.is_dir():
+        raise SystemExit('The native target needs the NDK; specify --ndk or ANDROID_NDK_HOME.')
     with tempfile.TemporaryDirectory(prefix='zh-',dir=args.work) as tmp:
-        build(Path(args.java).resolve(),Path(args.ndk).resolve(),Path(tmp).resolve(),args.check,args.host)
+        build(Path(args.java).resolve(),ndk,Path(tmp).resolve(),args.check,args.host,domains)
