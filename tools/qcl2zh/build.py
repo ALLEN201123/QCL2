@@ -1,11 +1,15 @@
 """Reproducible offline build. JDK 17 and NDK r27 required. Does not read or open a game JAR.
-Domain targets: --text/--saves/--audio rebuild the shared bridge JAR and the payload table without
-the NDK, --native rebuilds the four agent libraries, --all (default) runs the full chain."""
+Domain targets: --text/--saves/--audio/--motion each rebuild only that domain JAR plus the payload
+table without the NDK, --native rebuilds the four agent libraries, --all (default) runs the full chain."""
 import argparse, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 OUT=HERE.parents[1]/"QCL/src/main/assets/qcl2zh"
 ABIS={"arm64-v8a":"aarch64","armeabi-v7a":"armv7a","x86_64":"x86_64","x86":"i686"}
+JARS={"text":"bridge-text.jar","saves":"bridge-saves.jar","audio":"bridge-audio.jar","motion":"bridge-motion.jar"}
+OWNER={"TextBridge":"text","Labels":"text","Ink":"text","Glyphs":"text",
+       "SavesBridge":"saves","WorldPicker":"saves","WorldAccess":"saves","ClassicIndex":"saves",
+       "AudioBridge":"audio","LocalAudio":"audio","HumanMotion":"motion"}
 def digest(b):return hashlib.sha256(b).hexdigest()
 def run(args,where):
     print('>',subprocess.list2cmdline(list(map(str,args))),flush=True)
@@ -25,7 +29,7 @@ def write_or_check(path,data,check):
         path.write_bytes(data)
     assert path.read_bytes()==data,path
     print(path.name,len(data),digest(data))
-TARGETS=('text','saves','audio','native')
+TARGETS=tuple(JARS)+('native',)
 def pin(path):
     return '            case "'+path+'": return "'+digest((OUT/path).read_bytes())+'";'
 def build(jdk,ndk,temp,check=False,host=None,domains=frozenset({'all'})):
@@ -34,13 +38,15 @@ def build(jdk,ndk,temp,check=False,host=None,domains=frozenset({'all'})):
     exe='.exe' if windows else ''
     full='all' in domains
     native=full or 'native' in domains
-    jar=full or bool({'text','saves','audio'}&set(domains))
-    entries=['bridge.jar']+[abi+'/libqcl2zh.so' for abi in ABIS]
+    selected=set(JARS) if full else set(JARS)&set(domains)
+    entries=[JARS[name] for name in JARS]+[abi+'/libqcl2zh.so' for abi in ABIS]
     payload=OUT.parents[1]/'java/com/qcl/launcher/localization/Payload.java'
     # A partial build must never bless an unrelated changed binary in Payload.java.
-    if native != jar:
+    if not full:
+        stale=[JARS[name] for name in JARS if name not in domains]
+        if not native: stale+=[abi+'/libqcl2zh.so' for abi in ABIS]
         pinned=payload.read_text(encoding='ascii').splitlines()
-        for path in (entries[:1] if native else entries[1:]):
+        for path in stale:
             if not (OUT/path).is_file() or pin(path) not in pinned:
                 raise SystemExit('Unselected asset missing or different from Payload.java: '+path+
                                  '. Restore the checked-in asset or rebuild with --all.')
@@ -73,19 +79,30 @@ def build(jdk,ndk,temp,check=False,host=None,domains=frozenset({'all'})):
             assert data[:4]==b'\x7fELF' and b'Agent_OnLoad\0' in data
             write_or_check(OUT/abi/'libqcl2zh.so',data,check)
         assert source.read_bytes()==original
-    if jar:
+    if selected:
         classes=temp/'classes';classes.mkdir()
-        java=sorted((HERE/'java').rglob('*.java'))
+        # A motion-only build must not parse unrelated Java or open text data.
+        java=sorted(p for p in (HERE/'java').rglob('*.java') if OWNER[p.stem] in selected)
+        needed={cls for cls,domain in OWNER.items() if domain in selected}
+        if {p.stem for p in java}!=needed:
+            raise SystemExit('Incomplete sources for: '+', '.join(sorted(selected)))
         run([jdk/'bin'/('javac'+exe),'-J-Xmx128m','-J-XX:+UseSerialGC','-J-Dfile.encoding=UTF-8',
             '--release','8','-g:none','-proc:none','-encoding','UTF-8','-d',classes,*java],temp)
         files={p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob('*.class')}
-        assert 'dev/qcl2/zh/Bridge.class' in files
         assert all(n.startswith('dev/qcl2/zh/')and v[:8]==b'\xca\xfe\xba\xbe\0\0\0\x34'for n,v in files.items())
-        for name in ('book.tsv','glyphs.qf'):
-            files['dev/qcl2/zh/'+name]=(HERE/'data'/name).read_bytes()
-        files['META-INF/MANIFEST.MF']=b'Manifest-Version: 1.0\r\nImplementation-Title: QCL 2 Chinese text bridge\r\nImplementation-Version: 1\r\n\r\n'
-        pack(temp/'bridge.jar',files)
-        write_or_check(OUT/'bridge.jar',(temp/'bridge.jar').read_bytes(),check)
+        groups={name:{} for name in selected}
+        for name,data in files.items():
+            groups[OWNER[name[len('dev/qcl2/zh/'):].split('$')[0].split('.')[0]]][name]=data
+        assert all('dev/qcl2/zh/'+cls+'.class' in groups[OWNER[cls]] for cls in needed)
+        if 'text' in selected:
+            for name in ('book.tsv','glyphs.qf'):
+                groups['text']['dev/qcl2/zh/'+name]=(HERE/'data'/name).read_bytes()
+        for name,path in JARS.items():
+            if name not in selected: continue
+            packed=dict(groups[name])
+            packed['META-INF/MANIFEST.MF']=b'Manifest-Version: 1.0\r\nImplementation-Title: QCL 2 '+name.encode()+b' bridge\r\nImplementation-Version: 1\r\n\r\n'
+            pack(temp/path,packed)
+            write_or_check(OUT/path,(temp/path).read_bytes(),check)
     lines=['package com.qcl.launcher.localization;','','// Derived from the built-in assets by tools/qcl2zh/build.py.',
         'final class Payload {','    private Payload() {}','    static String sha(String name) {','        switch(name) {']
     for path in entries:

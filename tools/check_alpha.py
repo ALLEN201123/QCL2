@@ -22,23 +22,29 @@ def executable(name):
 
 def classic(gson):
     tests=HERE/'qcl2zh/test'
-    bridge=HERE.parent/'QCL/src/main/assets/qcl2zh/bridge.jar'
-    sources=[JAVA/'localization'/(name+'.java') for name in ('LegacyFont','Catalog','LevelCheck','WorldStore')]
+    jars=[HERE.parent/'QCL/src/main/assets/qcl2zh'/name for name in
+          ('bridge-text.jar','bridge-saves.jar','bridge-audio.jar','bridge-motion.jar')]
+    sources=[JAVA/'localization'/(name+'.java') for name in ('LegacyFont','Catalog','LevelCheck','WorldStore','AgentFiles','Payload')]
+    sources.append(JAVA/'launcher/setting/RuntimeProbe.java')
     with tempfile.TemporaryDirectory(prefix='q2-') as folder:
         root=Path(folder)
-        cp=os.pathsep.join([str(root),str(gson.resolve()),str(bridge)])
+        cp=os.pathsep.join([str(root),str(gson.resolve()),*(str(jar) for jar in jars)])
         subprocess.run([executable('javac'),'-J-Xmx144m','-encoding','UTF-8','-proc:none','--release','8',
-                        '-cp',cp,'-d',root,*sources,tests/'GL11.java',tests/'ClassicSmoke.java',tests/'HumanMotionTest.java'],check=True)
+                        '-cp',cp,'-d',root,*sources,tests/'GL11.java',tests/'ClassicSmoke.java',tests/'HumanMotionTest.java',
+                        tests/'DomainRoutes.java'],check=True)
         subprocess.run([executable('java'),'-Xmx112m','-ea','-Dfile.encoding=UTF-8','-cp',cp,
-                        'com.qcl.launcher.localization.ClassicSmoke',root,tests/'clients.tsv',bridge],check=True)
+                        'com.qcl.launcher.localization.ClassicSmoke',root,tests/'clients.tsv',jars[0]],check=True)
         subprocess.run([executable('java'),'-Xmx48m','-ea','-cp',cp,
                         'dev.qcl2.zh.HumanMotionTest'],check=True)
+        # The agent requires an ASCII directory without spaces; set TMPDIR/TEMP if needed.
+        subprocess.run([executable('java'),'-Xmx64m','-ea','-Dfile.encoding=UTF-8','-cp',cp,
+                        'com.qcl.launcher.localization.DomainRoutes',root,jars[0].parent],check=True)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--gson',type=Path,help='Path to the local Gson 2.10.1 jar (or use the existing Gradle cache)')
     p.add_argument('apk',nargs='*',type=Path,help='Optionally check exact 1.7.6 native and control payloads')
-    p.add_argument('--classic-only',action='store_true',help='Run just the legacy text / picker smoke test')
+    p.add_argument('--classic-only',action='store_true',help='Test legacy text, save selection, motion and independent bridge loading')
     args=p.parse_args()
     gson=args.gson
     if not gson:

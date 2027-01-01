@@ -4,11 +4,11 @@
 
 | 项 | 值 |
 | --- | --- |
-| 应用名 / 版本 | QCL 2 / Alpha 1.0.5（versionCode 6） |
+| 应用名 / 版本 | QCL 2 / Alpha 1.0.6（versionCode 7） |
 | Android 安装包名 | `com.qcl.launcher.v2` |
 | Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
 | 最低 / 目标 API | arm（armeabi-v7a）和 x86 独立包 24 / 34；arm64、x86_64、all 为 26 / 34 |
-| 1.0.5 发布源码 | [7d72f2d0c8f5](https://github.com/ALLEN201123/QCL2/tree/qcl2-alpha-1.0.5) · [源码 ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-source.zip) · [SHA-256](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/SHA256SUMS.txt) |
+| 上一版 1.0.5 源码 | [7d72f2d0c8f5](https://github.com/ALLEN201123/QCL2/tree/qcl2-alpha-1.0.5) · [源码 ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-source.zip) · [SHA-256](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/SHA256SUMS.txt) |
 | 初始源码基线 | `0582c674432d29cb70467cdec49b5ab2cdc05cef` |
 | 输入与渲染基线 | QCL 1.7.6 · `6f9dbdc4ad808afae0e7b3fc9d396cb54af776d1` |
 | CE 资料 | `f02b4350cbb2e5c6df4295f07e2a61ae1140dc9a` 的本地索引和可读取对象，非完整检出 |
@@ -39,7 +39,7 @@ Python 3.9+、JDK 17。`check_alpha.py` 优先使用 Gradle 缓存中本项目�
 python -B -X utf8 tools/verify_input.py
 python -B -X utf8 tools/renderer/verify_gl4es.py
 python -B -X utf8 tools/check_alpha.py
-python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.5-arm.apk
+python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.6-arm.apk
 ```
 
 - `verify_input.py` 核对输入与渲染锁中的 530 个文件以及 5 个仅作路径或品牌调整的适配文件。提供 APK 时还核对相应 ABI 的原生库、Java、LWJGL、触控资源与注入组件。锁文件为 `tools/input-1.7.6.json`。
@@ -49,7 +49,7 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.5-arm.apk
 ## 旧版文字与手动选档
 
 - [玩家指南](中文补丁与手动选档.md) 与 [JVMTI 入口和编译方式](../../tools/qcl2zh/README.md)。四个 ABI 的桥和 Java 8 资源已随源码提供，Gradle 不会另行下载或修改旧游戏包。
-- `python -B -X utf8 tools/check_alpha.py --classic-only` 运行 600 个断言，检查 174 个配置、选档边界、中文字形和合成存档。完整的 `check_alpha.py` 同样包含此组。
+- `python -B -X utf8 tools/check_alpha.py --classic-only` 检查 174 个文字配置、25 个 Classic 和 19 个 Indev 的合成存档，包含 830 项断言、人类动作计时和 756 组组件加载测试。路径测试要求临时目录使用不含空格的 ASCII 路径；必要时将 `TEMP`（或 `TMPDIR`）指向这样的空目录。
 - 复核内置组件：`python -B -X utf8 tools/qcl2zh/build.py --check`。需先设置 JAVA_HOME 和 ANDROID_NDK_HOME，或显式传入 --java 及 --ndk。该步骤只在临时目录重建并比对，不会重写现有组件。
 - 真实客户端样本不随项目分发。离线跨进程回归从原版暂停菜单的按钮回调进入选档页，使用原版选档绘制入口和地图读写器，桌面 JVM 与 Android 14 Robolectric 面板通信；显示切换和进度绘制由测试桩接收。不能据此宣称手机 GPU 或整场游戏已经实测。
 
@@ -59,7 +59,7 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.5-arm.apk
 - 源码不包含维护者的客户端 ID。只有受信任的构建进程才从环境变量 `QCL2_OAUTH_CLIENT_ID` 读取本项目的公开客户端 ID，Gradle 将其写入 `string/oauth_api_key`。请勿在源码、命令行或日志中写出实际值，不给外部 PR 传入发布变量。缺少此变量的 Alpha 保留开发者测试入口；分支项目请注册并申请自己的 ID。
 - 分发 APK 即意味着其中的[公开标识符](https://www.rfc-editor.org/rfc/rfc6749#section-2.2)可被读取。构建注入不等于加密。设备码、令牌、账户密码和客户端密钥均不得写入源码、构建日志或安装包。发布前核对签名和应用 ID 的匹配结果，不打印其值。
 - 获得客户端 ID、通过格式校验、模拟登录和验证玩家拥有游戏是不同的事。准备发布时，应对每个启动及联网入口分别测试无账号、无许可、会话失效、拒绝授权、账户切换和验证服务不可用，确保这些情况不能降级为未验证的游戏访问。
-- [二代版本清单](../releases/qcl2_version.json)记录各通道最新版的版本号、说明及每个架构的字节数和 SHA-256。`tools/qcl2_version.example.json` 是与此源码版本对应的测试快照。[Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) 的五个签名包均已公开。手机以 main 上的清单为准；测试快照和 GitHub 发布页不能代替线上清单。
+- [二代版本清单](../releases/qcl2_version.json)是手机检查更新的依据。`tools/qcl2_version.example.json` 只用于核对本次五种架构的安装包。发布源码或更新快照都不会修改线上的更新清单。
 - 图标是独立的矢量暂定稿，见 `qcl2-preview.svg`。更换正式标识时须同步普通、自适应和单色图层，不要改动游戏触控实现。
 
 ## 界面回归
@@ -80,5 +80,12 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.5-arm.apk
 
 - `tools/input-1.7.6.json` 不变。`tools/verify_input.py` 单独核对 MKManager、TouchCharInput 和 x86 解包工具的原始与新摘要。`tools/verify_runtime.py` 检查 ELF 结构、架构和可执行入口。切勿将 7/8 故障改为直接通过校验。
 - 32 位 ARM 和 x86 共用 `src/x86Nougat/res`。自带的两份 ISRG 证书只补给两个归档主机，子域名不继承。Android 8+ 使用原有系统策略。7.x 不依赖 `View.OnCapturedPointerListener`，不会得到无限相对移动。
-- 文字、存档、声音及人类动作补丁与 1.0.4 逐字节相同。字库和词典仍内置于 `bridge.jar`。用 JDK 17、Gson 2.10.1 运行 `python -B -X utf8 tools/check_alpha.py --classic-only`。
+- 在 1.0.5 中这四项功能共用一个 Java 桥。复核旧包请使用该版本的源码和原校验表。
 - 在已备份的测试机上从 1.0.3 或 1.0.4 更新：确认 Java 8 准备完成、能连续两次进入首页、账户列表正常显示。先用不含个人数据的设备验证，模拟器和离线测试不能代替物理 GPU、鼠标及游戏测试。
+
+## Alpha 1.0.6：独立加载及回归
+
+- 四种功能使用独立的 Java 8 包：`bridge-text.jar`、`bridge-saves.jar`、`bridge-audio.jar` 和 `bridge-motion.jar`。文字包仍含词典和字模。只开选档或仅声音包校验失败时，不能让声音成为选档的前置条件。
+- `AgentFiles.prepare` 返回实际可用的组件。`DomainRoutes` 用四种 ABI 检查组合、损坏、缺失、已校验缓存及 28 个保护条件。它不启动游戏 JVM，也不替代设备测试。
+- 字节级构建使用 JDK 17、NDK 27.3.13750724，打包时用 CPython 3.12.10、zlib 1.3.1。其他压缩器可能生成内容相同但摘要不同的 JAR。不要为了通过校验而改摘要表；先比对内部条目和工具链。
+- 建议回归：用存档副本在 `c0.24_st_03` 和 `in-20100223` 只开选档，保存、退出、重启后再载入；关闭选档应恢复原行为。检查 `20100227` 未被接管。

@@ -3,30 +3,30 @@
   "packageName": "com.qcl.launcher.v2",
   "releases": [
     {
-      "versionCode": 6,
-      "versionName": "Alpha 1.0.5",
+      "versionCode": 7,
+      "versionName": "Alpha 1.0.6",
       "channel": "alpha",
-      "notes": "Android 7：修复 x86 上 Java 8 安装停在 7/8、账户列表与输入初始化崩溃。备份后覆盖安装，无需清除数据。修正远古版重复项及部分证书错误；中文补丁保持不变。\nAndroid 7: fixes x86 Java 8 setup at 7/8 and crashes in Accounts and input setup. Back up first, then update in place. Includes archive fixes. Language patch unchanged.",
+      "notes": "旧版中文、手动选档、音效和人类动作分开加载。只开选档也可存取世界；声音组件不可用不再影响选档。词典与字模仍内置。升级前请备份存档。Android 7 请选择同架构的 32 位 ARM 或 x86 包。\n\nLegacy text, saves, audio and human motion load separately. Save selection works even when both text and audio are off. Back up your worlds first. Android 7 requires 32-bit ARM or x86.",
       "artifacts": {
         "arm64": {
-          "bytes": 201794108,
-          "sha256": "5d5683b4a99483d100511ace42f9279c2bf18c725631dffae7cda2c60e543994"
+          "bytes": 201798438,
+          "sha256": "a194c867e12c8032013645c8cc0ef3ef95b6f44aa6360c19c4ddda7b115456c0"
         },
         "arm": {
-          "bytes": 193749961,
-          "sha256": "0ac37da1540daccbfae3a57230f59f4e8796bbe5fc7763970b9c84f0f65f5830"
+          "bytes": 193754291,
+          "sha256": "e22de2c9f1800e1408a72964f8ececd0c7a25951eadd3e6d6f9f8646f6dae323"
         },
         "x86_64": {
-          "bytes": 206225718,
-          "sha256": "e8d1b175175f24bccda127ac8c3c8cb68adb0c332b83c2d1434d0c18db0916b0"
+          "bytes": 206234144,
+          "sha256": "c5392b813dd372f8da251bebeca6c9388378b7b9e3fc36f1dd7a2481e5642862"
         },
         "x86": {
-          "bytes": 187498646,
-          "sha256": "1de5eb2a82888dd4bb43f91326a718e9d8dff0d265917c8e679d13dc1d6da820"
+          "bytes": 187502976,
+          "sha256": "14d147baa639de077c1b9a666908b78f6de76a79172f3530d6d8b41157b9dd31"
         },
         "universal": {
-          "bytes": 420395843,
-          "sha256": "a0d49646282ea07c81509543b388af35ccb46d5ed6e1ebbd7db1bc618b5e5b1e"
+          "bytes": 420400173,
+          "sha256": "ee93f38031934354ee76057edccce656dbbb5f7d2595060ef7b3bff55816dd7d"
         }
       }
     }

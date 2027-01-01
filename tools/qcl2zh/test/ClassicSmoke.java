@@ -1,6 +1,6 @@
 package com.qcl.launcher.localization;
 
-import dev.qcl2.zh.Bridge;
+import dev.qcl2.zh.TextBridge;
 import org.lwjgl.opengl.GL11;
 import java.io.*;
 import java.nio.file.*;
@@ -107,11 +107,11 @@ public final class ClassicSmoke {
         check(Catalog.lookup("unknown")==null);
         check(!new LegacyFont("in-20100227",1,"f","l","s").worlds());
         check(!new LegacyFont("inf-20100227-1433",1,"f","l","s").worlds());
-        check(Bridge.setup(args[2],1));
-        check(Bridge.measure("Save level..")==Bridge.measure("保存关卡…"));
-        check(Bridge.measure("Load level..")==Bridge.measure("载入关卡…"));
-        check(Bridge.measure("雪线以北")>0&&Bridge.measure("Not a menu / 572946")<0);
-        check(Bridge.paint(new ClassicSmoke(),"Load level..",0,1,-1,false));
+        check(TextBridge.setup(args[2],1));
+        check(TextBridge.measure("Save level..")==TextBridge.measure("保存关卡…"));
+        check(TextBridge.measure("Load level..")==TextBridge.measure("载入关卡…"));
+        check(TextBridge.measure("雪线以北")>0&&TextBridge.measure("Not a menu / 572946")<0);
+        check(TextBridge.paint(new ClassicSmoke(),"Load level..",0,1,-1,false));
         GL11.balanced();check(GL11.quads==5);
         library(root,last);
         System.out.println("PASS classic: "+count+" assertions, "+fonts+" text profiles, "+classic+" Classic + "+indev+" Indev; synthetic levels / GL");
