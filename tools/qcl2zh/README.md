@@ -48,7 +48,7 @@ python -B -X utf8 tools/check_alpha.py --classic-only
 python -B -X utf8 tools/qcl2zh/build.py --java "$env:JAVA_HOME" --ndk "$env:ANDROID_HOME/ndk/27.3.13750724" --check
 ```
 
-第一条还测量人类动作计时的连续性，并验证 174 个配置、44 个选档范围、20100227 分界、中文测宽和绘制、合成地图存取、重名与冲突保护。无网络、无游戏，也不假装是真机测试。第二条在临时目录编译并逐字节核对四架构库、Java 8 桥及 `Payload.java`。字节复核要求与打包时相同的工具链及压缩实现。要有意更新内置资源，先另存工程副本，在副本中去掉 `--check` 重建，再运行两条检查并重新构建 APK。测试类不打入 APK 或 bridge.jar。
+第一条还测量人类动作计时的连续性，并验证 174 个配置、44 个选档范围、20100227 分界、中文测宽和绘制、合成地图存取、重名与冲突保护。无网络、无游戏，也不假装是真机测试。第二条在临时目录编译并逐字节核对四架构库、Java 8 桥及 `Payload.java`。字节复核要求与打包时相同的工具链及压缩实现。要有意更新内置资源，先另存工程副本，在副本中去掉 `--check` 重建，再运行两条检查并重新构建 APK。测试类不打入 APK 或任何桥接 JAR。
 
 ### 分项构建
 
@@ -58,7 +58,7 @@ python -B -X utf8 tools/qcl2zh/build.py --java "$env:JAVA_HOME" --ndk "$env:ANDR
 python -B -X utf8 tools/qcl2zh/build.py --java "$env:JAVA_HOME" --text --check
 ```
 
-- `--text`、`--saves`、`--audio` 共用同一份 Java 8 `bridge.jar`，任一选项都会重建整个桥接包，不是只编译单个类。词典 `book.tsv` 和字模 `glyphs.qf` 仍随桥内置，不用另装。
+- `--text`、`--saves`、`--audio`、`--motion` 各重建自己的 Java 8 桥接包（四包互不共享），只重打改动域，不重建其余三包。词典 `book.tsv` 和字模 `glyphs.qf` 仍随文字桥内置，不用另装。
 - `--native` 只构建四种 ABI 的注入库，需要 JDK 和 NDK。可与 Java 选项组合；`--host` 只适用于含本机库的 Windows 构建。
 - 不指定分项等同于 `--all`。分项构建会先核对未选中的成品，再生成完整的 `Payload.java` 摘要表。未选中的文件缺失或不匹配时，请先还原对应文件，或从确认过的源码执行完整构建。带 `--check` 时只核对内置成品，不覆盖它们。
 

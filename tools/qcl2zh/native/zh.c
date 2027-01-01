@@ -9,11 +9,11 @@
 #include <jvmti.h>
 #include <stddef.h>
 
-static char target[192], jar[1024], menu[192], save[192], directory[1024];
+static char target[192], jarText[1024], jarSaves[1024], jarAudio[1024], jarMotion[1024], menu[192], save[192], directory[1024];
 static int mode;
 static int humanOnly;
 static jmethodID humanCtor, onSpawn;
-static jclass bridge;
+static jclass bridgeText, bridgeSaves, bridgeAudio, bridgeMotion;
 static jmethodID measure, resolve, paint, widthEntry, drawEntry;
 static jclass pinned, menuClass;
 static jmethodID listEntry, frameEntry, saveFrame, frame;
@@ -57,18 +57,28 @@ static const char *pathpart(const char *p,char *out) {
 static int failed(JNIEnv *env);
 static void drop(jvmtiEnv *ti,void *v);
 #include "audio.h"
+static int jarok(const char *p) {
+    size_t n=0;
+    if (same(p,"-")) return 1;
+    while (p[n]) ++n;
+    return n>=5 && same(p+n-4,".jar");
+}
 static int parse(const char *s) {
     if (!s || s[0]<'0' || s[0]>'8' || s[1]!=',') return 0;
     mode=s[0]-'0';
     s=namepart(s+2,target);
     if (!s) return 0;
-    s=pathpart(s,jar);
-    if (!s) return 0;
-    size_t n=0;
-    while(jar[n]) ++n;
-    if (n<5 || !same(jar+n-4,".jar"))return 0;
+    s=pathpart(s,jarText);
+    if (!s || !*s || !jarok(jarText)) return 0;
+    s=pathpart(s+1,jarSaves);
+    if (!s || !*s || !jarok(jarSaves)) return 0;
+    s=pathpart(s+1,jarAudio);
+    if (!s || !*s || !jarok(jarAudio)) return 0;
+    s=pathpart(s+1,jarMotion);
+    if (!s || !jarok(jarMotion)) return 0;
     if (mode==8 && same(s,",human1") &&
         same(target,"Lcom/mojang/minecraft/character/Zombie;")) {
+        if (same(jarMotion,"-")) return 0;
         humanOnly=1;
         return 1;
     }
@@ -96,12 +106,12 @@ static void drop(jvmtiEnv *ti,void *v) {
     if (v) (*ti)->Deallocate(ti,(unsigned char *)v);
 }
 static void JNICALL entry(jvmtiEnv *ti,JNIEnv *env,jthread thread,jmethodID fn,jlocation loc) {
-    if (!bridge || (*env)->ExceptionCheck(env)) return;
+    if ((!bridgeText && !bridgeSaves && !bridgeAudio && !bridgeMotion) || (*env)->ExceptionCheck(env)) return;
     if (humanOnly) {
         // A single callback per new entity. Never suppress the constructor or trap a frame.
         jobject instance=NULL;
         if (fn==humanCtor && loc==58 && !(*ti)->GetLocalObject(ti,thread,0,0,&instance) && instance) {
-            (*env)->CallStaticVoidMethod(env,bridge,onSpawn,instance);
+            (*env)->CallStaticVoidMethod(env,bridgeMotion,onSpawn,instance);
             failed(env);
             (*env)->DeleteLocalRef(env,instance);
         }
@@ -121,18 +131,18 @@ static void JNICALL entry(jvmtiEnv *ti,JNIEnv *env,jthread thread,jmethodID fn,j
     jint handled=-1;
     if (fn==resourceEntry) {
         if ((*ti)->GetLocalObject(ti,thread,0,0,&self) || !self) goto cleanup;
-        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridge,registerAudio,self,(jint)audioId);
+        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridgeAudio,registerAudio,self,(jint)audioId);
         if (!failed(env) && ok) handled=0;
         goto cleanup;
     }
     if (fn==pauseEntry) {
         if (!pause24 || (*ti)->GetLocalObject(ti,thread,0,0,&self) || !self) goto cleanup;
         if (!menuClass || !saveSeen) {
-            (*env)->CallStaticVoidMethod(env,bridge,pause24,self,JNI_FALSE);
+            (*env)->CallStaticVoidMethod(env,bridgeSaves,pause24,self,JNI_FALSE);
             if (failed(env)) goto cleanup;
         }
         if (menuClass && listEntry && frameEntry && saveSeen) {
-            (*env)->CallStaticVoidMethod(env,bridge,pause24,self,JNI_TRUE);
+            (*env)->CallStaticVoidMethod(env,bridgeSaves,pause24,self,JNI_TRUE);
             failed(env);
         }
         // The original pause initializer returns normally; never suppress a click or rendering here.
@@ -140,18 +150,18 @@ static void JNICALL entry(jvmtiEnv *ti,JNIEnv *env,jthread thread,jmethodID fn,j
     }
     if (fn==frameEntry || fn==saveFrame) {
         if ((*ti)->GetLocalObject(ti,thread,0,0,&self) || !self) goto cleanup;
-        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridge,frame,self);
+        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridgeSaves,frame,self);
         if (!failed(env) && ok) handled=0;
         goto cleanup;
     }
     if ((*ti)->GetLocalObject(ti,thread,0,1,&text) || !text) goto cleanup;
     if (fn==widthEntry) {
-        jint value=(*env)->CallStaticIntMethod(env,bridge,measure,text);
+        jint value=(*env)->CallStaticIntMethod(env,bridgeText,measure,text);
         if (!failed(env) && value>=0) handled=value;
     } else {
         // Ordinary HUD counters and debug rows need no drawing arguments. On HotSpot
         // accessing each local from a breakpoint can require an additional VM operation.
-        translated=(*env)->CallStaticObjectMethod(env,bridge,resolve,text);
+        translated=(*env)->CallStaticObjectMethod(env,bridgeText,resolve,text);
         if (failed(env) || !translated) goto cleanup;
         jint x=0,y=0,color=0,shade=0;
         if ((*ti)->GetLocalObject(ti,thread,0,0,&self) || !self ||
@@ -159,7 +169,7 @@ static void JNICALL entry(jvmtiEnv *ti,JNIEnv *env,jthread thread,jmethodID fn,j
             (*ti)->GetLocalInt(ti,thread,0,3,&y) ||
             (*ti)->GetLocalInt(ti,thread,0,4,&color) ||
             (*ti)->GetLocalInt(ti,thread,0,5,&shade)) goto cleanup;
-        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridge,paint,self,translated,x,y,color,shade!=0);
+        jboolean ok=(*env)->CallStaticBooleanMethod(env,bridgeText,paint,self,translated,x,y,color,shade!=0);
         if (!failed(env) && ok) handled=0;
     }
 cleanup:
@@ -300,36 +310,58 @@ static void JNICALL start(jvmtiEnv *ti, JNIEnv *env,jthread thread) {
         if (failed(env) || !helper) return;
         onSpawn=(*env)->GetStaticMethodID(env,helper,"spawned","(Ljava/lang/Object;)V");
         if (failed(env) || !onSpawn) return;
-        bridge=(jclass)(*env)->NewGlobalRef(env,helper);
-        if (failed(env) || !bridge) return;
+        bridgeMotion=(jclass)(*env)->NewGlobalRef(env,helper);
+        if (failed(env) || !bridgeMotion) return;
         if ((*ti)->SetEventNotificationMode(ti,JVMTI_ENABLE,JVMTI_EVENT_BREAKPOINT,NULL)) return;
         (*ti)->SetEventNotificationMode(ti,JVMTI_ENABLE,JVMTI_EVENT_CLASS_PREPARE,NULL);
         return;
     }
-    jclass type=(*env)->FindClass(env,"dev/qcl2/zh/Bridge");
-    if (failed(env) || !type) return;
-    jmethodID setup=(*env)->GetStaticMethodID(env,type,"setup","(Ljava/lang/String;I)Z");
-    if (failed(env) || !setup) return;
-    measure=(*env)->GetStaticMethodID(env,type,"measure","(Ljava/lang/String;)I");
-    if (failed(env) || !measure) return;
-    resolve=(*env)->GetStaticMethodID(env,type,"resolve","(Ljava/lang/String;)Ljava/lang/String;");
-    if (failed(env) || !resolve) return;
-    paint=(*env)->GetStaticMethodID(env,type,"paintResolved","(Ljava/lang/Object;Ljava/lang/String;IIIZ)Z");
-    if (failed(env) || !paint) return;
-    jstring path=(*env)->NewStringUTF(env,jar);
-    if (failed(env) || !path) return;
-    if (mode<8) {
-        jboolean ok=(*env)->CallStaticBooleanMethod(env,type,setup,path,mode);
-        textEnabled=!failed(env) && ok;
+    jclass type=NULL;
+    if (!same(jarText,"-")) {
+        type=(*env)->FindClass(env,"dev/qcl2/zh/TextBridge");
+        if (failed(env)) type=NULL;
     }
-    menuEnabled=menu[0] && startMenu(env,type);
-    if (audioId) {
-        registerAudio=(*env)->GetStaticMethodID(env,type,"resources","(Ljava/lang/Object;I)Z");
-        if (failed(env) || !registerAudio) audioId=0;
+    if (type && mode<8) {
+        jmethodID setup=(*env)->GetStaticMethodID(env,type,"setup","(Ljava/lang/String;I)Z");
+        measure=(*env)->GetStaticMethodID(env,type,"measure","(Ljava/lang/String;)I");
+        if (!failed(env) && measure) resolve=(*env)->GetStaticMethodID(env,type,"resolve","(Ljava/lang/String;)Ljava/lang/String;");
+        if (!failed(env) && resolve) paint=(*env)->GetStaticMethodID(env,type,"paintResolved","(Ljava/lang/Object;Ljava/lang/String;IIIZ)Z");
+        jstring path=(*env)->NewStringUTF(env,jarText);
+        if (!failed(env) && setup && measure && resolve && paint && path) {
+            jboolean ok=(*env)->CallStaticBooleanMethod(env,type,setup,path,mode);
+            textEnabled=!failed(env) && ok;
+        } else failed(env);
+        if (!textEnabled) measure=resolve=paint=NULL;
     }
+    jclass saves=NULL;
+    if (menu[0] && !same(jarSaves,"-")) {
+        saves=(*env)->FindClass(env,"dev/qcl2/zh/SavesBridge");
+        if (failed(env)) saves=NULL;
+    }
+    menuEnabled=saves && startMenu(env,saves);
+    jclass voice=NULL;
+    if (audioId && !same(jarAudio,"-")) {
+        voice=(*env)->FindClass(env,"dev/qcl2/zh/AudioBridge");
+        if (failed(env)) voice=NULL;
+        if (voice) {
+            registerAudio=(*env)->GetStaticMethodID(env,voice,"resources","(Ljava/lang/Object;I)Z");
+            if (failed(env) || !registerAudio) voice=NULL;
+        }
+        if (!voice) audioId=0;
+    } else audioId=0;
     if (!textEnabled && !menuEnabled && !audioId) return;
-    bridge=(jclass)(*env)->NewGlobalRef(env,type);
-    if (failed(env) || !bridge) return;
+    if (textEnabled) {
+        bridgeText=(jclass)(*env)->NewGlobalRef(env,type);
+        if (failed(env) || !bridgeText) return;
+    }
+    if (menuEnabled) {
+        bridgeSaves=(jclass)(*env)->NewGlobalRef(env,saves);
+        if (failed(env) || !bridgeSaves) return;
+    }
+    if (audioId) {
+        bridgeAudio=(jclass)(*env)->NewGlobalRef(env,voice);
+        if (failed(env) || !bridgeAudio) return;
+    }
     if ((*ti)->SetEventNotificationMode(ti,JVMTI_ENABLE,JVMTI_EVENT_BREAKPOINT,NULL)) return;
     (*ti)->SetEventNotificationMode(ti,JVMTI_ENABLE,JVMTI_EVENT_CLASS_PREPARE,NULL);
 }
@@ -343,7 +375,10 @@ JNIEXPORT jint JNICALL Agent_OnLoad(JavaVM *vm,char *options,void *reserved) {
     caps.can_force_early_return=!humanOnly;
     if ((*ti)->AddCapabilities(ti,&caps)) return JNI_OK;
     if ((*ti)->CreateRawMonitor(ti,"qcl2.zh",&lock)) return JNI_OK;
-    if ((*ti)->AddToBootstrapClassLoaderSearch(ti,jar)) return JNI_OK;
+    if (!same(jarText,"-") && (*ti)->AddToBootstrapClassLoaderSearch(ti,jarText)) return JNI_OK;
+    if (!same(jarSaves,"-") && (*ti)->AddToBootstrapClassLoaderSearch(ti,jarSaves)) return JNI_OK;
+    if (!same(jarAudio,"-") && (*ti)->AddToBootstrapClassLoaderSearch(ti,jarAudio)) return JNI_OK;
+    if (!same(jarMotion,"-") && (*ti)->AddToBootstrapClassLoaderSearch(ti,jarMotion)) return JNI_OK;
     callbacks.VMInit=&start;callbacks.ClassPrepare=&ready;callbacks.Breakpoint=&entry;
     if ((*ti)->SetEventCallbacks(ti,&callbacks,sizeof(callbacks))) return JNI_OK;
     (*ti)->SetEventNotificationMode(ti,JVMTI_ENABLE,JVMTI_EVENT_VM_INIT,NULL);

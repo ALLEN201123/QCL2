@@ -22,15 +22,16 @@ def executable(name):
 
 def classic(gson):
     tests=HERE/'qcl2zh/test'
-    bridge=HERE.parent/'QCL/src/main/assets/qcl2zh/bridge.jar'
+    jars=[HERE.parent/'QCL/src/main/assets/qcl2zh'/name for name in
+          ('bridge-text.jar','bridge-saves.jar','bridge-audio.jar','bridge-motion.jar')]
     sources=[JAVA/'localization'/(name+'.java') for name in ('LegacyFont','Catalog','LevelCheck','WorldStore')]
     with tempfile.TemporaryDirectory(prefix='q2-') as folder:
         root=Path(folder)
-        cp=os.pathsep.join([str(root),str(gson.resolve()),str(bridge)])
+        cp=os.pathsep.join([str(root),str(gson.resolve()),*(str(jar) for jar in jars)])
         subprocess.run([executable('javac'),'-J-Xmx144m','-encoding','UTF-8','-proc:none','--release','8',
                         '-cp',cp,'-d',root,*sources,tests/'GL11.java',tests/'ClassicSmoke.java',tests/'HumanMotionTest.java'],check=True)
         subprocess.run([executable('java'),'-Xmx112m','-ea','-Dfile.encoding=UTF-8','-cp',cp,
-                        'com.qcl.launcher.localization.ClassicSmoke',root,tests/'clients.tsv',bridge],check=True)
+                        'com.qcl.launcher.localization.ClassicSmoke',root,tests/'clients.tsv',jars[0]],check=True)
         subprocess.run([executable('java'),'-Xmx48m','-ea','-cp',cp,
                         'dev.qcl2.zh.HumanMotionTest'],check=True)
 

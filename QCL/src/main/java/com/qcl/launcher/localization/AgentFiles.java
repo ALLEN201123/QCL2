@@ -88,6 +88,9 @@ final class AgentFiles {
     static synchronized String option(File root,Assets assets,String arch,LegacyFont info,int style,File session)throws IOException{
         return option(root,assets,arch,info,style,session,false);
     }
+    private static File tryInstall(File root,Assets assets,String key){
+        try{return install(root,assets,key);}catch(IOException unavailable){return null;}
+    }
     static synchronized String option(File root,Assets assets,String arch,LegacyFont info,int style,File session,boolean audio)throws IOException{
         boolean motion=info==LegacyFont.RD_HUMAN;
         if(style<0||style>2||info==null||(!motion&&info.mode<0)||info.mode>3||
@@ -98,12 +101,20 @@ final class AgentFiles {
         argument(root);
         File lib=install(root,assets,abi(arch)+"/libqcl2zh.so");
         if(!machine(lib).equals(arch))throw new IOException("Language component ABI");
-        File bridge=install(root,assets,"bridge.jar");
         int mode=(motion||style==2)?8:info.mode+4*style;
-        String opt="-agentpath:"+argument(lib)+"="+mode+","+info.font+","+argument(bridge);
+        File text=mode<8?tryInstall(root,assets,"bridge-text.jar"):null;
+        File saves=!motion&&session!=null?tryInstall(root,assets,"bridge-saves.jar"):null;
+        File voice=!motion&&audio?tryInstall(root,assets,"bridge-audio.jar"):null;
+        File mover=motion?tryInstall(root,assets,"bridge-motion.jar"):null;
+        if(motion&&mover==null)return "";
+        if(!motion&&mode>=8&&voice==null)return "";
+        if(!motion&&mode<8&&text==null&&saves==null&&voice==null)return "";
+        String opt="-agentpath:"+argument(lib)+"="+mode+","+info.font+","
+                +(text==null?"-":argument(text))+","+(saves==null?"-":argument(saves))+","
+                +(voice==null?"-":argument(voice))+","+(mover==null?"-":argument(mover));
         if(motion)return opt+",human1";
-        if(audio)opt+=",audio"+info.audioPlan;
-        if(session!=null){
+        if(audio&&voice!=null)opt+=",audio"+info.audioPlan;
+        if(session!=null&&saves!=null){
             if(!session.isDirectory()||Files.isSymbolicLink(session.toPath())||
                 !session.getCanonicalFile().toPath().startsWith(root.getCanonicalFile().toPath()))throw new IOException("Private session");
             opt+=","+info.load+","+info.save+",";
