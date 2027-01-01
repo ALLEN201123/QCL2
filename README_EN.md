@@ -10,7 +10,23 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 >
 > [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
-## Alpha 1.0.5 · Local candidate · `versionCode 6`
+## [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · Pre-release · `versionCode 6`
+
+**Android 7 requires a 32-bit ARM or x86 build, not Universal.** Most phones running Android 8 or later use ARM64. Back up your worlds, then update in place using the same architecture and signing certificate.
+
+| Device | APK | Android |
+| :-- | :-- | :-- |
+| Most Android phones | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-arm64.apk) | 8.0+ |
+| 32-bit ARM phones | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-arm.apk) | 7.0+ |
+| 32-bit Intel devices or emulators | [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-x86.apk) | 7.0+ |
+| 64-bit Intel devices or emulators | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-x86_64.apk) | 8.0+ |
+| Unsure of architecture | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-universal.apk) | 8.0+ |
+
+[Source ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-source.zip) · [SHA-256 checksums](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/SHA256SUMS.txt) · [Installation notes and certificate](RELEASE_NOTES.md) · [Report a bug](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md)
+
+Already using QCL 2? Open **Tools → Check for updates**. If no update appears, download the matching APK above. Android asks for confirmation before installation.
+
+### What changed
 
 **Java 8 stuck at 7/8 on x86?** Back up your worlds, then install the identically signed 1.0.5 x86 APK over your existing copy. Tap Retry or Install components if prompted. There is no need to wipe data or uninstall.
 
@@ -18,33 +34,21 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 - Early versions: four verified byte-identical PC/RD pairs now share a listing, searchable by either name. Two archive hosts get additional certificate-chain support on Nougat only.
 - The Chinese patch, its bundled font, save picker and audio hooks are unchanged from 1.0.4. You do not need to install any external language files.
 
-### The download links below are for the published 1.0.4, not 1.0.5
+On x86 emulators, an Android 7.0 upgrade from 1.0.4 and a fresh Android 7.1.1 install both reached the home screen. Each passed a cold start and three account-screen cycles.
 
-## Choose an APK
+### Sign-in and licensing
 
-Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devices. These two standalone APKs require Android 7.0 (API 24) or later and use Holy GL4ES on Nougat. **arm64, x86_64 and universal** still require Android 8.0 (API 26). Game compatibility also depends on the JVM, memory and GPU.
-
-**Manual update:** Back up your saves, then use the links below. The in-app feed has not switched to 1.0.4. On-device GPU performance and audio still need testing.
-
-**Microsoft sign-in:** The maintainer reports that the QCL 2 App ID was added to the Minecraft API allowlist. This is not a product endorsement. The maintainer’s 1.0.5 test APKs receive the public identifier at build time; the source tree omits its value. Live sign-in is unverified. An offline launch path still does not verify ownership. **A local account is not a game license.**
+**Microsoft sign-in:** The maintainer reports that the QCL 2 App ID was added to the Minecraft API allowlist. This is not a product endorsement. The signed APKs above are already configured. Players do not need to enter a client ID. Its value is not in the source tree. Live sign-in is unverified. An offline launch path still does not verify ownership. **A local account is not a game license.**
 
 The APK does not include the game client or grant a license. Playing requires a valid Java Edition entitlement, authentication and ownership verification. Obtain game files only from authorized sources. See [account details](docs/qcl2/ACCOUNT_ACCESS.md), the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and [Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).
 
-**[All releases, including previews](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
+### Versions and installation
+
+**[All releases, including previews](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
 
 These builds are marked **Pre-release**, not stable. If a stable-only view looks empty, open the release list above.
 
-**Android 7:** Choose the matching standalone 32-bit APK. Do not choose Universal.
-
-| Device | APK | Android |
-| :-- | :-- | :-- |
-| Most Android phones | [ARM64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-arm64.apk) | 8.0+ |
-| 32-bit ARM phones | [ARMv7](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-arm.apk) | 7.0+ |
-| 32-bit Intel devices or emulators | [x86](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-x86.apk) | 7.0+ |
-| 64-bit Intel devices or emulators | [x86_64](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-x86_64.apk) | 8.0+ |
-| Unsure of architecture | [Universal](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-universal.apk) | 8.0+ |
-
-[Source ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/QCL2-Alpha-1.0.4-source.zip) · [SHA-256 checksums](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.4/SHA256SUMS.txt) · [Installation notes and certificate](RELEASE_NOTES.md) · [Report a bug](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md)
+Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devices. These two standalone APKs require Android 7.0 (API 24) or later and use Holy GL4ES on Nougat. **arm64, x86_64 and universal** still require Android 8.0 (API 26). Game compatibility also depends on the JVM, memory and GPU.
 
 **Back up your worlds first.** Local debug builds use a different signature. Do not delete your only copy to install this preview. Uninstalling removes app-specific storage and the private Classic save registry. A `.mine` file alone cannot restore that registry.
 

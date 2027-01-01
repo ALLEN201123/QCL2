@@ -8,7 +8,8 @@
 | Android 安装包名 | `com.qcl.launcher.v2` |
 | Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
 | 最低 / 目标 API | arm（armeabi-v7a）和 x86 独立包 24 / 34；arm64、x86_64、all 为 26 / 34 |
-| 源码基线 | `0582c674432d29cb70467cdec49b5ab2cdc05cef` |
+| 1.0.5 发布源码 | [7d72f2d0c8f5](https://github.com/ALLEN201123/QCL2/tree/qcl2-alpha-1.0.5) · [源码 ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-source.zip) · [SHA-256](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/SHA256SUMS.txt) |
+| 初始源码基线 | `0582c674432d29cb70467cdec49b5ab2cdc05cef` |
 | 输入与渲染基线 | QCL 1.7.6 · `6f9dbdc4ad808afae0e7b3fc9d396cb54af776d1` |
 | CE 资料 | `f02b4350cbb2e5c6df4295f07e2a61ae1140dc9a` 的本地索引和可读取对象，非完整检出 |
 
@@ -26,7 +27,7 @@ JDK 17、Gradle 7.5.1（项目 wrapper，固定 SHA-256）、Android SDK Platfor
 
 在 Linux 使用 `sh ./gradlew --no-daemon -Darch=arm64 :QCL:assembleRelease`。架构参数可选 `arm64`、`arm`、`x86_64`、`x86`、`all`；最后一个产物标为 `universal`。APK 在 `QCL/build_alt/outputs/apk/release/`。运行库已在源码内；首次构建仍可能需要下载 Gradle 依赖。未提供签名材料时，本地 Alpha 构建默认使用开发机的调试证书，与公开 APK 不同。`-Pqcl2Unsigned=true` 输出未签名包，供独立签名流程使用。正式包请按[发布检查表](../releases/README.md)复核。
 
-**候选构建。** 本轮 APK 在独立工作目录中从本版源码构建，输入和渲染基线为 QCL 1.7.6 正式包，另有下列三项摘要覆盖。已编译的原生库逐文件核对后再打包，Gradle 输出未签名包，最后由二代专用密钥签名。普通 NDK 重建的 GNU Build ID 可能不同，开发机也没有公开版的私钥，因此不能直接比较整包哈希来判断重建结果。
+**公开测试版构建。** 本次发布的 APK 在独立工作目录中从本版源码构建，输入和渲染基线为 QCL 1.7.6 正式包，另有下列三项摘要覆盖。已编译的原生库逐文件核对后再打包，Gradle 输出未签名包，最后由二代专用密钥签名。普通 NDK 重建的 GNU Build ID 可能不同，开发机也没有公开版的私钥，因此不能直接比较整包哈希来判断重建结果。
 
 32 位独立包使用 AGP 7.4.2，其他包沿用 AGP 7.2.2，均使用 Kotlin 1.8.22。旧版 lint 在处理新 Kotlin 元数据时会输出版本不匹配，且会提示 compileSdk 34 超出旧插件的测试范围。构建退出码、APK 签名、资源及运行时测试另有记录，这些结果不等于消除了 lint 兼容性问题。
 
@@ -58,7 +59,7 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.5-arm.apk
 - 源码不包含维护者的客户端 ID。只有受信任的构建进程才从环境变量 `QCL2_OAUTH_CLIENT_ID` 读取本项目的公开客户端 ID，Gradle 将其写入 `string/oauth_api_key`。请勿在源码、命令行或日志中写出实际值，不给外部 PR 传入发布变量。缺少此变量的 Alpha 保留开发者测试入口；分支项目请注册并申请自己的 ID。
 - 分发 APK 即意味着其中的[公开标识符](https://www.rfc-editor.org/rfc/rfc6749#section-2.2)可被读取。构建注入不等于加密。设备码、令牌、账户密码和客户端密钥均不得写入源码、构建日志或安装包。发布前核对签名和应用 ID 的匹配结果，不打印其值。
 - 获得客户端 ID、通过格式校验、模拟登录和验证玩家拥有游戏是不同的事。准备发布时，应对每个启动及联网入口分别测试无账号、无许可、会话失效、拒绝授权、账户切换和验证服务不可用，确保这些情况不能降级为未验证的游戏访问。
-- [二代版本清单](../releases/qcl2_version.json)记录各通道最新版的版本号、说明及每个架构的字节数和 SHA-256。`tools/qcl2_version.example.json` 是与此源码版本对应的测试快照。Alpha 1.0.4 已在 [GitHub Release](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) 公开下载，但未切换应用内更新清单。不要将测试快照当成在线配置。
+- [二代版本清单](../releases/qcl2_version.json)记录各通道最新版的版本号、说明及每个架构的字节数和 SHA-256。`tools/qcl2_version.example.json` 是与此源码版本对应的测试快照。[Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) 的五个签名包均已公开。手机以 main 上的清单为准；测试快照和 GitHub 发布页不能代替线上清单。
 - 图标是独立的矢量暂定稿，见 `qcl2-preview.svg`。更换正式标识时须同步普通、自适应和单色图层，不要改动游戏触控实现。
 
 ## 界面回归
