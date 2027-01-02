@@ -36,11 +36,20 @@
                     </LinearLayout>
                 </LinearLayout>
             </ScrollView>
-            <Button android:id="@+id/qcl_runtime_install" android:layout_width="match_parent" android:layout_height="48dp"
-                android:background="@drawable/q2_launch" android:stateListAnimator="@null" android:foreground="?android:attr/selectableItemBackground"
-                android:singleLine="true" android:textAllCaps="false" android:textStyle="bold" android:textColor="#0C3033"
-                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12dp" android:autoSizeMaxTextSize="16sp"
-                android:paddingStart="6dp" android:paddingEnd="6dp" android:text="@string/q2_boot_install" android:fontFamily="sans-serif-medium"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <Button android:id="@+id/qcl_runtime_install" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+                    android:background="@drawable/q2_launch" android:stateListAnimator="@null" android:foreground="?android:attr/selectableItemBackground"
+                    android:singleLine="true" android:textAllCaps="false" android:textStyle="bold" android:textColor="#0C3033"
+                    android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12dp" android:autoSizeMaxTextSize="16sp"
+                    android:paddingStart="6dp" android:paddingEnd="6dp" android:text="@string/q2_boot_install" android:fontFamily="sans-serif-medium"/>
+                <Button android:id="@+id/q2_rust_boot" android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:background="@drawable/q2_minor" android:stateListAnimator="@null"
+                    android:text="@string/q2s_short" android:contentDescription="@string/q2s_entry"
+                    android:layout_marginStart="8dp" android:textColor="#E8FFF7" android:textStyle="bold"
+                    android:drawableStart="@drawable/q2_starling" android:drawablePadding="5dp" android:textAllCaps="false"
+                    android:paddingStart="13dp" android:paddingEnd="14dp" android:gravity="center"/>
+            </LinearLayout>
             <Button android:id="@+id/q2_app_storage" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="6dp"
                 android:background="@drawable/q2_minor" android:stateListAnimator="@null" android:foreground="?android:attr/selectableItemBackground"
                 android:singleLine="true" android:textAllCaps="false" android:textColor="#F2F8F9" android:paddingStart="6dp" android:paddingEnd="6dp"

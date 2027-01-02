@@ -13,7 +13,8 @@ import com.qcl.launcher.R;
  */
 public final class PanelColors {
     public final int body,detail,link,icon,unchecked;
-    private final int surface;
+    final int card,pressed;
+    private final double edge;
     public final boolean dark;
     private PanelColors(Context c){
         body=c.getColor(R.color.colorPureBlack);
@@ -21,8 +22,18 @@ public final class PanelColors {
         link=c.getColor(R.color.colorLinkBlue);
         icon=c.getColor(R.color.qcl_muted_icon);
         unchecked=c.getColor(R.color.qcl_check_off);
-        surface=c.getColor(R.color.qcl_panel_gray);
         dark=DeckColor.luminance(body)>.5;
+        card=c.getColor(R.color.qcl_card);
+        pressed=c.getColor(R.color.qcl_pressed);
+        // Worst luminance for body ink. Include the glass highlight on white/black wallpaper.
+        double bound=DeckColor.luminance(dark ? 0xff405967 : 0xffb5ded5);
+        int[] samples={card,pressed,c.getColor(R.color.qcl_selected),c.getColor(R.color.qcl_field),
+                c.getColor(R.color.flow_tile),c.getColor(R.color.flow_rail),c.getColor(R.color.qcl_surface)};
+        for (int sample : samples) {
+            double y=DeckColor.luminance(sample);
+            bound=dark ? Math.max(bound,y) : Math.min(bound,y);
+        }
+        edge=bound+.05;
     }
     public static void bind(Activity a){
         a.getWindow().getDecorView().setTag(R.id.q2_panel_colors,new PanelColors(a));
@@ -44,8 +55,8 @@ public final class PanelColors {
         return new PanelColors(c);
     }
     private double contrast(int color){
-        double x=DeckColor.luminance(color)+.05,y=DeckColor.luminance(surface)+.05;
-        return x>y?x/y:y/x;
+        double x=DeckColor.luminance(color)+.05;
+        return dark ? x/edge : edge/x;
     }
     public int control(int accent){
         int solid=accent|0xff000000;

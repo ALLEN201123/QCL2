@@ -32,6 +32,15 @@ final class WorldStore {
         final Entry selected;
         Plan(File file,String hash,Entry entry){target=file;original=hash;selected=entry;}
     }
+    /** Capture the exact file before showing the final confirmation, not merely a row number. */
+    static final class Choice {
+        final Entry entry;
+        private final String hash;
+        private final WorldStore owner;
+        private Choice(WorldStore owner,Entry entry,String hash){
+            this.owner=owner;this.entry=entry;this.hash=hash;
+        }
+    }
     private final File saves,history,records;
     final boolean indev;
     final String id,ext;
@@ -52,7 +61,7 @@ final class WorldStore {
         return dir.isDirectory();
     }
     private static boolean safe(String raw){
-        if(raw==null||raw.isEmpty()||raw.length()>112||!raw.equals(raw.trim())||
+        if(raw==null||raw.isEmpty()||raw.length()>160||!raw.equals(raw.trim())||
            raw.startsWith(".")||raw.endsWith(".")||raw.contains(".."))return false;
         for(int i=0;i<raw.length();i++){
             char c=raw.charAt(i);
@@ -177,11 +186,56 @@ final class WorldStore {
         }else if(!file(plan.selected).equals(plan.target)||!LegacyFont.hash(plan.target,LevelCheck.MAX).equals(plan.original))
             throw new Issue(Problem.CHANGED);
     }
+    synchronized Choice inspect(Entry selected)throws IOException{
+        File path=file(selected);
+        if(selected.bytes<24||selected.bytes>LevelCheck.MAX)throw new Issue(Problem.INVALID);
+        String hash=LegacyFont.hash(path,LevelCheck.MAX);
+        allowed(hash);
+        // Never deserialize Classic objects here. Verify only the bounded save envelope.
+        verify(path,indev);
+        file(selected);
+        return new Choice(this,selected,hash);
+    }
+    private Plan checked(Choice c)throws IOException{
+        if(c==null||c.owner!=this)throw new Issue(Problem.CHANGED);
+        Plan plan=new Plan(file(c.entry),c.hash,c.entry);
+        unchanged(plan);
+        allowed(c.hash);
+        return plan;
+    }
+    /** Removing a current world is reversible. Only a separately confirmed history row is permanent. */
+    synchronized void remove(Choice c)throws IOException{
+        Plan src=checked(c);
+        if(!c.entry.historical){
+            room(saves,c.entry.bytes);
+            File kept=archive(src);
+            if(!regular(kept)||!c.hash.equals(LegacyFont.hash(kept,LevelCheck.MAX)))throw new Issue(Problem.DISK);
+        }
+        // Re-check parent, name, timestamp, length and contents after any copy.
+        unchanged(src);
+        Files.delete(src.target.toPath());
+        // A receipt belongs to the content, not to one filename. Other copies may still need it.
+    }
+    /** Restore as a new current world; neither consumes the history row nor replaces an existing file. */
+    synchronized void restore(Choice c,String name)throws IOException{
+        Plan src=checked(c);
+        if(!c.entry.historical)throw new Issue(Problem.NAME);
+        Plan dst=plan(name,null);
+        room(saves,c.entry.bytes);
+        File temp=File.createTempFile(".q2-",".part",saves);
+        try{
+            copy(src.target,temp,c.hash);
+            verify(temp,indev);
+            unchanged(src);
+            unchanged(dst);
+            Files.move(temp.toPath(),dst.target.toPath());
+        }finally{if(temp.exists())temp.delete();}
+    }
     private File archive(Plan plan)throws IOException{
         checkDir(history,true);
         String prefix=new SimpleDateFormat("yyyyMMdd-HHmmss",Locale.US).format(new Date());
         String name=plan.selected.name;
-        if(name.length()>50)name=name.substring(0,Character.isHighSurrogate(name.charAt(49))?49:50);
+        if(name.codePointCount(0,name.length())>48)name=name.substring(0,name.offsetByCodePoints(0,48));
         File file=File.createTempFile(name+"-"+prefix+"-",ext,history);
         try{copy(plan.target,file,plan.original);return file;}
         catch(IOException failure){file.delete();throw failure;}

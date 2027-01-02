@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Q2HostAction" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">5dp</item>
+        <item name="android:minHeight">46dp</item>
+        <item name="android:minWidth">72dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">#EBFAFA</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:background">@drawable/q2_minor</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="Q2HostLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#BCDADB</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:paddingTop">4dp</item>
+    </style>
+    <style name="Q2HostSpinner" parent="@android:style/Widget.Material.Spinner">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">46dp</item>
+        <item name="android:spinnerMode">dropdown</item>
+        <item name="android:popupBackground">@drawable/q2_tile</item>
+        <item name="android:background">@drawable/q2_minor</item>
+    </style>
+    <style name="Q2HostCheck">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">46dp</item>
+        <item name="android:textColor">#E7F9F5</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:buttonTint">#83E9CC</item>
+    </style>
+</resources>

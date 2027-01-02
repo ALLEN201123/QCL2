@@ -1,6 +1,43 @@
 {
   "announcements": [
     {
+      "id": 9,
+      "significant": false,
+      "outdated": false,
+      "minVersion": 9,
+      "maxVersion": 9,
+      "specificLang": [],
+      "title": [
+        {
+          "lang": "zh_CN",
+          "text": "QCL 2 · Alpha 1.0.8"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "QCL 2 · Alpha 1.0.8"
+        },
+        {
+          "lang": "en_US",
+          "text": "QCL 2 · Alpha 1.0.8"
+        }
+      ],
+      "date": "2027-01-03",
+      "content": [
+        {
+          "lang": "zh_CN",
+          "text": "在保存或载入世界时，可查看历史存档。删除当前存档会先移入历史，只有再次确认才会永久删除所选副本。适用于已支持的 Classic 和 Indev，最晚到 in-20100223。新增独立的 Starling（Rust）入口，修复开服、微软登录和深浅色下的文字显示。更新前请备份存档。"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "在儲存或載入世界時，可查看歷史存檔。刪除目前存檔會先移入歷史，只有再次確認才會永久刪除所選副本。適用於已支援的 Classic 和 Indev，最晚到 in-20100223。新增獨立的 Starling（Rust）入口，修正開服、微軟登入及深淺色下的文字顯示。更新前請備份存檔。"
+        },
+        {
+          "lang": "en_US",
+          "text": "Open History from Save or Load. Deleting a current save moves it to history. Permanently deleting a copy requires a separate confirmation. Available in supported Classic and Indev builds through in-20100223. This build also adds a separate Starling (Rust) entry and updates server creation, Microsoft sign-in and light/dark text. Back up worlds before updating."
+        }
+      ]
+    },
+    {
       "id": 8,
       "significant": false,
       "outdated": false,

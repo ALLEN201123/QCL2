@@ -5,6 +5,7 @@
     <color name="qcl_panel_gray_alt">@color/qcl_card</color>
     <color name="launcher_ui_background_light">@color/qcl_surface</color>
     <color name="launcher_ui_background">#00000000</color>
+    <color name="colorBrown">#FFCF84</color>
     <color name="colorPureBlack">#F0F7FA</color>
     <color name="colorLightWhite">#B3FFFFFF</color>
     <color name="colorPureWhite">#FFFFFFFF</color>
@@ -33,7 +34,7 @@
     <color name="qcl_hairline">#32A6D5E2</color>
     <color name="qcl_surface">#F40C1E2C</color>
     <color name="qcl_field">#223E4D</color>
-    <color name="qcl_pressed">#245C58</color>
+    <color name="qcl_pressed">#1A4C4A</color>
     <color name="qcl_selected">#194F49</color>
     <color name="qcl_detail">#BDD4DF</color>
     <color name="qcl_on_ink">#EFF9F8</color>
@@ -43,12 +44,12 @@
     <color name="qcl_chrome_bg">#F20A1B28</color>
     <color name="qcl_check_off">#AEC6CF</color>
     <color name="q2_caution">#FFCF84</color>
-    <color name="q2_failure">#FFABB3</color>
+    <color name="q2_failure">#FFB2BD</color>
     <color name="flow_weak">#152837</color>
     <color name="flow_rail">#142B3B</color>
     <color name="flow_chosen_edge">#6C74E9C6</color>
     <color name="flow_line">#2C4858</color>
-    <color name="flow_muted">#ABC4CF</color>
+    <color name="flow_muted">#B5D1DE</color>
     <color name="flow_selected_text">#A3FFDF</color>
     <color name="flow_banner">#1C364A</color>
     <color name="flow_banner_end">#123F40</color>
@@ -62,7 +63,7 @@
     <color name="flow_disabled">#A3B9C2</color>
     <color name="flow_focus">#81F3DC</color>
     <color name="flow_accent">#72EACA</color>
-    <color name="flow_danger">#FFADBA</color>
+    <color name="flow_danger">#FFB2BD</color>
     <color name="flow_disabled_bg">#344857</color>
     <color name="flow_switch_knob">#0F2C35</color>
 </resources>

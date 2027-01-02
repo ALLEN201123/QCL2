@@ -57,6 +57,35 @@ public final class ServerInstallTask {
     private int port = 25565;
     private String motd = null;
     private boolean acceptEula = false;
+    private boolean prepareOnly;
+
+    /** Downloading and setting up a folder does not imply agreement to run a server. */
+    public ServerInstallTask prepareOnly() {
+        prepareOnly = true;
+        return this;
+    }
+
+    public static boolean hasAccepted(File directory) {
+        java.util.Properties settings = new java.util.Properties();
+        try (java.io.FileInputStream in = new java.io.FileInputStream(new File(directory, "eula.txt"))) {
+            settings.load(in);
+            return "true".equalsIgnoreCase(settings.getProperty("eula", "").trim());
+        } catch (java.io.IOException | IllegalArgumentException absent) {
+            return false;
+        }
+    }
+
+    /** Only called from the explicit first-start agreement button. */
+    public static boolean confirmStart(File directory) {
+        File to = new File(directory, "eula.txt");
+        File pending = new File(directory, ".qcl-eula-pending");
+        if (!directory.isDirectory() || !writeText(pending, eulaContent(true))) return false;
+        if (!pending.renameTo(to)) {
+            pending.delete();
+            return false;
+        }
+        return hasAccepted(directory);
+    }
     /** ★ 1.6.6：是否开正版验证（false = 离线模式，任何账号都能进）。 */
     public boolean onlineMode = false;
     private boolean generateStartScript = true;
@@ -226,24 +255,17 @@ public final class ServerInstallTask {
 
         // ③ eula.txt
         stage(listener, "写入 eula.txt…");
-        if (this.acceptEula) {
-            if (!writeText(new File(this.serverDir, "eula.txt"), eulaContent(true))) {
-                return done(listener, false, "写 eula.txt 失败");
-            }
+        File eula = new File(this.serverDir, "eula.txt");
+        if (this.acceptEula && !prepareOnly) {
+            if (!writeText(eula, eulaContent(true))) return done(listener, false, "写 eula.txt 失败");
         } else {
-            // 没同意就写 false —— 让服务端自己拒绝启动并把原因打进日志，
-            // 比「我们悄悄跳过」更容易让玩家看懂发生了什么。
-            File eula = new File(this.serverDir, "eula.txt");
-            if (!eula.isFile()) {
-                writeText(eula, eulaContent(false));
-            }
-            return done(listener, false,
-                    "还没有同意 Minecraft EULA。请先阅读 https://aka.ms/MinecraftEULA 并确认后再试。");
+            if (!eula.isFile() && !writeText(eula, eulaContent(false)))
+                return done(listener, false, "写 eula.txt 失败");
+            if (!prepareOnly) return done(listener, false, "请先阅读并确认 Minecraft EULA");
         }
 
-        // ④ server.properties（只补缺的键）
         stage(listener, "写入 server.properties…");
-        ServerProperties props = new ServerProperties(this.serverDir);
+        ServerProperties props = ServerProperties.forDirectory(this.serverDir);
         props.load();
         // ★ 1.6.6：老版本 MC 没有 RCON（1.9pre4 才有），别给它写 enable-rcon ——
         //   写了不报错，但「停止」按钮会白试、日志里显示「RCON 失败」会让玩家以为坏了。

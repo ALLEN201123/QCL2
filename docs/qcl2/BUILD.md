@@ -4,7 +4,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 应用名 / 版本 | QCL 2 / Alpha 1.0.7（versionCode 8） |
+| 应用名 / 版本 | QCL 2 / Alpha 1.0.8（versionCode 9） |
 | Android 安装包名 | `com.qcl.launcher.v2` |
 | Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
 | 最低 / 目标 API | arm（armeabi-v7a）和 x86 独立包 24 / 34；arm64、x86_64、all 为 26 / 34 |
@@ -39,7 +39,7 @@ Python 3.9+、JDK 17。`check_alpha.py` 优先使用 Gradle 缓存中本项目�
 python -B -X utf8 tools/verify_input.py
 python -B -X utf8 tools/renderer/verify_gl4es.py
 python -B -X utf8 tools/check_alpha.py
-python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.7-arm.apk
+python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.8-arm.apk
 ```
 
 - `verify_input.py` 核对输入与渲染锁中的 530 个文件以及 5 个仅作路径或品牌调整的适配文件。提供 APK 时还核对相应 ABI 的原生库、Java、LWJGL、触控资源与注入组件。锁文件为 `tools/input-1.7.6.json`。
@@ -55,18 +55,18 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.7-arm.apk
 
 ## 登录与更新
 
-- Microsoft 登录采用外部浏览器的 [设备代码流程](https://learn.microsoft.com/zh-cn/entra/identity-platform/v2-oauth2-device-code)。维护者已收到 QCL 2 App ID 加入允许列表的通知；真实登录与游戏许可仍需单独验证。详见[账户与数据](ACCOUNT_ACCESS.md)。
+- Microsoft 登录采用应用内微软授权页，系统浏览器可选。使用 [设备代码流程](https://learn.microsoft.com/zh-cn/entra/identity-platform/v2-oauth2-device-code)。维护者已收到 QCL 2 App ID 加入允许列表的通知；真实登录与游戏许可仍需单独验证。详见[账户与数据](ACCOUNT_ACCESS.md)。
 - 源码不包含维护者的客户端 ID。只有受信任的构建进程才从环境变量 `QCL2_OAUTH_CLIENT_ID` 读取本项目的公开客户端 ID，Gradle 将其写入 `string/oauth_api_key`。请勿在源码、命令行或日志中写出实际值，不给外部 PR 传入发布变量。缺少此变量的 Alpha 保留开发者测试入口；分支项目请注册并申请自己的 ID。
 - 分发 APK 即意味着其中的[公开标识符](https://www.rfc-editor.org/rfc/rfc6749#section-2.2)可被读取。构建注入不等于加密。设备码、令牌、账户密码和客户端密钥均不得写入源码、构建日志或安装包。发布前核对签名和应用 ID 的匹配结果，不打印其值。
 - 获得客户端 ID、通过格式校验、模拟登录和验证玩家拥有游戏是不同的事。准备发布时，应对每个启动及联网入口分别测试无账号、无许可、会话失效、拒绝授权、账户切换和验证服务不可用，确保这些情况不能降级为未验证的游戏访问。
-- [二代版本清单](https://github.com/ALLEN201123/QCL2/blob/main/docs/releases/qcl2_version.json)是手机检查更新的依据。`tools/qcl2_version.example.json` 只用于核对本次五种架构的安装包。发布源码或更新快照都不会修改线上的更新清单。
+- [二代版本清单](https://github.com/ALLEN201123/QCL2/blob/main/docs/releases/qcl2_version.json)保留给兼容客户端；1.0.8 还会查询 GitHub Releases 的最近五条发布。`tools/qcl2_version.example.json` 只用于核对本次五种架构的安装包。发布源码或更新快照都不会修改线上的更新清单。
 - 图标是独立的矢量暂定稿，见 `qcl2-preview.svg`。更换正式标识时须同步普通、自适应和单色图层，不要改动游戏触控实现。
 
 ## 界面回归
 
 - 设置首页左上角为液态玻璃开关，下方列表独立滚动。在浅色与深色主题中测试开关、整行点击、切换分类和冷启动恢复。旧设置不含该字段时应当关闭。关闭后原有背景仍可用。
 - 测试 480 × 270 dp 横屏、放大字体和 800 × 360 dp 横屏。滚到联机左栏最后一项，横向滚动下载和版本管理标签，切换账户页，查看启动检查，并测试无网络时的版本列表。
-- 设置的「关于」与工具面板均可直达 [GitHub 全部版本](https://github.com/ALLEN201123/QCL2/releases)，包括预发布。此入口不替代更新清单。
+- 设置的「关于」与工具面板均可直达 [GitHub 全部版本](https://github.com/ALLEN201123/QCL2/releases)，包括预发布。网页入口与应用内检查相互独立。
 
 ## 安装验证边界
 
@@ -94,4 +94,11 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.7-arm.apk
 
 - [渲染器复测说明](../../tools/renderer/README.md)包括长按启动、版本和全局三条路径。用独立测试目录模拟旧的空值、只读、并发更改、缺少库和自定义版本名，确认失败时没有改写配置。Android 7 保留 Holy-GL4ES 限制。
 - 手动检查时区分「当前已安装」「清单尚未收录」「没有更高版本」与网络错误。首个入口即使返回 HTTP 200，也可能仍是旧清单；无有效升级时重试备用入口。旧客户端不具备此修正。
-- 源码 ZIP 内的 `tools/qcl2_version.example.json` 是离线测试样本，不是线上配置。解压后可运行 `python -B tools/qcl2_release.py check --file tools/qcl2_version.example.json`。运行中使用的是仓库主分支单独维护的更新清单；构建 APK 或上传预发布附件不会切换清单。
+- 源码 ZIP 内的 `tools/qcl2_version.example.json` 是离线测试样本，不是线上配置。解压后可运行 `python -B tools/qcl2_release.py check --file tools/qcl2_version.example.json`。旧客户端读取单独维护的主分支索引，构建 APK 或上传预发布附件不会切换该索引。
+
+## Alpha 1.0.8：历史存档、配色、开服、登录与 Starling
+
+- `tools/check_alpha.py` 使用合成存档、离线传输和模拟授权响应。覆盖 44 个可选档客户端、当前与历史的错误选择、同名保护、两套配色、重试、域名限制、服务器配置和资源包复制。不会在电脑上启动游戏。未指定 APK 时只验证测试清单；传入五种签名包可逐个流式校验。
+- 运行 Android 版时另测冷启动、升级保留、切换日夜和返回前台后的账户名与输入框、授权页首次绘制与返回、服务器目录重扫和首次启动确认。不要在工单附设备码、账户文件或完整崩溃日志。
+- [Starling](STARLING.md) 是独立安装包。没有绑定第三方账户或游戏进程的私有接口。用自建资源包测试系统文档导入、重名拒绝、签名匹配、启动入口和诊断，不能用“下载成功”代替“进入世界”验收。
+- 更新检测先读取发布数据，再兼容旧清单。发布正文须保留唯一的应用包名与版本代码行，规则见[发布说明](../releases/README.md)。

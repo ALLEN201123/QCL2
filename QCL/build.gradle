@@ -73,8 +73,8 @@ android {
         applicationId "com.qcl.launcher.v2"
         minSdk (rootProject.ext.qcl2Nougat32 ? 24 : 26)
         targetSdk 34
-        versionCode 8
-        versionName "Alpha 1.0.7"
+        versionCode 9
+        versionName "Alpha 1.0.8"
 
         def client = (System.getenv('QCL2_OAUTH_CLIENT_ID') ?: '').trim()
         if (client && !(client ==~ /(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)) {
@@ -100,7 +100,7 @@ android {
     }
 
     // ★★★ 对齐 FCL：输出 APK 名带架构标签（FCL 命名 FCL-<type>-<ver>-<abi>.apk），杜绝放错架构。
-    //   -Darch=x86_64 → QCL2-Alpha-1.0.0-x86_64.apk；-Darch=arm64 → QCL2-Alpha-1.0.0-arm64.apk。
+    //   -Darch=x86_64 → QCL2-Alpha-1.0.8-x86_64.apk；-Darch=arm64 → QCL2-Alpha-1.0.8-arm64.apk。
     //   all → -universal：优先推荐用户下载单架构包。模拟器 ROM（MuMu 等）会把 universal 包强装成
     //   arm64 转译（primaryCpuAbi=arm64-v8a），而 JRE 运行时按物理 CPU 选 x86_64，进程与 JRE 不匹配
     //   → 游戏进不去（09-19 实锤）。下载时注意：模拟器用户拿 x86_64 包，真机用户拿 arm64/arm 包。

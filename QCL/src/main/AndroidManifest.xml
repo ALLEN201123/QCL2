@@ -60,6 +60,9 @@
         <!-- ★ 1.1.4：vivo/iQOO「游戏魔盒」。Android 11+ 的包可见性限制下，
              不声明就 getLaunchIntentForPackage("com.vivo.gamecube") 会返回 null。 -->
         <package android:name="com.vivo.gamecube" />
+        <package android:name="io.github.juanluci.horizonn" />
+        <package android:name="io.github.juanluci.horizonn.beta" />
+        <package android:name="io.github.juanluci.starling" />
     </queries>
 <application
         android:name=".launcher.QCLApplication"
@@ -90,6 +93,19 @@
             有任何缺项        → 停在这一页，玩家点「安装 / 更新」。
           与 FCL 一致（FCL 是在主界面里挂 RuntimeFragment 做同样的事）。
         -->
+        <activity
+            android:name=".launcher.starling.StarlingHub"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation"
+            android:theme="@style/Theme.HelloMinecraftLauncherPocketEdition" />
+        <provider
+            android:name=".launcher.starling.StarlingProvider"
+            android:authorities="${applicationId}.starling.files"
+            android:grantUriPermissions="true"
+            android:exported="false">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/q2_starling_paths" />
+        </provider>
         <activity
             android:name=".launcher.setting.RuntimeInstallActivity"
             android:screenOrientation="sensorLandscape"

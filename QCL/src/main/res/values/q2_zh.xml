@@ -49,7 +49,7 @@
     <string name="q2_w_saved">World saved</string>
     <string name="q2_w_saved_backup">World saved. Previous copy retained.</string>
     <string name="q2_w_bad_name">Enter a valid name without path characters.</string>
-    <string name="q2_w_exists">Name already used. Rename it or select the existing world.</string>
+    <string name="q2_w_exists">A world with this name already exists. Choose another name.</string>
     <string name="q2_w_changed">This file changed. Reopen the picker and select again.</string>
     <string name="q2_w_foreign">Different version or origin. Classic requires a local save from the same version.</string>
     <string name="q2_w_space">Free up storage space and try again.</string>

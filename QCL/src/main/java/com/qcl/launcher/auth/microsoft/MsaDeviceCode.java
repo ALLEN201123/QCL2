@@ -19,7 +19,7 @@ public final class MsaDeviceCode {
     private final String client;
     private final Transport http;
     private final Timer timer;
-    public enum Reason { APP_ID, DENIED, EXPIRED, NO_PROFILE, SERVICE, NETWORK }
+    public enum Reason { APP_ID, DENIED, EXPIRED, NO_PROFILE, SERVICE, NETWORK, XBOX, XSTS, MINECRAFT, PROFILE }
     public static final class Failure extends IOException {
         public final Reason reason;
         Failure(Reason reason){super(reason.name());this.reason=reason;}
@@ -32,6 +32,9 @@ public final class MsaDeviceCode {
         public final String userCode,verificationUri;
         private final String deviceCode;
         private final long expires;
+        public long remainingMillis(){
+            return Math.max(0L, expires - TimeUnit.NANOSECONDS.toMillis(System.nanoTime()));
+        }
         private final int interval;
         private DeviceCode(JsonObject data,long now) throws IOException {
             deviceCode=required(data,"device_code");
@@ -103,18 +106,28 @@ public final class MsaDeviceCode {
     }
     public Tokens await(DeviceCode code)throws IOException,InterruptedException{
         long delay=1000L*code.interval;
+        int transientFailures=0;
         while(timer.now()<code.expires) {
             long left=code.expires-timer.now();
             if(left<=0)break;
             timer.sleep(Math.min(delay,left));
             if(timer.now()>=code.expires)break;
             if(Thread.currentThread().isInterrupted())throw new InterruptedException();
-            JsonObject result=form("token","grant_type",DEVICE_GRANT,"device_code",code.deviceCode);
+            JsonObject result;
+            try {
+                result=form("token","grant_type",DEVICE_GRANT,"device_code",code.deviceCode);
+                transientFailures=0;
+            } catch(java.net.SocketTimeoutException | java.net.UnknownHostException | java.net.SocketException transientNetwork) {
+                if(Thread.currentThread().isInterrupted())throw new InterruptedException();
+                if(++transientFailures>3)throw new Failure(Reason.NETWORK);
+                delay=Math.min(60000L,Math.max(delay+1000L,delay*2));
+                continue;
+            }
             if(Thread.currentThread().isInterrupted())throw new InterruptedException();
             if(!result.has("error"))return new Tokens(required(result,"access_token"),required(result,"refresh_token"));
             switch(required(result,"error")){
                 case "authorization_pending":continue;
-                case "slow_down":delay+=5000L;continue;
+                case "slow_down":case "temporarily_unavailable":delay+=5000L;continue;
                 default:throw failure(result);
             }
         }
@@ -143,6 +156,17 @@ public final class MsaDeviceCode {
             }
             int status=c.getResponseCode();
             if(status==404 && bearer!=null)throw new Failure(Reason.NO_PROFILE);
+            if(oauth && (status==429 || status==503) && url.endsWith("/token")
+                    && body!=null && body.contains("device_code=")){
+                JsonObject busy=new JsonObject();busy.addProperty("error","slow_down");return busy;
+            }
+            if(!oauth && status!=200){
+                String host=c.getURL().getHost();
+                if("user.auth.xboxlive.com".equals(host))throw new Failure(Reason.XBOX);
+                if("xsts.auth.xboxlive.com".equals(host))throw new Failure(Reason.XSTS);
+                if("api.minecraftservices.com".equals(host))throw new Failure(
+                        bearer==null?Reason.MINECRAFT:Reason.PROFILE);
+            }
             if(status!=200 && !(oauth && (status==400 || status==401 || status==429)))
                 throw new Failure(Reason.SERVICE);
             try(InputStream in=status==200?c.getInputStream():c.getErrorStream()) {

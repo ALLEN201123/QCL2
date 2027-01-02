@@ -78,6 +78,7 @@ public class AccountListAdapter extends BaseAdapter {
     }
 
     private class ViewHolder{
+        View surface;
         RadioButton check;
         ImageView face;
         ImageView hat;
@@ -118,7 +119,7 @@ public class AccountListAdapter extends BaseAdapter {
 
     public void uploadSkin(String path) {
         Account account = accounts.get(skinPosition);
-        boolean isSelected = account.email.equals(activity.publicGameSetting.account.email) && account.auth_player_name.equals(activity.publicGameSetting.account.auth_player_name) && account.auth_uuid.equals(activity.publicGameSetting.account.auth_uuid) && account.loginServer.equals(activity.publicGameSetting.account.loginServer);
+        boolean isSelected = isCurrent(account);
         new Thread(() -> {
             handler.post(() -> {
                 skinProgress.setVisibility(View.VISIBLE);
@@ -179,7 +180,8 @@ public class AccountListAdapter extends BaseAdapter {
         final ViewHolder viewHolder;
         if (convertView == null){
             viewHolder = new ViewHolder();
-            convertView = LayoutInflater.from(context).inflate(R.layout.item_account,null);
+            convertView = LayoutInflater.from(activity).inflate(R.layout.item_account, parent, false);
+            viewHolder.surface = convertView.findViewById(R.id.q2_account_surface);
             viewHolder.check = convertView.findViewById(R.id.select_account);
             viewHolder.face = convertView.findViewById(R.id.skin_face);
             viewHolder.hat = convertView.findViewById(R.id.skin_hat);
@@ -197,7 +199,7 @@ public class AccountListAdapter extends BaseAdapter {
             viewHolder = (ViewHolder) convertView.getTag();
         }
         Account account = accounts.get(position);
-        boolean isSelected = account.email.equals(activity.publicGameSetting.account.email) && account.auth_player_name.equals(activity.publicGameSetting.account.auth_player_name) && account.auth_uuid.equals(activity.publicGameSetting.account.auth_uuid) && account.loginServer.equals(activity.publicGameSetting.account.loginServer);
+        boolean isSelected = isCurrent(account);
         if (account.loginType == 1){
             viewHolder.name.setText(account.auth_player_name);
             viewHolder.type.setText(context.getString(R.string.item_account_type_offline));
@@ -238,11 +240,13 @@ public class AccountListAdapter extends BaseAdapter {
         viewHolder.refresh.setEnabled(available);
         viewHolder.skin.setEnabled(available);
         viewHolder.check.setEnabled(available);
+        bindAccountColors(viewHolder, isSelected);
         viewHolder.check.setChecked(isSelected);
         viewHolder.check.setOnClickListener(v -> {
             activity.publicGameSetting.account = account;
             GsonUtils.savePublicGameSetting(activity.publicGameSetting, AppManifest.SETTING_DIR + "/public_game_setting.json");
             notifyDataSetChanged();
+            refreshHeader();
         });
         viewHolder.refresh.setOnClickListener(v -> {
             if (account.loginType == 3){
@@ -508,7 +512,49 @@ public class AccountListAdapter extends BaseAdapter {
             }
             GsonUtils.savePublicGameSetting(activity.publicGameSetting, AppManifest.SETTING_DIR + "/public_game_setting.json");
             activity.uiManager.accountUI.accountListAdapter.notifyDataSetChanged();
+            refreshHeader();
         });
         return convertView;
     }
+
+    private boolean isCurrent(Account a) {
+        Account b = activity.publicGameSetting.account;
+        return a != null && b != null && a.loginType == b.loginType
+                && java.util.Objects.equals(a.auth_uuid, b.auth_uuid)
+                && java.util.Objects.equals(a.auth_player_name, b.auth_player_name)
+                && java.util.Objects.equals(a.email, b.email)
+                && java.util.Objects.equals(a.loginServer, b.loginServer);
+    }
+
+    private void refreshHeader() {
+        if (activity.uiManager != null && activity.uiManager.mainUI != null) {
+            activity.uiManager.mainUI.refreshAccount();
+        }
+    }
+
+    // The activity can be in night mode while late rows have a day-mode inflater (and vice versa).
+    // Bind an opaque surface and both foregrounds together, also when the row is recycled.
+    private void bindAccountColors(ViewHolder row, boolean selected) {
+        boolean dark = com.qcl.launcher.utils.ui.PanelColors.of(activity).dark;
+        float d = activity.getResources().getDisplayMetrics().density;
+        int background = dark ? (selected ? 0xff143e43 : 0xff162f3d)
+                : (selected ? 0xffd7f5ed : 0xfff5fbfc);
+        int edge = dark ? (selected ? 0xff50cfb4 : 0xff33505d)
+                : (selected ? 0xff19816e : 0xffc8dade);
+        int accent = dark ? 0xff85ffda : 0xff005b4e;
+        android.graphics.drawable.GradientDrawable plate = new android.graphics.drawable.GradientDrawable();
+        plate.setCornerRadius(13 * d);
+        plate.setColor(background);
+        plate.setStroke(Math.max(1, Math.round(d)), edge);
+        row.surface.setBackground(plate);
+        row.name.setTextColor(dark ? 0xfff7ffff : 0xff0b2533);
+        row.type.setTextColor(dark ? 0xffc4e7e9 : 0xff304f5a);
+        android.content.res.ColorStateList ink = android.content.res.ColorStateList.valueOf(accent);
+        row.check.setButtonTintList(ink);
+        row.check.setContentDescription(row.name.getText());
+        row.refresh.setImageTintList(ink);
+        row.skin.setImageTintList(ink);
+        row.delete.setImageTintList(android.content.res.ColorStateList.valueOf(dark ? 0xffffb3bd : 0xffa01939));
+    }
+
 }

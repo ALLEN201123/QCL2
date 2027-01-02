@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_lib_history">History (%1$d)</string>
+    <string name="q2_lib_title">Save history</string>
+    <string name="q2_lib_empty">No earlier copies yet</string>
+    <string name="q2_lib_purpose">Replacing or deleting a save keeps its previous contents here. Each entry can be restored to a new file.</string>
+    <string name="q2_lib_help">Select a copy to restore it. History cannot be overwritten.</string>
+    <string name="q2_lib_remove">Delete</string>
+    <string name="q2_lib_remove_a11y">Delete %1$s, %2$s</string>
+    <string name="q2_lib_restore">Restore as…</string>
+    <string name="q2_lib_restore_name">Restore %1$s as a new save</string>
+    <string name="q2_lib_restore_title">Restore a copy</string>
+    <string name="q2_lib_restore_hint">Choose an unused name. The original copy and your running world will not change.</string>
+    <string name="q2_lib_restore_ok">Restore</string>
+    <string name="q2_lib_remove_title">Delete this save?</string>
+    <string name="q2_lib_remove_hint">This save will move to History. Your running world will not change.</string>
+    <string name="q2_lib_remove_ok">Move to history</string>
+    <string name="q2_lib_purge_title">Delete this copy forever?</string>
+    <string name="q2_lib_purge_hint">This cannot be undone. Only this copy will be deleted. Other copies and the current save are not affected.</string>
+    <string name="q2_lib_purge_ok">Delete forever</string>
+    <string name="q2_lib_moved">Moved to history</string>
+    <string name="q2_lib_purged">History copy deleted</string>
+    <string name="q2_lib_restored">Restored to the current saves list</string>
+    <string name="q2_lib_refresh">Refresh</string>
+    <string name="q2_lib_working">Checking the selected file…</string>
+    <string name="q2_lib_updated">Saved the change. Reopen the list to refresh it.</string>
+    <string name="q2_lib_position">Page %1$d of %2$d</string>
+</resources>

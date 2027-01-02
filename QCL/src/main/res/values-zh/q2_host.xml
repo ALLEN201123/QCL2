@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2h_here">本机开服</string>
+    <string name="q2h_hint">开服时请让 QCL 留在前台</string>
+    <string name="q2h_none">还没有服务器，点击「创建服务器」选择核心、版本和内存。</string>
+    <string name="q2h_full">显示快照等非正式版本</string>
+    <string name="q2h_ready">共 %1$d 个可选版本</string>
+    <string name="q2h_required">请填写服务器名称</string>
+    <string name="q2h_failed">没有取得可用版本，请重试或切换核心。</string>
+    <string name="q2h_versions">正在读取版本列表…</string>
+    <string name="q2h_prepare">正在写入服务端文件…</string>
+    <string name="q2h_resolve">正在查找服务端下载地址…</string>
+    <string name="q2h_retry">重试</string>
+    <string name="q2h_cancel">取消</string>
+    <string name="q2h_progress">%1$s · %2$s</string>
+    <string name="q2h_error">创建失败：%1$s</string>
+    <string name="q2h_done">已创建 %1$s</string>
+    <string name="q2h_mem">内存 · %1$d MB</string>
+    <string name="q2h_online">正版验证</string>
+    <string name="q2h_offline">未启用玩家身份验证，仅建议在可信网络使用。</string>
+    <string name="q2h_name">我的服务器</string>
+    <string name="q2h_explain">服务器设置</string>
+    <string name="q2h_first">首次启动前</string>
+    <string name="q2h_consent">请先阅读 Minecraft 最终用户许可协议（EULA）。只有你确认同意后，才会启动这个服务器。</string>
+    <string name="q2h_agreement">阅读协议</string>
+    <string name="q2h_accept">同意并启动</string>
+    <string name="q2h_eula_error">无法写入同意状态，未启动服务器。</string>
+    <string name="q2h_missing">核心文件缺失，请重新创建服务器，已有存档不会被删除。</string>
+    <string name="q2h_copy">复制错误</string>
+    <string name="q2h_already">已有服务端运行，请先停止后再切换。</string>
+    <string name="q2h_vanilla">原版 (Vanilla)</string>
+    <string name="q2h_need_jre">Minecraft %1$s 需要 Java %2$d，请到「设置 → 运行环境」安装。</string>
+    <string name="q2h_wrong_jre">Minecraft %1$s 需要 Java %2$d，当前是 Java %3$d。请检查「设置 → 运行环境」。</string>
+    <string name="q2h_installing">正在运行服务端安装器…</string>
+    <string name="q2h_stop_fail">停止请求发送失败，请在控制台输入 stop。</string>
+    <string name="q2h_stopping">正在保存世界，请稍候…</string>
+    <string name="q2h_saving">服务端仍在保存，请稍候或在控制台输入 stop。</string>
+    <string name="q2h_pick">请先选择服务器。</string>
+    <string name="q2h_folder">目录：%1$s</string>
+    <string name="q2h_deleted">已删除「%1$s」</string>
+    <string name="q2h_delete_fail">删除失败，请确认服务器已停止且文件可写。</string>
+    <string name="q2h_log">查看崩溃日志 ›</string>
+    <string name="q2h_copy_tip">点击复制</string>
+    <string name="q2h_copied">已复制服务器地址</string>
+</resources>

@@ -919,12 +919,8 @@ CompoundButton.OnCheckedChangeListener {
         if (v == this.resetFontColor) {
             this.activity.launcherSetting.fontColor = null;   // null = 跟随主题
             GsonUtils.saveLauncherSetting(this.activity.launcherSetting, AppManifest.SETTING_DIR + "/launcher_setting.json");
-            // 重建当前界面即可恢复成主题默认文字色
             this.refreshFontColorUi();
-            try {
-                this.activity.recreate();
-            } catch (Throwable ignored) {
-            }
+            com.qcl.launcher.utils.ui.FontColorUtils.apply(this.activity, 0);
         }
         // ★ 1.5.0：面板色的两个入口都走这里 —— 右侧小按钮 + 下拉框下方的第二个自定义色块。
         if (v == this.resetPanelColor) {

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2h_here">本機開服</string>
+    <string name="q2h_hint">開服時請讓 QCL 保持在前景</string>
+    <string name="q2h_none">尚無伺服器，點擊「建立伺服器」選擇核心、版本與記憶體。</string>
+    <string name="q2h_full">顯示快照等非正式版本</string>
+    <string name="q2h_ready">共 %1$d 個可選版本</string>
+    <string name="q2h_required">請填寫伺服器名稱</string>
+    <string name="q2h_failed">未能取得可用版本，請重試或切換核心。</string>
+    <string name="q2h_versions">正在讀取版本清單…</string>
+    <string name="q2h_prepare">正在寫入伺服器檔案…</string>
+    <string name="q2h_resolve">正在尋找伺服器下載網址…</string>
+    <string name="q2h_retry">重試</string>
+    <string name="q2h_cancel">取消</string>
+    <string name="q2h_progress">%1$s · %2$s</string>
+    <string name="q2h_error">建立失敗：%1$s</string>
+    <string name="q2h_done">已建立 %1$s</string>
+    <string name="q2h_mem">記憶體 · %1$d MB</string>
+    <string name="q2h_online">正版驗證</string>
+    <string name="q2h_offline">未啟用玩家身分驗證，只建議在可信任的網路使用。</string>
+    <string name="q2h_name">我的伺服器</string>
+    <string name="q2h_explain">伺服器設定</string>
+    <string name="q2h_first">首次啟動前</string>
+    <string name="q2h_consent">請先閱讀 Minecraft 使用者授權合約（EULA）。只有你確認同意後，才會啟動此伺服器。</string>
+    <string name="q2h_agreement">閱讀合約</string>
+    <string name="q2h_accept">同意並啟動</string>
+    <string name="q2h_eula_error">無法寫入同意狀態，未啟動伺服器。</string>
+    <string name="q2h_missing">核心檔案遺失，請重新建立伺服器，現有存檔不會被刪除。</string>
+    <string name="q2h_copy">複製錯誤</string>
+    <string name="q2h_already">已有伺服器執行中，請先停止再切換。</string>
+    <string name="q2h_vanilla">原版 (Vanilla)</string>
+    <string name="q2h_need_jre">Minecraft %1$s 需要 Java %2$d，請至「設定 → 執行環境」安裝。</string>
+    <string name="q2h_wrong_jre">Minecraft %1$s 需要 Java %2$d，目前是 Java %3$d。請檢查「設定 → 執行環境」。</string>
+    <string name="q2h_installing">正在執行伺服器安裝程式…</string>
+    <string name="q2h_stop_fail">停止請求傳送失敗，請在主控台輸入 stop。</string>
+    <string name="q2h_stopping">正在儲存世界，請稍候…</string>
+    <string name="q2h_saving">伺服器仍在儲存，請稍候或在主控台輸入 stop。</string>
+    <string name="q2h_pick">請先選取伺服器。</string>
+    <string name="q2h_folder">目錄：%1$s</string>
+    <string name="q2h_deleted">已刪除「%1$s」</string>
+    <string name="q2h_delete_fail">刪除失敗，請確認伺服器已停止且檔案可寫入。</string>
+    <string name="q2h_log">檢視當機記錄 ›</string>
+    <string name="q2h_copy_tip">點擊複製</string>
+    <string name="q2h_copied">已複製伺服器位址</string>
+</resources>

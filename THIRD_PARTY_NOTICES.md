@@ -1,5 +1,11 @@
 # QCL（Quanta Craft Launcher / 量子方块启动器）第三方组件与开源合规说明
 
+## Starling Android 集成 / External application
+
+QCL 2 仅通过发行元数据、Android 系统安装器、显式 Intent 和系统文档选择器与 [Starling](https://github.com/starling-client/starling) 交互。参考用户指定的[中文本地化项目](https://github.com/kuangxing6367/starling-zh-cn)与[中文发行项目](https://github.com/wenrongxx/starling-zh-cn)。不内嵌第三方 APK、汉化源码、翻译表、游戏文件或账户信息。各独立软件和资源遵循各自的许可。详见[安装与接口说明](docs/qcl2/STARLING.md)。
+
+QCL 2 uses public release metadata and Android inter-app interfaces. It does not redistribute the Starling binaries, localization tables or game assets. The external packages and their resources remain subject to their respective licenses.
+
 ## QCL 2 旧版汉化资源来源
 
 本次公开测试的旧版文字数据由原 QCL 工程的文本表和位图字模整理而来：原 `tools/legacy_cn/en2zh3.tsv`、`cn_b173` 的语言资料、字宽与字形位图等，仅作为数据来源。对应整理结果为 `tools/qcl2zh/data/book.tsv` 和 `glyphs.qf`，字模转换器在 `tools/qcl2zh/convert/`。运行时组件是新实现，未将客户端 JAR、反编译游戏源码或一代替换类作为新补丁打包。

@@ -10,40 +10,42 @@ An open-source Android launcher for Minecraft: Java Edition. Manage Java runtime
 >
 > [ALLEN201123](https://github.com/ALLEN201123) independently maintains, publishes and takes responsibility for QCL 2. [Contact the maintainer via a public project ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose).
 
-## Alpha 1.0.7 · Test build · `versionCode 8`
+## Alpha 1.0.8 · Test build · `versionCode 9`
 
-**[Find a build on GitHub Releases](https://github.com/ALLEN201123/QCL2/releases)** · [1.0.7 installation notes and signing certificate](RELEASE_NOTES.md) · [Previous release: 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6)
+**[Find a build on GitHub Releases](https://github.com/ALLEN201123/QCL2/releases)** · [1.0.8 installation notes and signing certificate](RELEASE_NOTES.md) · [Previous release: 1.0.7](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.7)
 
 **Android 7 requires a 32-bit ARM or x86 build, not Universal.** Most phones running Android 8 or later use ARM64. Back up your worlds, then update in place using the same architecture and signing certificate.
 
 | Device | APK | Android |
 | :-- | :-- | :-- |
-| Most Android phones | `QCL2-Alpha-1.0.7-arm64.apk` | 8.0+ |
-| 32-bit ARM phones | `QCL2-Alpha-1.0.7-arm.apk` | 7.0+ |
-| 32-bit Intel devices or emulators | `QCL2-Alpha-1.0.7-x86.apk` | 7.0+ |
-| 64-bit Intel devices or emulators | `QCL2-Alpha-1.0.7-x86_64.apk` | 8.0+ |
-| Unsure of architecture | `QCL2-Alpha-1.0.7-universal.apk` | 8.0+ |
+| Most Android phones | `QCL2-Alpha-1.0.8-arm64.apk` | 8.0+ |
+| 32-bit ARM phones | `QCL2-Alpha-1.0.8-arm.apk` | 7.0+ |
+| 32-bit Intel devices or emulators | `QCL2-Alpha-1.0.8-x86.apk` | 7.0+ |
+| 64-bit Intel devices or emulators | `QCL2-Alpha-1.0.8-x86_64.apk` | 8.0+ |
+| Unsure of architecture | `QCL2-Alpha-1.0.8-universal.apk` | 8.0+ |
 
-The table identifies the matching **1.0.7** file. Only install a build actually attached to its release or supplied by the maintainer. Check the name and SHA-256 before installing. **Tools → Check for updates** uses a separate published index; this source snapshot does not push an update.
+Check the version, ABI and SHA-256 before installing. Update in place to keep app data. On first use, app-only storage does not require all-files access.
 
 ### What changed
 
-- **Long-press Play to choose a renderer.** Browse on the left and check library availability and compatibility on the right. Narrow screens open a detail view. Preview first, then tap Apply. Closing or cancelling discards the edits.
-- **Keep settings separate.** Enabling an override requires confirmation. Following the global renderer again leaves per-version RAM, Java and controls intact. Android 7 keeps using Holy-GL4ES.
-- **Custom folder names no longer decide the game era.** The picker reads game metadata first. Missing libraries block Apply; recommendations are advisory. Opening settings or switching instances no longer writes unedited values.
-- **The update check identifies the installed build.** It retries a stale index via a second endpoint and distinguishes an unlisted build from an up-to-date one. The 1.0.6 text, save, audio and human-motion components and native input and renderer libraries are unchanged.
+- **World history.** Save and Load have per-world Delete and History controls for 25 Classic and 19 Indev clients through `in-20100223`. Deleting a current save moves it to history. Overwriting keeps a copy. Load an older version directly, restore it under a new name, or permanently delete one selected copy after confirmation.
+- **Readable text.** Account names, list rows and input fields use the panel palette. Late-loading rows check contrast when switching themes or backgrounds.
+- **Local servers.** Fixed a failure writing `server.properties`. Creation shows download progress and can be cancelled or retried. Review the EULA before starting a server for the first time.
+- **Microsoft sign-in.** The device code and Microsoft-hosted page appear side by side. A system browser or a second device remains optional. Only confirm requests you initiated.
+- **Starling · Rust.** Choose a Chinese stable, Chinese beta or upstream build from Home or Tools. QCL verifies the package before opening the system installer. Launch it, open diagnostics, import a file or view game files. Requires Android 8+. Accounts and worlds are separate.
+- **Updates.** QCL checks GitHub Releases, including previews, and its compatibility index. Older builds still rely on the index. If they show 1.0.0, install the matching signed APK from the release over the current app.
 
-**Upgrading from 1.0.6?** Install the same variant over your current copy. Do not uninstall or clear app data.
+[Starling setup and compatibility](docs/qcl2/STARLING.md) · [History guide in Chinese](docs/qcl2/中文补丁与手动选档.md) · [Updater](docs/releases/README.md)
 
 ### Sign-in and licensing
 
-**Microsoft sign-in:** The maintainer reports that the QCL 2 App ID was added to the Minecraft API allowlist. This is not a product endorsement. The maintainer-signed 1.0.7 APKs are already configured. Players do not need to enter a client ID. Its value is not in the source tree. Live sign-in is unverified. An offline launch path still does not verify ownership. **A local account is not a game license.**
+**Microsoft sign-in:** The maintainer reports that the QCL 2 App ID was added to the Minecraft API allowlist. This is not a product endorsement. The maintainer-signed 1.0.8 APKs are already configured. Players do not need to enter a client ID. Its value is not in the source tree. Live sign-in is unverified. An offline launch path still does not verify ownership. **A local account is not a game license.**
 
 The APK does not include the game client or grant a license. Playing requires a valid Java Edition entitlement, authentication and ownership verification. Obtain game files only from authorized sources. See [account details](docs/qcl2/ACCOUNT_ACCESS.md), the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and [Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).
 
 ### Versions and installation
 
-**[All releases, including previews](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6) · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
+**[All releases, including previews](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.7](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.7) · [Alpha 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6) · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
 
 These builds are marked **Pre-release**, not stable. If a stable-only view looks empty, open the release list above.
 
@@ -66,6 +68,8 @@ Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devic
 
 ## Early versions
 
+> Earlier picker shown below. In 1.0.8, History is above the list and Delete is on the right of each row in both Save and Load.
+
 | Save a world | Load an earlier copy |
 | :-- | :-- |
 | ![QCL 2 save dialog in Chinese](docs/qcl2/worlds-save.png) | ![QCL 2 backup history in Chinese](docs/qcl2/worlds-history.png) |
@@ -77,7 +81,7 @@ Use **arm (armeabi-v7a)** on 32-bit ARM phones, or **x86** on 32-bit Intel devic
 
 ## Updates and limitations
 
-- **Tools → Check for updates** lets you check manually or turn off startup checks. QCL 2 uses its own [release index](https://github.com/ALLEN201123/QCL2/blob/main/docs/releases/qcl2_version.json). It verifies package name, version, length, digest and signing certificate before requesting Android installation approval.
+- **Tools → Check for updates** lets you check manually or turn off startup checks. The updater checks ABI, size, digest, package name, build number and signer. Android asks before installing. [Release process](docs/releases/README.md)
 - The UI supports English, Simplified Chinese, Traditional Chinese and the system language. Screenshots are from Android 14 UI tests. Vanilla, Fabric and Quilt installer tests use simulated responses. Neither the screenshots nor those tests demonstrate live account access or gameplay.
 - Some native libraries lack 16 KiB page alignment. Physical-device GPU, mouse and multiplayer testing remain outstanding. Terracotta multiplayer is restricted to mainland China.
 - Tickets are public. Remove contact details, account identifiers, device codes, tokens, private paths and server addresses. Do not attach full logs, settings or worlds.
