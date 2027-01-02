@@ -9,4 +9,7 @@
     <string name="q2_update_failed">下載、驗證或開啟更新失敗，目前的應用程式未變動。</string>
     <string name="q2_update_auto">啟動時自動檢查二代更新</string>
     <string name="q2_update_about">更新設定</string>
+    <string name="q2_update_no_offer">已安裝 %1$s，目前頻道暫無新版。</string>
+    <string name="q2_update_unlisted">已安裝 %1$s。更新清單尚未列出此版本。</string>
+    <string name="q2_update_versions">版本列表</string>
 </resources>

@@ -83,11 +83,15 @@ import java.io.File;
 import java.util.ArrayList;
 
 import com.qcl.launcher.R;
+import com.qcl.launcher.launcher.q2.SettingInput;
+import com.qcl.launcher.launcher.q2.RendererSelection;
 public class VersionSettingUI
 extends BaseUI
 implements View.OnClickListener,
 CompoundButton.OnCheckedChangeListener,
 SeekBar.OnSeekBarChangeListener {
+    // Programmatic updates must not serialize the previous profile into the next version.
+    private boolean binding;
     public LinearLayout versionSettingUI;
     public static final int PICK_GAME_DIR_REQUEST_ISOLATED = 7300;
     public static final int SELECT_ICON_REQUEST = 8600;
@@ -241,6 +245,7 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable editable) {
+                if (binding) return;
                 if (VersionSettingUI.this.privateGameSetting != null) {
                     ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.server = VersionSettingUI.this.editServer.getText().toString();
                     GsonUtils.savePrivateGameSetting(VersionSettingUI.this.privateGameSetting, VersionSettingUI.this.activity.launcherSetting.gameFileDirectory + "/versions/" + VersionSettingUI.this.versionName + "/qcl.cfg");
@@ -257,6 +262,7 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable editable) {
+                if (binding) return;
                 if (VersionSettingUI.this.privateGameSetting != null) {
                     ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.extraJavaFlags = VersionSettingUI.this.editJVMArgs.getText().toString();
                     GsonUtils.savePrivateGameSetting(VersionSettingUI.this.privateGameSetting, VersionSettingUI.this.activity.launcherSetting.gameFileDirectory + "/versions/" + VersionSettingUI.this.versionName + "/qcl.cfg");
@@ -305,6 +311,7 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable editable) {
+                if (binding) return;
                 if (VersionSettingUI.this.privateGameSetting != null) {
                     ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.gameDirSetting.path = VersionSettingUI.this.editGameDir.getText().toString();
                     GsonUtils.savePrivateGameSetting(VersionSettingUI.this.privateGameSetting, VersionSettingUI.this.activity.launcherSetting.gameFileDirectory + "/versions/" + VersionSettingUI.this.versionName + "/qcl.cfg");
@@ -323,18 +330,13 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable s) {
-                if (VersionSettingUI.this.privateGameSetting != null) {
-                    if (!VersionSettingUI.this.editRam.getText().toString().equals("")) {
-                        ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.ramSetting.minRam = Integer.parseInt(VersionSettingUI.this.editRam.getText().toString());
-                        ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.ramSetting.maxRam = Integer.parseInt(VersionSettingUI.this.editRam.getText().toString());
-                        VersionSettingUI.this.ramSeekBar.setProgress(Integer.parseInt(VersionSettingUI.this.editRam.getText().toString()));
-                    } else {
-                        ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.ramSetting.minRam = 0;
-                        ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.ramSetting.maxRam = 0;
-                        VersionSettingUI.this.ramSeekBar.setProgress(0);
-                    }
-                    GsonUtils.savePrivateGameSetting(VersionSettingUI.this.privateGameSetting, VersionSettingUI.this.activity.launcherSetting.gameFileDirectory + "/versions/" + VersionSettingUI.this.versionName + "/qcl.cfg");
-                }
+                if (binding || VersionSettingUI.this.privateGameSetting == null) return;
+                int amount = SettingInput.number(editRam,0,ramSeekBar.getMax());
+                if (amount < 0) return;
+                VersionSettingUI.this.privateGameSetting.ramSetting.minRam = amount;
+                VersionSettingUI.this.privateGameSetting.ramSetting.maxRam = amount;
+                ramSeekBar.setProgress(amount);
+                GsonUtils.savePrivateGameSetting(VersionSettingUI.this.privateGameSetting, editingVersionPath() + "/qcl.cfg");
             }
         });
         this.scaleFactorSeekBar.setOnSeekBarChangeListener((SeekBar.OnSeekBarChangeListener)this);
@@ -347,16 +349,12 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable s) {
-                if (VersionSettingUI.this.privateGameSetting != null) {
-                    if (!VersionSettingUI.this.editScaleFactor.getText().toString().equals("")) {
-                        ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.scaleFactor = (float)Integer.parseInt(VersionSettingUI.this.editScaleFactor.getText().toString()) / 100.0f;
-                        VersionSettingUI.this.scaleFactorSeekBar.setProgress(Integer.parseInt(VersionSettingUI.this.editScaleFactor.getText().toString()) * 10 - 250);
-                    } else {
-                        ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.scaleFactor = 0.25f;
-                        VersionSettingUI.this.scaleFactorSeekBar.setProgress(0);
-                    }
-                    GsonUtils.savePrivateGameSetting(VersionSettingUI.this.privateGameSetting, VersionSettingUI.this.activity.launcherSetting.gameFileDirectory + "/versions/" + VersionSettingUI.this.versionName + "/qcl.cfg");
-                }
+                if (binding || VersionSettingUI.this.privateGameSetting == null) return;
+                int amount = SettingInput.number(editScaleFactor,25,100);
+                if (amount < 0) return;
+                VersionSettingUI.this.privateGameSetting.scaleFactor = amount / 100f;
+                scaleFactorSeekBar.setProgress(amount * 10 - 250);
+                GsonUtils.savePrivateGameSetting(VersionSettingUI.this.privateGameSetting, editingVersionPath() + "/qcl.cfg");
             }
         });
         this.javaSetting.setVisibility(View.GONE);
@@ -368,6 +366,7 @@ SeekBar.OnSeekBarChangeListener {
     @SuppressLint(value={"UseCompatLoadingForDrawables"})
     public void onStart() {
         super.onStart();
+        refreshRendererText();
         CustomAnimationUtils.showViewFromLeft((View)this.versionSettingUI, this.activity, this.context, false);
         if (this.activity.isLoaded) {
             this.activity.uiManager.gameManagerUI.startGameSetting.setSelected(true);
@@ -401,7 +400,7 @@ SeekBar.OnSeekBarChangeListener {
             this.privateGameSetting.gameDirSetting.path = UriUtils.getRealPathFromUri_AboveApi19(this.context, uri);
             GsonUtils.savePrivateGameSetting(this.privateGameSetting, this.activity.launcherSetting.gameFileDirectory + "/versions/" + this.versionName + "/qcl.cfg");
         }
-        if (requestCode == 7700 && this.controllerManagerDialog != null && data != null) {
+        if (requestCode == 7700 && this.controllerManagerDialog != null && data != null && data.getData() != null && privateGameSetting != null) {
             uri = data.getData();
             String pattern = uri.toString();
             this.currentControlPattern.setText((CharSequence)pattern);
@@ -566,17 +565,24 @@ SeekBar.OnSeekBarChangeListener {
 
     public void refresh(String versionName) {
         this.versionName = versionName;
-        String settingPath = this.activity.launcherSetting.gameFileDirectory + "/versions/" + versionName + "/qcl.cfg";
-        if (new File(settingPath).exists() && GsonUtils.getPrivateGameSettingFromFile(settingPath) != null && (GsonUtils.getPrivateGameSettingFromFile((String)settingPath).forceEnable || GsonUtils.getPrivateGameSettingFromFile((String)settingPath).enable)) {
-            this.checkIsolateSetting.setChecked(true);
-            this.enableSettingLayout();
-            this.privateGameSetting = GsonUtils.getPrivateGameSettingFromFile(settingPath);
-        } else {
-            this.checkIsolateSetting.setChecked(false);
-            this.disableSettingLayout();
-            this.privateGameSetting = null;
+        reload(RendererSelection.version(editingVersionPath()));
+    }
+
+    private void reload(PrivateGameSetting local) {
+        binding = true;
+        try {
+            boolean enabled = RendererSelection.active(local);
+            privateGameSetting = enabled ? local : null;
+            checkIsolateSetting.setChecked(enabled);
+            checkIsolateSetting.setEnabled(local == null || !local.forceEnable);
+            if (enabled) enableSettingLayout();
+            onRefresh();
+            editRam.setError(null);
+            editScaleFactor.setError(null);
+            if (!enabled) disableSettingLayout();
+        } finally {
+            binding = false;
         }
-        this.onRefresh();
     }
 
     private void enableSettingLayout() {
@@ -585,7 +591,6 @@ SeekBar.OnSeekBarChangeListener {
             view.setEnabled(true);
         }
         this.switchToGlobalSetting.setEnabled(false);
-        Log.e((String)"enable", (String)"true");
     }
 
     private void disableSettingLayout() {
@@ -596,7 +601,6 @@ SeekBar.OnSeekBarChangeListener {
             view.setEnabled(false);
         }
         this.switchToGlobalSetting.setEnabled(true);
-        Log.e((String)"disable", (String)"true");
     }
 
     @SuppressLint(value={"SetTextI18n", "UseCompatLoadingForDrawables"})
@@ -604,12 +608,6 @@ SeekBar.OnSeekBarChangeListener {
         if (new File(this.activity.launcherSetting.gameFileDirectory + "/versions/" + this.versionName + "/icon.png").exists()) {
             this.icon.setBackground(DrawableUtils.getDrawableFromFile(this.activity.launcherSetting.gameFileDirectory + "/versions/" + this.versionName + "/icon.png"));
         } else {
-            String v = null;
-            for (GameListBean bean : this.activity.uiManager.versionListUI.gameList) {
-                if (!bean.name.equals(this.versionName)) continue;
-                v = bean.version;
-                break;
-            }
             Integer li = loaderIconFor(new File(this.activity.launcherSetting.gameFileDirectory
                     + "/versions/" + this.versionName));
             // ★★★ 1.5.0：**远古版本 / 归档版本统一用原石立方体图标**（用户指定）。
@@ -658,7 +656,7 @@ SeekBar.OnSeekBarChangeListener {
         } catch (Throwable ignored) {
         }
         this.currentControlPattern.setText((CharSequence)setting.controlLayout);
-        if (setting.javaSetting.autoSelect) {
+        if (setting.javaSetting.autoSelect || setting.javaSetting.name == null) {
             this.javaPathText.setText((CharSequence)this.context.getString(R.string.game_setting_ui_java_path_auto));
             this.checkJavaAuto.setChecked(true);
             this.checkJava8.setChecked(false);
@@ -666,7 +664,7 @@ SeekBar.OnSeekBarChangeListener {
             this.checkJava21.setChecked(false);
             this.checkJava25.setChecked(false);
         } else {
-            if (setting.javaSetting.name.equals("default")) {
+            if ("default".equals(setting.javaSetting.name)) {
                 this.javaPathText.setText((CharSequence)(AppManifest.JAVA_DIR + "/default"));
                 this.checkJavaAuto.setChecked(false);
                 this.checkJava8.setChecked(true);
@@ -674,7 +672,7 @@ SeekBar.OnSeekBarChangeListener {
                 this.checkJava21.setChecked(false);
                 this.checkJava25.setChecked(false);
             }
-            if (setting.javaSetting.name.equals("JRE17")) {
+            if ("JRE17".equals(setting.javaSetting.name)) {
                 this.javaPathText.setText((CharSequence)(AppManifest.JAVA_DIR + "/JRE17"));
                 this.checkJavaAuto.setChecked(false);
                 this.checkJava8.setChecked(false);
@@ -682,7 +680,7 @@ SeekBar.OnSeekBarChangeListener {
                 this.checkJava21.setChecked(false);
                 this.checkJava25.setChecked(false);
             }
-            if (setting.javaSetting.name.equals("JRE21")) {
+            if ("JRE21".equals(setting.javaSetting.name)) {
                 this.javaPathText.setText((CharSequence)(AppManifest.JAVA_DIR + "/JRE21"));
                 this.checkJavaAuto.setChecked(false);
                 this.checkJava8.setChecked(false);
@@ -690,7 +688,7 @@ SeekBar.OnSeekBarChangeListener {
                 this.checkJava21.setChecked(true);
                 this.checkJava25.setChecked(false);
             }
-            if (setting.javaSetting.name.equals("JRE25")) {
+            if ("JRE25".equals(setting.javaSetting.name)) {
                 this.javaPathText.setText((CharSequence)(AppManifest.JAVA_DIR + "/JRE25"));
                 this.checkJavaAuto.setChecked(false);
                 this.checkJava8.setChecked(false);
@@ -886,6 +884,7 @@ SeekBar.OnSeekBarChangeListener {
 
                 @Override
                 public void onPatternChange(String pattern) {
+                    if (binding || privateGameSetting == null) return;
                     VersionSettingUI.this.currentControlPattern.setText((CharSequence)pattern);
                     ((VersionSettingUI)VersionSettingUI.this).privateGameSetting.controlLayout = pattern;
                     GsonUtils.savePrivateGameSetting(VersionSettingUI.this.privateGameSetting, VersionSettingUI.this.activity.launcherSetting.gameFileDirectory + "/versions/" + VersionSettingUI.this.versionName + "/qcl.cfg");
@@ -896,39 +895,14 @@ SeekBar.OnSeekBarChangeListener {
     }
 
     public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+        if (binding || editingVersionPath() == null) return;
         if (compoundButton == this.checkIsolateSetting) {
-            String settingPath = this.activity.launcherSetting.gameFileDirectory + "/versions/" + this.versionName + "/qcl.cfg";
-            Log.e((String)"privateSettingPath", (String)settingPath);
-            if (b) {
-                this.enableSettingLayout();
-                if (!new File(settingPath).exists() || GsonUtils.getPrivateGameSettingFromFile(settingPath) == null) {
-                    try {
-                        this.privateGameSetting = (PrivateGameSetting)this.activity.privateGameSetting.clone();
-                    }
-                    catch (CloneNotSupportedException e) {
-                        e.printStackTrace();
-                    }
-                } else {
-                    Log.e((String)"setting", (String)"exist");
-                    this.privateGameSetting = GsonUtils.getPrivateGameSettingFromFile(settingPath);
-                }
-                this.privateGameSetting.enable = true;
-                GsonUtils.savePrivateGameSetting(this.privateGameSetting, settingPath);
-            } else {
-                this.disableSettingLayout();
-                if (new File(settingPath).exists() && GsonUtils.getPrivateGameSettingFromFile(settingPath) != null) {
-                    this.privateGameSetting.enable = false;
-                    try {
-                        GsonUtils.savePrivateGameSetting((PrivateGameSetting)this.privateGameSetting.clone(), settingPath);
-                    }
-                    catch (CloneNotSupportedException e) {
-                        e.printStackTrace();
-                    }
-                }
-                this.privateGameSetting = null;
+            if (!RendererSelection.setVersionEnabled(activity.privateGameSetting,editingVersionPath(),b)) {
+                Toast.makeText(context,R.string.q2_renderer_failure,Toast.LENGTH_LONG).show();
             }
-            this.onRefresh();
+            refresh(versionName);
         } else {
+            if (privateGameSetting == null) return;
             if (compoundButton == this.checkAutoRam && this.privateGameSetting != null) {
                 this.privateGameSetting.ramSetting.autoRam = b;
             }
@@ -966,17 +940,26 @@ SeekBar.OnSeekBarChangeListener {
     }
 
     @SuppressLint(value={"SetTextI18n"})
-    public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
-        if (seekBar == this.ramSeekBar && b && this.privateGameSetting != null) {
-            this.privateGameSetting.ramSetting.minRam = i;
-            this.privateGameSetting.ramSetting.maxRam = i;
-            this.editRam.setText((CharSequence)(i + ""));
+    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+        if (binding || !fromUser || this.privateGameSetting == null) return;
+        binding = true;
+        try {
+            if (seekBar == ramSeekBar) {
+                this.privateGameSetting.ramSetting.minRam = progress;
+                this.privateGameSetting.ramSetting.maxRam = progress;
+                editRam.setText(String.valueOf(progress));
+                editRam.setError(null);
+            } else if (seekBar == scaleFactorSeekBar) {
+                this.privateGameSetting.scaleFactor = (progress + 250) / 1000f;
+                editScaleFactor.setText(String.valueOf(progress / 10 + 25));
+                editScaleFactor.setError(null);
+            } else {
+                return;
+            }
+        } finally {
+            binding = false;
         }
-        if (seekBar == this.scaleFactorSeekBar && b && this.privateGameSetting != null) {
-            this.privateGameSetting.scaleFactor = ((float)i + 250.0f) / 1000.0f;
-            this.editScaleFactor.setText((CharSequence)(i / 10 + 25 + ""));
-        }
-        GsonUtils.savePrivateGameSetting(this.privateGameSetting, this.activity.launcherSetting.gameFileDirectory + "/versions/" + this.versionName + "/qcl.cfg");
+        GsonUtils.savePrivateGameSetting(this.privateGameSetting, editingVersionPath() + "/qcl.cfg");
     }
 
     public void onStartTrackingTouch(SeekBar seekBar) {
@@ -990,7 +973,8 @@ SeekBar.OnSeekBarChangeListener {
         if (this.versionName == null || this.versionName.isEmpty()) {
             return null;
         }
-        return this.activity.launcherSetting.gameFileDirectory + "/versions/" + this.versionName;
+        return new File(new File(this.activity.launcherSetting.gameFileDirectory, "versions"),
+                this.versionName).getPath();
     }
 
     private void showFullRendererDialog() {
@@ -999,23 +983,16 @@ SeekBar.OnSeekBarChangeListener {
                 this.activity.privateGameSetting, path, () -> rendererChanged(path));
     }
 
-    /** Sync only this page. Rebinding every control would fire unrelated settings writers. */
+    /** A picker opened from Play may just have enabled this version's independent settings. */
     public void rendererChanged(String path) {
-        if (path == null || !path.equals(editingVersionPath())) return;
-        PrivateGameSetting saved = com.qcl.launcher.launcher.q2.RendererSelection.version(path);
-        if (saved == null || !(saved.forceEnable || saved.enable)) return;
-        if (this.privateGameSetting != null) {
-            this.privateGameSetting.pojavLauncherSetting = saved.pojavLauncherSetting;
-        }
-        if (this.currentPojavRenderer != null) {
-            this.currentPojavRenderer.setText(com.qcl.launcher.launcher.q2.RendererSelection
-                    .label(this.activity.privateGameSetting, saved));
-        }
+        String editing = editingVersionPath();
+        if (path == null || editing == null || !new File(path).equals(new File(editing))) return;
+        reload(RendererSelection.version(path));
     }
 
     private void refreshRendererText() {
         if (this.currentPojavRenderer != null) {
-            this.currentPojavRenderer.setText(com.qcl.launcher.launcher.q2.RendererSelection
+            this.currentPojavRenderer.setText(RendererSelection
                     .label(this.activity.privateGameSetting, this.privateGameSetting));
         }
     }

@@ -9,4 +9,7 @@
     <string name="q2_update_failed">下载、校验或打开更新失败，当前应用未改动。</string>
     <string name="q2_update_auto">启动时自动检查二代更新</string>
     <string name="q2_update_about">更新设置</string>
+    <string name="q2_update_no_offer">已安装 %1$s，当前通道暂无新版。</string>
+    <string name="q2_update_unlisted">已安装 %1$s。更新清单尚未列出此版本。</string>
+    <string name="q2_update_versions">版本列表</string>
 </resources>
