@@ -3,30 +3,30 @@
   "packageName": "com.qcl.launcher.v2",
   "releases": [
     {
-      "versionCode": 1,
-      "versionName": "Alpha 1.0.0",
+      "versionCode": 9,
+      "versionName": "Alpha 1.0.8",
       "channel": "alpha",
-      "notes": "QCL 2 首次公开测试：支持从一代迁移、旧版中文补丁和 44 个旧版的手动保存与载入。测试前请备份存档。",
+      "notes": "保存和载入页新增历史存档、恢复和逐条删除。改善多处文字对比度，修复本机开服。新增内置微软授权页、Starling 入口和 GitHub 更新检查。请先备份存档，Android 7 请选择 32 位 ARM 或 x86 包。\n\nWorld history, restore and per-save deletion, improved text contrast, local server creation, in-app Microsoft authorization, Starling and GitHub update checks. Back up worlds first. Use arm or x86 on Android 7.",
       "artifacts": {
         "arm64": {
-          "bytes": 201596339,
-          "sha256": "5a6a05c8fa51326f2ca4744ccea0cc5c6eed63ba580a0774008de951a1710f94"
+          "bytes": 201979055,
+          "sha256": "020ec72fb96117906b29be0d965d2ec5ff8ae8740474787b4f07374c751cd312"
         },
         "arm": {
-          "bytes": 193396148,
-          "sha256": "2dabdfcc091f1c5935e58b0f61f8f856809ae28a63629e147de60c5608a0dcc8"
+          "bytes": 193930812,
+          "sha256": "c030614225e2ab507d0a7b0a2f32e6813b04510a1d5a100a9f1ce6c7f70fb1f5"
         },
         "x86_64": {
-          "bytes": 206027949,
-          "sha256": "bd048ff33a9737fb279498d18af0d1c385922b84c3e9f7dfa9acf9590688f1f7"
+          "bytes": 206410665,
+          "sha256": "ff0b446a29319179b611d9df4dc2a016d03c8962e3e56ae2ebcbf24ff04f8eb8"
         },
         "x86": {
-          "bytes": 187144833,
-          "sha256": "d17106168f95d316c7c597b485f7af30675b3df8ae28bfa779db005a19897d61"
+          "bytes": 187679497,
+          "sha256": "d56d8e95f4b4bfde4c3f3aaeb7eec4332c73c1b4327942b96c0117aadc369eae"
         },
         "universal": {
-          "bytes": 420193978,
-          "sha256": "a7a47e09e4682e753f7e4dded510123bb48e2db9fff6c265ba6de6777cbe388b"
+          "bytes": 420580790,
+          "sha256": "02c9500aea5f29be4865222b38775ac676d17b1f1b244f77fb09094ac1ed59bd"
         }
       }
     }
