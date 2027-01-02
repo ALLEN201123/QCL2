@@ -68,11 +68,15 @@ import java.io.File;
 import net.kdt.pojavlaunch.utils.Architecture;
 
 import com.qcl.launcher.R;
+import com.qcl.launcher.launcher.q2.SettingInput;
+import com.qcl.launcher.launcher.q2.RendererSelection;
 public class UniversalGameSettingUI
 extends BaseUI
 implements View.OnClickListener,
 CompoundButton.OnCheckedChangeListener,
 SeekBar.OnSeekBarChangeListener {
+    // Programmatic updates must not serialize the previous profile into the next version.
+    private boolean binding;
     public LinearLayout universalGameSettingUI;
     public static final int PICK_GAME_DIR_REQUEST = 1500;
     // ★★★ 1.5.0：版本隔离「警告」块的三个控件（isolateAlertLayout / isolateAlertText /
@@ -195,7 +199,7 @@ SeekBar.OnSeekBarChangeListener {
         this.actualRamText = (TextView)this.activity.findViewById(R.id.actual_ram_text);
         this.ramSeekBar.setMax(MemoryUtils.getMaxAllowedRam(this.context));
         this.ramProgressBar = (ProgressBar)this.activity.findViewById(R.id.ram_progress_bar);
-        this.ramProgressBar.setMax(MemoryUtils.getMaxAllowedRam(this.context));
+        this.ramProgressBar.setMax(MemoryUtils.getTotalDeviceMemory(this.context));
         this.scaleFactorSeekBar = (SeekBar)this.activity.findViewById(R.id.edit_scale_factor);
         this.editScaleFactor = (EditText)this.activity.findViewById(R.id.edit_scale_factor_text);
         this.scaleFactorSeekBar.setMax(750);
@@ -217,6 +221,7 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable editable) {
+                if (binding) return;
                 UniversalGameSettingUI.this.activity.privateGameSetting.server = UniversalGameSettingUI.this.editServer.getText().toString();
                 GsonUtils.savePrivateGameSetting(UniversalGameSettingUI.this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
             }
@@ -231,6 +236,7 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable editable) {
+                if (binding) return;
                 UniversalGameSettingUI.this.activity.privateGameSetting.extraJavaFlags = UniversalGameSettingUI.this.editJVMArgs.getText().toString();
                 GsonUtils.savePrivateGameSetting(UniversalGameSettingUI.this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
             }
@@ -263,6 +269,7 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable editable) {
+                if (binding) return;
                 UniversalGameSettingUI.this.activity.privateGameSetting.gameDirSetting.path = UniversalGameSettingUI.this.editGameDir.getText().toString();
                 GsonUtils.savePrivateGameSetting(UniversalGameSettingUI.this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
             }
@@ -279,15 +286,12 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable s) {
-                if (!UniversalGameSettingUI.this.editRam.getText().toString().equals("")) {
-                    UniversalGameSettingUI.this.activity.privateGameSetting.ramSetting.minRam = Integer.parseInt(UniversalGameSettingUI.this.editRam.getText().toString());
-                    UniversalGameSettingUI.this.activity.privateGameSetting.ramSetting.maxRam = Integer.parseInt(UniversalGameSettingUI.this.editRam.getText().toString());
-                    UniversalGameSettingUI.this.ramSeekBar.setProgress(Integer.parseInt(UniversalGameSettingUI.this.editRam.getText().toString()));
-                } else {
-                    UniversalGameSettingUI.this.activity.privateGameSetting.ramSetting.minRam = 0;
-                    UniversalGameSettingUI.this.activity.privateGameSetting.ramSetting.maxRam = 0;
-                    UniversalGameSettingUI.this.ramSeekBar.setProgress(0);
-                }
+                if (binding || UniversalGameSettingUI.this.activity.privateGameSetting == null) return;
+                int amount = SettingInput.number(editRam,0,ramSeekBar.getMax());
+                if (amount < 0) return;
+                UniversalGameSettingUI.this.activity.privateGameSetting.ramSetting.minRam = amount;
+                UniversalGameSettingUI.this.activity.privateGameSetting.ramSetting.maxRam = amount;
+                ramSeekBar.setProgress(amount);
                 GsonUtils.savePrivateGameSetting(UniversalGameSettingUI.this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
             }
         });
@@ -301,13 +305,11 @@ SeekBar.OnSeekBarChangeListener {
             }
 
             public void afterTextChanged(Editable s) {
-                if (!UniversalGameSettingUI.this.editScaleFactor.getText().toString().equals("")) {
-                    UniversalGameSettingUI.this.activity.privateGameSetting.scaleFactor = (float)Integer.parseInt(UniversalGameSettingUI.this.editScaleFactor.getText().toString()) / 100.0f;
-                    UniversalGameSettingUI.this.scaleFactorSeekBar.setProgress(Integer.parseInt(UniversalGameSettingUI.this.editScaleFactor.getText().toString()) * 10 - 250);
-                } else {
-                    UniversalGameSettingUI.this.activity.privateGameSetting.scaleFactor = 0.25f;
-                    UniversalGameSettingUI.this.scaleFactorSeekBar.setProgress(0);
-                }
+                if (binding || UniversalGameSettingUI.this.activity.privateGameSetting == null) return;
+                int amount = SettingInput.number(editScaleFactor,25,100);
+                if (amount < 0) return;
+                UniversalGameSettingUI.this.activity.privateGameSetting.scaleFactor = amount / 100f;
+                scaleFactorSeekBar.setProgress(amount * 10 - 250);
                 GsonUtils.savePrivateGameSetting(UniversalGameSettingUI.this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
             }
         });
@@ -367,6 +369,7 @@ SeekBar.OnSeekBarChangeListener {
     }
 
     public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+        if (binding || activity.privateGameSetting == null) return;
         if (buttonView == this.checkAutoRam) {
             this.activity.privateGameSetting.ramSetting.autoRam = isChecked;
         }
@@ -499,6 +502,17 @@ SeekBar.OnSeekBarChangeListener {
 
     @SuppressLint(value={"SetTextI18n"})
     private void init() {
+        binding = true;
+        try {
+            bindGlobal();
+            editRam.setError(null);
+            editScaleFactor.setError(null);
+        } finally {
+            binding = false;
+        }
+    }
+
+    private void bindGlobal() {
         this.refresh();
         this.checkAutoRam.setChecked(this.activity.privateGameSetting.ramSetting.autoRam);
         this.ramProgressBar.setProgress(MemoryUtils.getTotalDeviceMemory(this.context) - MemoryUtils.getFreeDeviceMemory(this.context));
@@ -551,7 +565,7 @@ SeekBar.OnSeekBarChangeListener {
         this.launchByPojav.setChecked(true);
         this.currentLauncher.setText(this.context.getText(R.string.game_setting_ui_game_launcher_pojav));
         if (this.currentPojavRenderer != null) {
-            this.currentPojavRenderer.setText(com.qcl.launcher.launcher.q2.RendererSelection
+            this.currentPojavRenderer.setText(RendererSelection
                     .label(this.activity.privateGameSetting, null));
         }
     }
@@ -571,10 +585,10 @@ SeekBar.OnSeekBarChangeListener {
             DetailsToggle.toggle(this.gameLauncherSetting, this.showGameLauncher);
         }
         if (v == this.showPojavRendererSetting) {
-            com.qcl.launcher.launcher.q2.RendererPanel.show(this.activity,
-                    this.activity.privateGameSetting, null, false, () -> {
+            com.qcl.launcher.launcher.q2.RendererPanel.showGlobal(this.activity,
+                    this.activity.privateGameSetting, this.activity.launcherSetting.gameFileDirectory, () -> {
                         if (this.currentPojavRenderer != null) {
-                            this.currentPojavRenderer.setText(com.qcl.launcher.launcher.q2.RendererSelection
+                            this.currentPojavRenderer.setText(RendererSelection
                                     .label(this.activity.privateGameSetting, null));
                         }
                     });
@@ -648,14 +662,23 @@ SeekBar.OnSeekBarChangeListener {
 
     @SuppressLint(value={"SetTextI18n"})
     public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-        if (seekBar == this.ramSeekBar && fromUser) {
-            this.activity.privateGameSetting.ramSetting.minRam = progress;
-            this.activity.privateGameSetting.ramSetting.maxRam = progress;
-            this.editRam.setText((CharSequence)(progress + ""));
-        }
-        if (seekBar == this.scaleFactorSeekBar && fromUser) {
-            this.activity.privateGameSetting.scaleFactor = ((float)progress + 250.0f) / 1000.0f;
-            this.editScaleFactor.setText((CharSequence)(progress / 10 + 25 + ""));
+        if (binding || !fromUser || this.activity.privateGameSetting == null) return;
+        binding = true;
+        try {
+            if (seekBar == ramSeekBar) {
+                this.activity.privateGameSetting.ramSetting.minRam = progress;
+                this.activity.privateGameSetting.ramSetting.maxRam = progress;
+                editRam.setText(String.valueOf(progress));
+                editRam.setError(null);
+            } else if (seekBar == scaleFactorSeekBar) {
+                this.activity.privateGameSetting.scaleFactor = (progress + 250) / 1000f;
+                editScaleFactor.setText(String.valueOf(progress / 10 + 25));
+                editScaleFactor.setError(null);
+            } else {
+                return;
+            }
+        } finally {
+            binding = false;
         }
         GsonUtils.savePrivateGameSetting(this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
     }

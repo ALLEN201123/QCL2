@@ -4,11 +4,11 @@
 
 | 项 | 值 |
 | --- | --- |
-| 应用名 / 版本 | QCL 2 / Alpha 1.0.6（versionCode 7） |
+| 应用名 / 版本 | QCL 2 / Alpha 1.0.7（versionCode 8） |
 | Android 安装包名 | `com.qcl.launcher.v2` |
 | Java / JNI 命名空间 | `com.qcl.launcher`，保留一代 JNI 绑定 |
 | 最低 / 目标 API | arm（armeabi-v7a）和 x86 独立包 24 / 34；arm64、x86_64、all 为 26 / 34 |
-| 上一版 1.0.5 源码 | [7d72f2d0c8f5](https://github.com/ALLEN201123/QCL2/tree/qcl2-alpha-1.0.5) · [源码 ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/QCL2-Alpha-1.0.5-source.zip) · [SHA-256](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.5/SHA256SUMS.txt) |
+| 上一版 1.0.6 源码 | [5a1b23e21615](https://github.com/ALLEN201123/QCL2/tree/qcl2-alpha-1.0.6) · [源码 ZIP](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.6/QCL2-Alpha-1.0.6-source.zip) · [SHA-256](https://github.com/ALLEN201123/QCL2/releases/download/qcl2-alpha-1.0.6/SHA256SUMS.txt) |
 | 初始源码基线 | `0582c674432d29cb70467cdec49b5ab2cdc05cef` |
 | 输入与渲染基线 | QCL 1.7.6 · `6f9dbdc4ad808afae0e7b3fc9d396cb54af776d1` |
 | CE 资料 | `f02b4350cbb2e5c6df4295f07e2a61ae1140dc9a` 的本地索引和可读取对象，非完整检出 |
@@ -39,7 +39,7 @@ Python 3.9+、JDK 17。`check_alpha.py` 优先使用 Gradle 缓存中本项目�
 python -B -X utf8 tools/verify_input.py
 python -B -X utf8 tools/renderer/verify_gl4es.py
 python -B -X utf8 tools/check_alpha.py
-python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.6-arm.apk
+python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.7-arm.apk
 ```
 
 - `verify_input.py` 核对输入与渲染锁中的 530 个文件以及 5 个仅作路径或品牌调整的适配文件。提供 APK 时还核对相应 ABI 的原生库、Java、LWJGL、触控资源与注入组件。锁文件为 `tools/input-1.7.6.json`。
@@ -59,7 +59,7 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.6-arm.apk
 - 源码不包含维护者的客户端 ID。只有受信任的构建进程才从环境变量 `QCL2_OAUTH_CLIENT_ID` 读取本项目的公开客户端 ID，Gradle 将其写入 `string/oauth_api_key`。请勿在源码、命令行或日志中写出实际值，不给外部 PR 传入发布变量。缺少此变量的 Alpha 保留开发者测试入口；分支项目请注册并申请自己的 ID。
 - 分发 APK 即意味着其中的[公开标识符](https://www.rfc-editor.org/rfc/rfc6749#section-2.2)可被读取。构建注入不等于加密。设备码、令牌、账户密码和客户端密钥均不得写入源码、构建日志或安装包。发布前核对签名和应用 ID 的匹配结果，不打印其值。
 - 获得客户端 ID、通过格式校验、模拟登录和验证玩家拥有游戏是不同的事。准备发布时，应对每个启动及联网入口分别测试无账号、无许可、会话失效、拒绝授权、账户切换和验证服务不可用，确保这些情况不能降级为未验证的游戏访问。
-- [二代版本清单](../releases/qcl2_version.json)是手机检查更新的依据。`tools/qcl2_version.example.json` 只用于核对本次五种架构的安装包。发布源码或更新快照都不会修改线上的更新清单。
+- [二代版本清单](https://github.com/ALLEN201123/QCL2/blob/main/docs/releases/qcl2_version.json)是手机检查更新的依据。`tools/qcl2_version.example.json` 只用于核对本次五种架构的安装包。发布源码或更新快照都不会修改线上的更新清单。
 - 图标是独立的矢量暂定稿，见 `qcl2-preview.svg`。更换正式标识时须同步普通、自适应和单色图层，不要改动游戏触控实现。
 
 ## 界面回归
@@ -89,3 +89,9 @@ python -B -X utf8 tools/check_alpha.py ..\QCL2-Alpha-1.0.6-arm.apk
 - `AgentFiles.prepare` 返回实际可用的组件。`DomainRoutes` 用四种 ABI 检查组合、损坏、缺失、已校验缓存及 28 个保护条件。它不启动游戏 JVM，也不替代设备测试。
 - 字节级构建使用 JDK 17、NDK 27.3.13750724，打包时用 CPython 3.12.10、zlib 1.3.1。其他压缩器可能生成内容相同但摘要不同的 JAR。不要为了通过校验而改摘要表；先比对内部条目和工具链。
 - 建议回归：用存档副本在 `c0.24_st_03` 和 `in-20100223` 只开选档，保存、退出、重启后再载入；关闭选档应恢复原行为。检查 `20100227` 未被接管。
+
+## Alpha 1.0.7：渲染器选择与更新入口
+
+- [渲染器复测说明](../../tools/renderer/README.md)包括长按启动、版本和全局三条路径。用独立测试目录模拟旧的空值、只读、并发更改、缺少库和自定义版本名，确认失败时没有改写配置。Android 7 保留 Holy-GL4ES 限制。
+- 手动检查时区分「当前已安装」「清单尚未收录」「没有更高版本」与网络错误。首个入口即使返回 HTTP 200，也可能仍是旧清单；无有效升级时重试备用入口。旧客户端不具备此修正。
+- 源码 ZIP 内的 `tools/qcl2_version.example.json` 是离线测试样本，不是线上配置。解压后可运行 `python -B tools/qcl2_release.py check --file tools/qcl2_version.example.json`。运行中使用的是仓库主分支单独维护的更新清单；构建 APK 或上传预发布附件不会切换清单。

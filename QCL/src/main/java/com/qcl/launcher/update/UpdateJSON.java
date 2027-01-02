@@ -27,7 +27,22 @@ public final class UpdateJSON {
 
     static LauncherVersion select(String raw,String installed,String arch,int code,String current)
             throws IOException {
-        if(!APPLICATION.equals(installed) || raw==null || raw.length()>LIMIT || code<1)
+        return inspect(raw,installed,arch,code,current).offer;
+    }
+
+    /** A readable feed need not include this installed version or this ABI. */
+    static final class Selection {
+        final LauncherVersion offer;
+        final boolean includesInstalled;
+        Selection(LauncherVersion offer,boolean includesInstalled) {
+            this.offer=offer;
+            this.includesInstalled=includesInstalled;
+        }
+    }
+
+    static Selection inspect(String raw,String installed,String arch,int code,String current)
+            throws IOException {
+        if(!APPLICATION.equals(installed) || raw==null || raw.length()>LIMIT || code<1 || current==null)
             throw new IOException("Invalid feed");
         String abi="all".equals(arch) ? "universal" : arch;
         if(abi==null || !abi.matches("arm64|arm|x86_64|x86|universal")) throw new IOException("Unknown ABI");
@@ -40,10 +55,11 @@ public final class UpdateJSON {
             boolean alpha=current.startsWith("Alpha ");
             boolean beta=alpha || current.startsWith("Beta ");
             LauncherVersion best=null;
+            boolean listed=false;
             for(JsonElement e:list) {
                 JsonObject item=e.getAsJsonObject();
                 int next=number(item,"versionCode");
-                if(next<=code || (best!=null && next<=best.versionCode)) continue;
+                if(next<code || (best!=null && next<=best.versionCode && next!=code)) continue;
                 String name=field(item,"versionName");
                 String channel=field(item,"channel");
                 if(!name.matches("(?:(?:Alpha|Beta) )?[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,4}"))
@@ -61,9 +77,13 @@ public final class UpdateJSON {
                 String notes=item.has("notes")?field(item,"notes"):"";
                 if(size>LauncherVersion.MAX_BYTES || !sha.matches("[0-9a-f]{64}") || notes.length()>2000)
                     throw new IOException("Invalid asset");
+                if(next==code) {
+                    if(name.equals(current)) listed=true;
+                    continue; // Identical codes must never prompt a reinstall.
+                }
                 best=new LauncherVersion(name,next,notes,abi,sha,size);
             }
-            return best;
+            return new Selection(best,listed);
         } catch(RuntimeException invalid) {
             throw new IOException("Invalid feed",invalid);
         }

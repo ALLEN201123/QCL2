@@ -123,10 +123,12 @@ public final class Toolbox {
         tile(d,R.drawable.qcl_line_group,R.string.q2_language,this::language);
         tile(d,R.drawable.q2_bell,R.string.q2_updates,()->{
             android.content.SharedPreferences p=a.getSharedPreferences("qcl2_update",0);
-            new AlertDialog.Builder(a).setTitle(R.string.q2_update_about)
+            new AlertDialog.Builder(a).setTitle(a.getString(R.string.q2_update_about)
+                    +" · "+a.getString(R.string.q2_build_version))
                 .setMultiChoiceItems(new String[]{a.getString(R.string.q2_update_auto)},
                         new boolean[]{p.getBoolean("automatic",true)},
                         (m,i,on)->p.edit().putBoolean("automatic",on).apply())
+                .setNeutralButton(R.string.q2_update_versions,(m,i)->PublicReleases.open(a))
                 .setPositiveButton(R.string.q2_updates,(m,i)->{
                     if(a.updateChecker!=null)a.updateChecker.checkManually(null);
                 }).setNegativeButton(android.R.string.ok,null).show();

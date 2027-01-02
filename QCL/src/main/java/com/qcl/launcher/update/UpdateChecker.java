@@ -55,16 +55,18 @@ public final class UpdateChecker {
     private void request() {
         LauncherVersion next=null;
         int status=R.string.q2_update_offline;
-        boolean missing=false;
+        boolean missing=false, readable=false, listed=false;
         try {
             String id=activity.getPackageName();
             PackageInfo app=activity.getPackageManager().getPackageInfo(id,0);
             String abi=activity.getString(R.string.q2_build_abi);
             for(String url:FEEDS) {
                 if(closed)return;
-                HttpsURLConnection c=(HttpsURLConnection)new URL(url).openConnection();
+                HttpsURLConnection c=null;
                 try {
+                    c=(HttpsURLConnection)new URL(url).openConnection();
                     connection=c;
+                    if(closed)return;
                     c.setRequestProperty("User-Agent","QCL2-Android");
                     if ("api.github.com".equals(c.getURL().getHost())) {
                         c.setRequestProperty("Accept","application/vnd.github.raw+json");
@@ -75,14 +77,22 @@ public final class UpdateChecker {
                     if(http==404) { missing=true;continue; }
                     if(http!=200 || c.getContentLengthLong()>UpdateJSON.LIMIT)continue;
                     try(InputStream in=c.getInputStream()) {
-                        next=UpdateJSON.select(UpdateJSON.read(in),id,abi,app.versionCode,app.versionName);
-                        status=0; break;
+                        UpdateJSON.Selection selection=UpdateJSON.inspect(
+                                UpdateJSON.read(in),id,abi,app.versionCode,app.versionName);
+                        readable=true;
+                        listed|=selection.includesInstalled;
+                        next=selection.offer;
+                        // A cached 200 can still name an older build. Check the other
+                        // official endpoint unless we already found an upgrade.
+                        if(next!=null)break;
                     }
                 } catch(IOException|RuntimeException unavailable) {
-                    // Only a successfully parsed, matching QCL 2 feed can say "up to date".
-                } finally { connection=null; c.disconnect(); }
+                    // Keep an earlier valid answer if the other endpoint is unavailable.
+                } finally { connection=null; if(c!=null)c.disconnect(); }
             }
-            if(missing && status!=0)status=R.string.q2_update_unpublished;
+            if(next!=null || listed)status=0;
+            else if(readable)status=R.string.q2_update_unlisted;
+            else if(missing)status=R.string.q2_update_unpublished;
         } catch(Exception unavailable) {
             status=R.string.q2_update_offline;
         }
@@ -98,7 +108,13 @@ public final class UpdateChecker {
         ArrayList<UpdateCallback> notify=new ArrayList<>(callbacks);callbacks.clear();
         for(UpdateCallback c:notify)c.onFinish(status==0 && next==null);
         if(next==null) {
-            if(explicit)toast(status==0?R.string.update_not_exist:status);
+            if(explicit) {
+                if(status==0 || status==R.string.q2_update_unlisted) {
+                    int message=status==0?R.string.q2_update_no_offer:status;
+                    Toast.makeText(activity,activity.getString(message,
+                            activity.getString(R.string.q2_build_version)),Toast.LENGTH_LONG).show();
+                } else toast(status);
+            }
         } else if((explicit || prefs.getInt("skip",-1)!=next.versionCode)
                 && (active==null || !active.showing())) {
             active=new UpdateDialog(activity,next,prefs);active.show();

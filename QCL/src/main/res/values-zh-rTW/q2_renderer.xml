@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="q2_renderer_title">算繪器</string>
-    <string name="q2_renderer_global">全域設定 · 已啟用獨立設定的版本不受影響</string>
+    <string name="q2_renderer_title">選擇算繪器</string>
+    <string name="q2_renderer_global">全域設定 · 只影響跟隨全域設定的版本</string>
     <string name="q2_renderer_version">僅此版本 · %1$s</string>
     <string name="q2_renderer_isolate">選擇後將啟用此版本的獨立設定，之前儲存的獨立選項也會生效。</string>
     <string name="q2_renderer_nougat">Android 7 固定使用 Holy GL4ES。為 Android 8 及以上儲存的選擇不會被改寫。</string>
@@ -18,7 +18,46 @@
     <string name="q2_renderer_saved">下次啟動使用 %1$s</string>
     <string name="q2_renderer_proceed">仍要使用</string>
     <string name="q2_renderer_advanced">進階 · 全域設定 · 下次啟動套用</string>
-    <string name="q2_renderer_plugins">為外部算繪器外掛啟用 SFPEW 固定管線相容層。內建算繪器會自動處理。</string>
+    <string name="q2_renderer_plugins">為外掛算繪器和 MobileGlues 啟用 SFPEW 固定管線相容層。其他內建算繪器會自動處理。</string>
     <string name="q2_renderer_relaxed">放寬 SFPEW 上下文檢查。僅在每個執行緒只使用一個 GL 上下文時開啟。</string>
     <string name="q2_renderer_mod_warning">△ Sodium/Embeddium (%1$s) 在 GL4ES 下可能當機，建議先停用此模組。</string>
+    <string name="q2_renderer_apply">套用</string>
+    <string name="q2_renderer_cancel">取消</string>
+    <string name="q2_renderer_close">知道了</string>
+    <string name="q2_renderer_back">返回</string>
+    <string name="q2_renderer_review">確認套用</string>
+    <string name="q2_renderer_review_title">套用前確認</string>
+    <string name="q2_renderer_saved_options">全域相容設定已儲存</string>
+    <string name="q2_renderer_loading">正在檢查可用的算繪器…</string>
+    <string name="q2_renderer_saving">儲存中…</string>
+    <string name="q2_renderer_failed">無法讀取設定，請檢查設定檔和儲存權限。原設定未更動。</string>
+    <string name="q2_renderer_conflict">無法套用。請重新開啟面板，確認設定和算繪程式庫是否已變更。</string>
+    <string name="q2_renderer_retry">重新讀取</string>
+    <string name="q2_renderer_unsupported">超出範圍</string>
+    <string name="q2_renderer_absent">缺少程式庫</string>
+    <string name="q2_renderer_unknown">未識別出遊戲版本，請對照建議範圍後選擇。</string>
+    <string name="q2_renderer_unlisted">已儲存的 %1$s 不在清單中。可重新選擇或取消以保留原設定。</string>
+    <string name="q2_renderer_match">建議版本</string>
+    <string name="q2_renderer_source">算繪程式庫</string>
+    <string name="q2_renderer_global_short">全域預設</string>
+    <string name="q2_renderer_version_short">僅此版本</string>
+    <string name="q2_renderer_following">跟隨全域</string>
+    <string name="q2_renderer_inherit">跟隨全域 · %1$s</string>
+    <string name="q2_renderer_inherit_hint">只讓算繪器跟隨全域，保留本版本的 Java、記憶體及按鍵設定。</string>
+    <string name="q2_renderer_current_name">目前：%1$s</string>
+    <string name="q2_renderer_draft">尚未套用</string>
+    <string name="q2_renderer_next">下次啟動：%1$s</string>
+    <string name="q2_renderer_settings">相容設定</string>
+    <string name="q2_renderer_options_hint">這些選項會影響所有版本，套用後下次啟動時使用。取消不會儲存。</string>
+    <string name="q2_renderer_global_change">相容設定的變更也會影響其他版本。</string>
+    <string name="q2_renderer_vulkan">此裝置未回報 Vulkan 支援，Zink 可能無法啟動。</string>
+    <string name="q2_renderer_pipeline">1.17 以前的版本建議在「相容設定」開啟外掛 SFPEW，或使用固定管線模擬模組。</string>
+    <string name="q2_renderer_holy">適合遠古版本和舊裝置。部分新算繪模組需要更高的 OpenGL 版本。</string>
+    <string name="q2_renderer_krypton">大多數版本可先試這個。兼顧遠古版固定管線與較新的 OpenGL 功能。</string>
+    <string name="q2_renderer_zink">透過 Vulkan 執行 OpenGL，需要裝置上可用的 Vulkan 驅動程式。</string>
+    <string name="q2_renderer_virgl">使用 Mesa 轉譯，可作為相容性備選。效能視裝置而定。</string>
+    <string name="q2_renderer_freedreno">僅適用於支援的高通 Adreno 616–660，請先確認 GPU 型號。</string>
+    <string name="q2_renderer_vgpu">適合嘗試 1.16.5 及更早的版本。</string>
+    <string name="q2_renderer_mg">將圖形呼叫轉為 OpenGL ES。舊版遊戲可能需要 SFPEW 相容層。</string>
+    <string name="q2_renderer_hint">長按「啟動遊戲」可選擇本版本的算繪器。</string>
 </resources>

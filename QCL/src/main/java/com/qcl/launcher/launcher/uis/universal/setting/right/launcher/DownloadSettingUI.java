@@ -97,6 +97,7 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
         }
         this.checkUpdateRow = (LinearLayout) this.activity.findViewById(R.id.check_update_row);
         this.checkUpdateState = (TextView) this.activity.findViewById(R.id.check_update_state);
+        if (this.checkUpdateState != null) this.checkUpdateState.setText(R.string.q2_build_version);
         if (this.checkUpdateRow != null) {
             this.checkUpdateRow.setOnClickListener(new View.OnClickListener(){
                 @Override
@@ -171,9 +172,8 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
                                     DownloadSettingUI.this.checkUpdateRow.setClickable(true);
                                 }
                                 if (DownloadSettingUI.this.checkUpdateState != null) {
-                                    DownloadSettingUI.this.checkUpdateState.setText(noUpdate
-                                            ? DownloadSettingUI.this.activity.getString(R.string.setting_check_update_none)
-                                            : "");
+                                    // The settings row describes the installed app, not the remote feed.
+                                    DownloadSettingUI.this.checkUpdateState.setText(R.string.q2_build_version);
                                 }
                             }
                             catch (Throwable ignored) {

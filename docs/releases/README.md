@@ -1,10 +1,10 @@
 # QCL 2 · 版本发布与升级
 
-当前版本见[二代发布索引](qcl2_version.json)。手机在进入首页时检查，也可从**工具 → 检查更新**手动检查或关掉自动检查。这是客户端拉取，不会静默安装，也不向一代用户推送。
+已发布的版本见 [GitHub Releases](https://github.com/ALLEN201123/QCL2/releases)，可由旧客户端发现的版本则取决于[二代更新索引](https://github.com/ALLEN201123/QCL2/blob/main/docs/releases/qcl2_version.json)。手机在进入首页时检查，也可从**工具 → 检查更新**手动检查或关掉自动检查。这是客户端拉取，不会静默安装，也不向一代用户推送。
 
 ## 哪个版本会收到提示
 
-- 只接受 `com.qcl.launcher.v2` 的 schema 2 清单。主地址为 [main 分支原始文件](https://raw.githubusercontent.com/ALLEN201123/QCL2/main/docs/releases/qcl2_version.json)。失败时再通过 GitHub Contents API 读取同一文件。没有借用一代或 CE 服务器。
+- 只接受 `com.qcl.launcher.v2` 的 schema 2 清单。主地址为 [main 分支原始文件](https://raw.githubusercontent.com/ALLEN201123/QCL2/main/docs/releases/qcl2_version.json)。从 1.0.7 起，读取失败或首个响应没有可用升级时，会再通过 GitHub Contents API 读取同一文件。1.0.0 至 1.0.6 对有效的旧清单不会自动重试；需确保主入口同步。没有借用一代或 CE 服务器。
 - Alpha 接收 Alpha、Beta 及稳定版；Beta 接收 Beta 和稳定版；稳定版只接收稳定版。选兼容通道中有当前架构文件、且 `versionCode` 大于本机的最高版本。`all` 对应 `universal`。跳过只影响启动时检查，不影响手动检查。
 - 下载地址由客户端根据仓库、版本和架构拼出，清单不接受外部下载地址。下载时核对字节数与 SHA-256，安装前核对包名、版本和当前安装签名，最后交给 Android 确认。断网和清单无效不代表“已经是最新版”。
 - 公开版本证书 SHA-256：`2c319796bc0bb73bf1e4b67b909226ebf828d14adffc05c36a93d6cabe91473b`。这是**证书指纹**，每个 APK 自身的 SHA-256 都不同。

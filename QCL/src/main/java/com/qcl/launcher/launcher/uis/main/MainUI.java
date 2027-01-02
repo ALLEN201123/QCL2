@@ -354,17 +354,26 @@ public class MainUI extends BaseUI implements View.OnClickListener, AdapterView.
         if (startLastLogUI != null) {
             startLastLogUI.setOnClickListener(this);
         }
-        // ★★★★★ 1.5.8：公告正文「展开 / 收起」。
-        //
-        //   为什么加：公告正文有 600~1600 字，原布局里 announcement_container
-        //   是 match_parent 高度，正文会把整块内容区顶满（用户实测截图：
-        //   公告铺满半个屏幕，把版本选择器和启动按钮都压在下面）。
-        //   现在默认只显示 6 行，点这里看全文。
+        // One gesture opens the version-scoped picker; normal taps still follow the launch path.
+        startGame.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host,
+                    android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host,info);
+                info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
+                        android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK,
+                        activity.getText(R.string.q2_renderer_hint)));
+            }
+        });
         startGame.setOnLongClickListener(v -> {
             final String vPath = activity.publicGameSetting == null
                     ? null : activity.publicGameSetting.currentVersion;
-            com.qcl.launcher.launcher.q2.RendererPanel.show(activity,
-                    activity.privateGameSetting, vPath, () -> {
+            final String root = activity.launcherSetting.gameFileDirectory;
+            com.qcl.launcher.launcher.q2.RendererPanel.fromPlay(activity,
+                    activity.privateGameSetting, vPath, root,
+                    () -> !disposed && activity.publicGameSetting != null
+                            && java.util.Objects.equals(root,activity.launcherSetting.gameFileDirectory)
+                            && java.util.Objects.equals(vPath,activity.publicGameSetting.currentVersion),
+                    () -> {
                         if (activity.uiManager != null && activity.uiManager.gameManagerUI != null
                                 && activity.uiManager.gameManagerUI.gameManagerUIManager != null
                                 && activity.uiManager.gameManagerUI.gameManagerUIManager.versionSettingUI != null) {
@@ -1637,14 +1646,10 @@ public static void markLocalCapeChanged() {
                 }
                 return;
             }
-            String settingPath = activity.publicGameSetting.currentVersion + "/qcl.cfg";
-            String finalPath;
-            if (new File(settingPath).exists() && GsonUtils.getPrivateGameSettingFromFile(settingPath) != null && (GsonUtils.getPrivateGameSettingFromFile(settingPath).forceEnable || GsonUtils.getPrivateGameSettingFromFile(settingPath).enable)) {
-                finalPath = settingPath;
-            }
-            else {
-                finalPath = AppManifest.SETTING_DIR + "/private_game_setting.json";
-            }
+            String rendererVersionPath = activity.publicGameSetting.currentVersion;
+            String finalPath = com.qcl.launcher.launcher.q2.RendererSelection.active(
+                    com.qcl.launcher.launcher.q2.RendererSelection.version(rendererVersionPath))
+                    ? rendererVersionPath + "/qcl.cfg" : AppManifest.SETTING_DIR + "/private_game_setting.json";
             Bundle bundle = new Bundle();
             bundle.putString("setting_path",finalPath);
             bundle.putBoolean("test",false);

@@ -73,8 +73,8 @@ android {
         applicationId "com.qcl.launcher.v2"
         minSdk (rootProject.ext.qcl2Nougat32 ? 24 : 26)
         targetSdk 34
-        versionCode 7
-        versionName "Alpha 1.0.6"
+        versionCode 8
+        versionName "Alpha 1.0.7"
 
         def client = (System.getenv('QCL2_OAUTH_CLIENT_ID') ?: '').trim()
         if (client && !(client ==~ /(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)) {
