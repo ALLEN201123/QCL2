@@ -1,12 +1,12 @@
 # QCL 2 · 账户与数据 / Accounts and data
 
-[简体中文首页](../../README.md) · [English home](../../README_EN.md) · [Alpha 1.0.6](../../RELEASE_NOTES.md)
+[简体中文首页](../../README.md) · [English home](../../README_EN.md) · [Alpha 1.0.7](../../RELEASE_NOTES.md)
 
 > **非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，与二者无关联。**
 >
 > NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
-适用版本：**Quanta Craft Launcher 2 · Alpha 1.0.6**。维护与发布责任人 / Maintainer and publisher: [ALLEN201123](https://github.com/ALLEN201123) · [公开项目工单 / Public support ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose)
+适用版本：**Quanta Craft Launcher 2 · Alpha 1.0.7**。维护与发布责任人 / Maintainer and publisher: [ALLEN201123](https://github.com/ALLEN201123) · [公开项目工单 / Public support ticket](https://github.com/ALLEN201123/QCL2/issues/new/choose)
 
 ## 身份验证与游戏许可
 
@@ -37,5 +37,5 @@ Microsoft 登录流程会与 Microsoft、Xbox 和 Minecraft 服务通信，获�
 ## 可核对的依据 / References
 
 - [Minecraft EULA](https://www.minecraft.net/en-us/eula) · [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines) · [AppID Review](https://aka.ms/mce-reviewappid) · [Microsoft device code flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code)
-- Alpha 1.0.6：[启动账户检查 / Launch checks](../../QCL/src/main/java/com/qcl/launcher/launcher/launch/check/CheckAccountTask.java) · [设备代码 / Device flow](../../QCL/src/main/java/com/qcl/launcher/auth/microsoft/MsaDeviceCode.java) · [构建时标识 / Build-time ID](../../QCL/src/main/java/com/qcl/launcher/auth/microsoft/OAuthClient.java)
+- Alpha 1.0.7：[启动账户检查 / Launch checks](../../QCL/src/main/java/com/qcl/launcher/launcher/launch/check/CheckAccountTask.java) · [设备代码 / Device flow](../../QCL/src/main/java/com/qcl/launcher/auth/microsoft/MsaDeviceCode.java) · [构建时标识 / Build-time ID](../../QCL/src/main/java/com/qcl/launcher/auth/microsoft/OAuthClient.java)
 - [账户保存 / Account storage](../../QCL/src/main/java/com/qcl/launcher/launcher/uis/account/AccountUI.java) · [应用目录 / App directories](../../QCL/src/main/java/com/qcl/launcher/manifest/AppManifest.java) · [数据写入 / Serialization](../../QCL/src/main/java/com/qcl/launcher/utils/gson/GsonUtils.java)

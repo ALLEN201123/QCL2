@@ -32,9 +32,13 @@ python -B tools/renderer/verify_gl4es.py --execute QCL2-Alpha-1.0.4-universal.ap
 
 ## 实际选择与测试
 
-- 长按启动或进入版本设置，只改选中的版本。首次选择会启用独立设置。通用设置只写全局；未启用的版本配置不覆盖全局选择。Android 7.x 仅展示实际走的 Holy，不把兼容选择写回原配置。
+- [实例版本识别](../../QCL/src/main/java/com/qcl/launcher/launcher/q2/RendererVersion.java)优先读取游戏元数据。文件夹名以 a、b、c 开头不是远古版的充分条件。没有可靠版本时提示未识别，不虚构版本。
+- [驱动探测](../../QCL/src/main/java/com/qcl/launcher/launcher/q2/RendererCatalog.java)使用当前 ABI 和目录。检测文件和系统声明不等于在真机上创建了图形上下文。可进入缺库的详情页查看文件名，不能应用。
+- 保存前重新检查目录、原配置、驱动和依赖。配置在别处变更时先重新打开面板。测试时可在设置页和长按面板之间切换，确认不同版本或全局值不会串写。
+
+- 长按启动或进入版本设置，只改选中的版本。先浏览再应用。首次启用独立设置要确认；关闭或取消不落盘。「跟随全局」仅清空独立渲染器字段。通用设置只写全局；未启用的版本配置不覆盖全局选择。Android 7.x 仅展示实际走的 Holy，不把兼容选择写回原配置。
 - [选择逻辑](../../QCL/src/main/java/com/qcl/launcher/launcher/q2/RendererSelection.java)和[设置面板](../../QCL/src/main/java/com/qcl/launcher/launcher/q2/RendererPanel.java)在启动器层。原有 Java/JNI 加载器、触控和鼠标保持不变。只给内置 Holy 和 Krypton 标注颜色修复，不替外部插件、VGPU、Mesa 或 MobileGlues 作保证。
-- [Robolectric 测试](test/RendererTest.java)需要 4.12.2、发行包资源、对应版本的编译类以及临时测试目录 `-Dqcl.fixture=...`。将一套 APK ABI 的库解到测试目录的 `native/`，不得指向用户游戏目录。测试用影子替代本机 JNI 初始化和 `dlopen`，验证从设置到加载库名的路由和横屏 UI。它不是运行了 Android 本地驱动。
+- [Robolectric 测试](test/RendererTest.java)需要 4.12.2、发行包资源、对应版本的编译类以及临时测试目录 `-Dqcl.fixture=...`。将一套 APK ABI 的库解到测试目录的 `native/`，不得指向用户游戏目录。测试用影子替代本机 JNI 初始化、dlopen 和 Android 的 Os.rename（在主机上执行原子移动），验证从设置到加载库名的路由和横屏 UI。它不是运行了 Android 本地驱动。
 - 真机复核：在 Android 8 以上分别选两种内置库，进入同一个远古实例转动视角，观察天空、地形边缘和靠近地平线的三角形。切到第二个实例后确认全局选择未变。Android 7 应仅显示 Holy。反馈时附机型、Android 版本、渲染器和版本号，不要附凭据。
 
 ## rd-161348 人类动作

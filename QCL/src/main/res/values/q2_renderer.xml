@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="q2_renderer_title">Renderer</string>
-    <string name="q2_renderer_global">Global settings · Versions with their own settings keep their choice</string>
+    <string name="q2_renderer_title">Choose renderer</string>
+    <string name="q2_renderer_global">Global · Only versions that follow this selection will change.</string>
     <string name="q2_renderer_version">This version only · %1$s</string>
     <string name="q2_renderer_isolate">Choosing a renderer enables separate settings for this version, including any saved overrides.</string>
     <string name="q2_renderer_nougat">Android 7 uses Holy GL4ES. Your saved renderer choice for Android 8 and later is unchanged.</string>
@@ -18,7 +18,46 @@
     <string name="q2_renderer_saved">Next launch: %1$s</string>
     <string name="q2_renderer_proceed">Use anyway</string>
     <string name="q2_renderer_advanced">Advanced · Global · Applies next launch</string>
-    <string name="q2_renderer_plugins">Enable SFPEW fixed-function emulation for external plugins. Built-in renderers are handled automatically.</string>
+    <string name="q2_renderer_plugins">Use SFPEW for plugin renderers, including MobileGlues. Other built-in renderers handle this automatically.</string>
     <string name="q2_renderer_relaxed">SFPEW relaxed context checks. Leave off unless each thread uses a single GL context.</string>
     <string name="q2_renderer_mod_warning">△ Sodium/Embeddium (%1$s) may crash with GL4ES. Try disabling this mod.</string>
+    <string name="q2_renderer_apply">Apply</string>
+    <string name="q2_renderer_cancel">Cancel</string>
+    <string name="q2_renderer_close">Done</string>
+    <string name="q2_renderer_back">Back</string>
+    <string name="q2_renderer_review">Confirm</string>
+    <string name="q2_renderer_review_title">Before applying</string>
+    <string name="q2_renderer_saved_options">Global compatibility settings saved</string>
+    <string name="q2_renderer_loading">Checking renderers…</string>
+    <string name="q2_renderer_saving">Saving…</string>
+    <string name="q2_renderer_failed">Cannot read these settings. Check the profile file and storage permissions. Nothing was changed.</string>
+    <string name="q2_renderer_conflict">Could not apply changes. Reopen the picker to check the latest settings and available libraries.</string>
+    <string name="q2_renderer_retry">Reload</string>
+    <string name="q2_renderer_unsupported">Outside range</string>
+    <string name="q2_renderer_absent">Unavailable</string>
+    <string name="q2_renderer_unknown">No game version detected. Check the suggested range before applying.</string>
+    <string name="q2_renderer_unlisted">Saved renderer %1$s is not in the list. Choose a replacement or cancel to keep it.</string>
+    <string name="q2_renderer_match">Suggested versions</string>
+    <string name="q2_renderer_source">Library</string>
+    <string name="q2_renderer_global_short">Global default</string>
+    <string name="q2_renderer_version_short">This version</string>
+    <string name="q2_renderer_following">Following global</string>
+    <string name="q2_renderer_inherit">Use global renderer · %1$s</string>
+    <string name="q2_renderer_inherit_hint">Only the renderer follows global settings. JVM, memory, and controls stay separate.</string>
+    <string name="q2_renderer_current_name">Current: %1$s</string>
+    <string name="q2_renderer_draft">Not applied</string>
+    <string name="q2_renderer_next">Next launch: %1$s</string>
+    <string name="q2_renderer_settings">Compatibility</string>
+    <string name="q2_renderer_options_hint">Changes here affect all versions on the next launch. Cancel discards them.</string>
+    <string name="q2_renderer_global_change">The compatibility changes will also apply to other versions.</string>
+    <string name="q2_renderer_vulkan">This device did not report Vulkan support. Zink may not start.</string>
+    <string name="q2_renderer_pipeline">For games before 1.17, enable SFPEW for plugins under Compatibility or use a fixed-function emulator mod.</string>
+    <string name="q2_renderer_holy">For classic releases and older devices. Some modern graphics mods need a newer OpenGL version.</string>
+    <string name="q2_renderer_krypton">Start here for most versions. Supports classic fixed-function graphics and newer OpenGL features.</string>
+    <string name="q2_renderer_zink">Runs OpenGL over Vulkan. Requires a working Vulkan driver on this device.</string>
+    <string name="q2_renderer_virgl">Mesa translation for compatibility testing. Performance varies by device.</string>
+    <string name="q2_renderer_freedreno">Only for supported Qualcomm Adreno 616–660 GPUs. Check your GPU before applying.</string>
+    <string name="q2_renderer_vgpu">An alternative for older Java Edition releases through 1.16.5.</string>
+    <string name="q2_renderer_mg">Translates graphics calls to OpenGL ES. Older games may need the SFPEW compatibility layer.</string>
+    <string name="q2_renderer_hint">Hold Play to choose a renderer for this version.</string>
 </resources>

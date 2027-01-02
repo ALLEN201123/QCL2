@@ -1,8 +1,8 @@
-# QCL 2 · Alpha 1.0.6 测试版
+# QCL 2 · Alpha 1.0.7 测试版
 
-[全部版本与可用附件](https://github.com/ALLEN201123/QCL2/releases) · [上一版 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5)
+[全部版本与可用附件](https://github.com/ALLEN201123/QCL2/releases) · [上一版 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6)
 
-**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 7
+**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 8
 
 > **非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，与二者无关联。**
 >
@@ -10,13 +10,14 @@
 >
 > 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责 · [联系维护者（公开工单）](https://github.com/ALLEN201123/QCL2/issues/new/choose) · [English](README_EN.md)
 
-## 旧版游戏：单独打开手动选档
+## 选择渲染器与检查更新
 
-现在可以只开「手动选档」，把「旧版中文」和「旧版声音」都关掉，再从支持的游戏菜单保存、载入本地世界。不需要另装补丁，也不需要转换已有存档。
+- **长按「启动游戏」选择渲染器。** 横屏左侧选驱动，右侧看兼容范围、依赖和设备上是否有对应的库。窄屏点入详情。先预览，按「应用」才保存；关闭或取消不写设置。
+- **区分单个版本和全局设置。** 首次指定渲染器会提示是否启用该版本的独立设置。改回「跟随全局」只让渲染器跟随全局，不会重置该版本的内存、Java 或按键。Android 7 固定使用 Holy-GL4ES。
+- **不再按目录首字母判断远古版。** 优先读实例里的游戏版本。缺少渲染库不能应用，超出建议范围会要求确认。切换版本或刷新页面不再把未编辑的值写进配置。
+- **检查更新显示已安装的版本。** 远端清单比本机旧时会重试备用入口；如果仍没有本机版本，会说明清单尚未收录，不把过期版本当作最新版。1.0.6 的中文、选档、音效、人类动作组件及原生渲染和输入库保持不变。
 
-- 感谢 CreatorCSIE 的 [组件拆分提案](https://github.com/ALLEN201123/QCL2/pull/3)。本版额外修正了选档依赖声音包的问题，按实际成功装入的组件登记回调。某个可选组件缺失或摘要不符时，不会接管该项功能，其余可用组件仍能工作。
-- 译文、字模和原有核心处理保持不变。继续支持 174 份文字配置，以及 25 个 Classic 和 19 个 Indev 的手动选档。`20100223` 包含在内，`20100227` 起不接管选档。
-- 保留 1.0.5 的 Android 7 兼容修复。此次没有移植 CE 的输入或渲染代码，也不改写游戏 JAR。
+**建议的复测顺序：** 长按启动 → 选一项 → 取消，确认没有改设置。重新打开 → 选好后应用 → 在版本设置核对。若想取消独立选择，使用「跟随全局」再应用。只想更改默认渲染器时，请从全局设置进入。
 
 ### 安装包 / APK selection
 
@@ -26,19 +27,24 @@ Choose one signed APK with the same ABI as your current installation. Android 7 
 
 | 架构 | APK 文件名 | 最低系统 |
 | --- | --- | --- |
-| 32 位 Intel | `QCL2-Alpha-1.0.6-x86.apk` | Android 7.0 |
-| 32 位 ARM | `QCL2-Alpha-1.0.6-arm.apk` | Android 7.0 |
-| 64 位 ARM | `QCL2-Alpha-1.0.6-arm64.apk` | Android 8.0 |
-| 64 位 Intel | `QCL2-Alpha-1.0.6-x86_64.apk` | Android 8.0 |
-| 通用 | `QCL2-Alpha-1.0.6-universal.apk` | Android 8.0 |
+| 32 位 Intel | `QCL2-Alpha-1.0.7-x86.apk` | Android 7.0 |
+| 32 位 ARM | `QCL2-Alpha-1.0.7-arm.apk` | Android 7.0 |
+| 64 位 ARM | `QCL2-Alpha-1.0.7-arm64.apk` | Android 8.0 |
+| 64 位 Intel | `QCL2-Alpha-1.0.7-x86_64.apk` | Android 8.0 |
+| 通用 | `QCL2-Alpha-1.0.7-universal.apk` | Android 8.0 |
 
-**English:** The manual world picker now works with both Chinese text and legacy audio turned off. Text, saves, audio and human motion load independently. No new save format, dictionary download or change to the input or renderer libraries is required.
+### Changes
+
+- **Long-press Play to choose a renderer.** Browse on the left and check library availability and compatibility on the right. Narrow screens open a detail view. Preview first, then tap Apply. Closing or cancelling discards the edits.
+- **Keep settings separate.** Enabling an override requires confirmation. Following the global renderer again leaves per-version RAM, Java and controls intact. Android 7 keeps using Holy-GL4ES.
+- **Custom folder names no longer decide the game era.** The picker reads game metadata first. Missing libraries block Apply; recommendations are advisory. Opening settings or switching instances no longer writes unedited values.
+- **The update check identifies the installed build.** It retries a stale index via a second endpoint and distinguishes an unlisted build from an up-to-date one. The 1.0.6 text, save, audio and human-motion components and native input and renderer libraries are unchanged.
 
 ### 验证范围 / Test coverage
 
-离线回归覆盖四种 ABI 的 756 组加载组合，其中 24 组只剩选档可用；另有 28 项保护检查。830 项旧版断言使用合成存档和模拟绘制环境，不代表已在所有游戏版本中实机游玩。
+离线测试使用 Android 7.0、7.1、8.0 和 14 对应的测试环境，覆盖小屏、大字体、三种语言、取消、保存、配置冲突、更新包检查和旧版组件回归。可用标记表示找到了库文件，不代表具体 GPU 一定支持。尚未验证各型号真机上的游戏画面、帧率或真实账号登录。
 
-The offline suite exercises 756 loading combinations, including 24 picker-only cases, plus 28 guard checks. The legacy tests use synthetic worlds and simulated drawing. They do not certify real-device gameplay, audio output or sign-in.
+Tests cover small screens, large fonts, three languages, persistence, conflicts and offline APK verification. Finding a library does not prove GPU compatibility. Gameplay, frame rates and live sign-in on physical devices remain unverified.
 
 ## 安装前：登录与许可
 
@@ -56,7 +62,7 @@ The maintainer reports that the QCL 2 App ID is allowlisted. Public client flows
 
 [报告问题](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md) 时请注明机型、Android 版本、APK 架构和复现步骤。工单公开可见，切勿附上邮箱、密码、设备码、令牌、账号文件、完整日志或私人存档。
 
-对应源码 / Source ZIP：`QCL2-Alpha-1.0.6-source.zip` · SHA-256：`SHA256SUMS.txt`
+对应源码 / Source ZIP：`QCL2-Alpha-1.0.7-source.zip` · SHA-256：`SHA256SUMS.txt`
 
 APK 签名证书 SHA-256 / APK signing certificate SHA-256：
 
@@ -64,4 +70,4 @@ APK 签名证书 SHA-256 / APK signing certificate SHA-256：
 2c319796bc0bb73bf1e4b67b909226ebf828d14adffc05c36a93d6cabe91473b
 ```
 
-**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
+**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6) · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)

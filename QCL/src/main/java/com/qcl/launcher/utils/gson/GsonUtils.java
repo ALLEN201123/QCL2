@@ -18,6 +18,12 @@ public class GsonUtils {
     }
 
     public static PrivateGameSetting getPrivateGameSettingFromFile(String str) {
+        if (str == null) return null;
+        java.io.File file = new java.io.File(str);
+        if ("qcl.cfg".equals(file.getName()) && file.getParentFile() != null) {
+            // Launch, preflight and the settings screen must agree on a damaged/partial profile.
+            return com.qcl.launcher.launcher.q2.RendererSelection.version(file.getParentFile().getAbsolutePath());
+        }
         return (PrivateGameSetting) new Gson().fromJson(FileStringUtils.getStringFromFile(str), PrivateGameSetting.class);
     }
 
@@ -45,6 +51,7 @@ public class GsonUtils {
     }
 
     public static void savePrivateGameSetting(PrivateGameSetting privateGameSetting, String str) {
+        if (privateGameSetting == null) return;
         FileStringUtils.writeFile(str, new Gson().toJson(privateGameSetting));
     }
 

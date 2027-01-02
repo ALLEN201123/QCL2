@@ -1,6 +1,43 @@
 {
   "announcements": [
     {
+      "id": 8,
+      "significant": false,
+      "outdated": false,
+      "minVersion": 8,
+      "maxVersion": 8,
+      "specificLang": [],
+      "title": [
+        {
+          "lang": "zh_CN",
+          "text": "QCL 2 · Alpha 1.0.7"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "QCL 2 · Alpha 1.0.7"
+        },
+        {
+          "lang": "en_US",
+          "text": "QCL 2 · Alpha 1.0.7"
+        }
+      ],
+      "date": "2027-01-02",
+      "content": [
+        {
+          "lang": "zh_CN",
+          "text": "长按「启动游戏」，可预览渲染器的版本范围和可用状态，点「应用」才会保存。可只让渲染器跟随全局，保留独立的内存和 Java 设置。Android 7 仍固定使用 Holy GL4ES。更新检查现在会区分获取失败和已是最新版本。"
+        },
+        {
+          "lang": "zh_TW",
+          "text": "長按「啟動遊戲」，可預覽算繪器的版本範圍和可用狀態，點「套用」才會儲存。可以只讓算繪器跟隨全域，保留獨立的記憶體和 Java 設定。Android 7 仍固定使用 Holy GL4ES。更新檢查現在會區分取得失敗和已是最新版本。"
+        },
+        {
+          "lang": "en_US",
+          "text": "Hold Play to preview renderer compatibility and availability. Choose Apply to save, or follow the global renderer without losing separate memory and Java settings. Android 7 keeps Holy GL4ES. Failed update checks no longer say you are up to date."
+        }
+      ]
+    },
+    {
       "id": 7,
       "significant": false,
       "outdated": false,

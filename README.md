@@ -10,39 +10,40 @@
 >
 > QCL 2 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责。需要帮助请[提交项目工单](https://github.com/ALLEN201123/QCL2/issues/new/choose)。
 
-## Alpha 1.0.6 · 测试版 · `versionCode 7`
+## Alpha 1.0.7 · 测试版 · `versionCode 8`
 
-**[查看 GitHub 发布附件](https://github.com/ALLEN201123/QCL2/releases)** · [1.0.6 安装须知与签名指纹](RELEASE_NOTES.md) · [上一版 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5)
+**[查看 GitHub 发布附件](https://github.com/ALLEN201123/QCL2/releases)** · [1.0.7 安装须知与签名指纹](RELEASE_NOTES.md) · [上一版 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6)
 
 **Android 7 请选择 32 位 ARM 或 x86 包，不要下载通用包。** Android 8 及以上的大多数手机可选 ARM64。先备份存档，再用与原安装包相同架构和签名的 APK 覆盖安装。
 
 | 设备 | 安装包 | 最低 Android |
 | :-- | :-- | :-- |
-| 大多数安卓手机 | `QCL2-Alpha-1.0.6-arm64.apk` | 8.0+ |
-| 32 位 ARM 手机 | `QCL2-Alpha-1.0.6-arm.apk` | 7.0+ |
-| 32 位 Intel 设备或模拟器 | `QCL2-Alpha-1.0.6-x86.apk` | 7.0+ |
-| 64 位 Intel 设备或模拟器 | `QCL2-Alpha-1.0.6-x86_64.apk` | 8.0+ |
-| 不确定架构 | `QCL2-Alpha-1.0.6-universal.apk` | 8.0+ |
+| 大多数安卓手机 | `QCL2-Alpha-1.0.7-arm64.apk` | 8.0+ |
+| 32 位 ARM 手机 | `QCL2-Alpha-1.0.7-arm.apk` | 7.0+ |
+| 32 位 Intel 设备或模拟器 | `QCL2-Alpha-1.0.7-x86.apk` | 7.0+ |
+| 64 位 Intel 设备或模拟器 | `QCL2-Alpha-1.0.7-x86_64.apk` | 8.0+ |
+| 不确定架构 | `QCL2-Alpha-1.0.7-universal.apk` | 8.0+ |
 
-上表列出 **1.0.6** 的文件名，实际下载以发布页附件或维护者提供的签名包为准。安装前请核对文件名和 SHA-256。**工具 → 检查更新**读取单独发布的更新清单，源码快照不会触发推送。
+上表列出 **1.0.7** 的文件名，实际下载以发布页附件或维护者提供的签名包为准。安装前请核对文件名和 SHA-256。**工具 → 检查更新**读取单独发布的更新清单，源码快照不会触发推送。
 
 ### 本版变化
 
-- **只开手动选档也能存取世界。** 关闭中文和旧版声音后，在支持的 Classic、Indev 里仍可打开本地选档面板。Indev 的支持范围截至 `20100223`。
-- 基于 [CreatorCSIE 的分包提案](https://github.com/ALLEN201123/QCL2/pull/3)，文字、选档、声音和人类动作分别加载。声音组件缺失时不再连带关掉选档。词典和字模仍然内置，存档格式和声音注册算法不变。
-- 保留 1.0.5 的 Android 7 修复：x86 上的 Java 8 校验、账户页和鼠标捕获兼容。本版不更换渲染和输入库。系统级指针锁定仍需 Android 8。
+- **长按「启动游戏」选择渲染器。** 横屏左侧选驱动，右侧看兼容范围、依赖和设备上是否有对应的库。窄屏点入详情。先预览，按「应用」才保存；关闭或取消不写设置。
+- **区分单个版本和全局设置。** 首次指定渲染器会提示是否启用该版本的独立设置。改回「跟随全局」只让渲染器跟随全局，不会重置该版本的内存、Java 或按键。Android 7 固定使用 Holy-GL4ES。
+- **不再按目录首字母判断远古版。** 优先读实例里的游戏版本。缺少渲染库不能应用，超出建议范围会要求确认。切换版本或刷新页面不再把未编辑的值写进配置。
+- **检查更新显示已安装的版本。** 远端清单比本机旧时会重试备用入口；如果仍没有本机版本，会说明清单尚未收录，不把过期版本当作最新版。1.0.6 的中文、选档、音效、人类动作组件及原生渲染和输入库保持不变。
 
-**从 1.0.5 更新？** 使用同架构、同签名的包直接覆盖，不要卸载或清空应用数据。
+**从 1.0.6 更新？** 使用同架构、同签名的包直接覆盖，不要卸载或清空应用数据。
 
 ### 登录与许可
 
-**Microsoft 登录：** 维护者已收到 QCL 2 App ID 加入 Minecraft API 允许列表的通知。这不代表官方认可本项目。维护者签名的 1.0.6 已配置二代客户端 ID，玩家无需填写，源码不包含该值。真实账户登录尚待验证。离线启动仍有未验证游戏所有权的路径，**本地账户不是游戏许可**。
+**Microsoft 登录：** 维护者已收到 QCL 2 App ID 加入 Minecraft API 允许列表的通知。这不代表官方认可本项目。维护者签名的 1.0.7 已配置二代客户端 ID，玩家无需填写，源码不包含该值。真实账户登录尚待验证。离线启动仍有未验证游戏所有权的路径，**本地账户不是游戏许可**。
 
 启动器不含游戏客户端，也不授予游戏许可。游玩须持有有效的 Java 版许可并完成身份与所有权验证。请使用获授权的游戏来源。参见[账户说明](docs/qcl2/ACCOUNT_ACCESS.md)、[Minecraft EULA](https://www.minecraft.net/en-us/eula) 和[使用指南](https://www.minecraft.net/en-us/usage-guidelines)。
 
 ### 版本与安装说明
 
-**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
+**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6) · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
 
 测试版在 GitHub 标记为 **Pre-release**。只看正式版的入口可能为空，请用上方链接查看。
 
@@ -78,7 +79,7 @@
 
 ## 更新与测试范围
 
-- **工具 → 检查更新**可手动检查或关闭启动检查。二代只读取[本仓库的版本清单](docs/releases/qcl2_version.json)，安装前核对包名、版本、大小、摘要和签名，再由 Android 请求确认。[发布与升级](docs/releases/README.md)
+- **工具 → 检查更新**可手动检查或关闭启动检查。二代只读取[本仓库的版本清单](https://github.com/ALLEN201123/QCL2/blob/main/docs/releases/qcl2_version.json)，安装前核对包名、版本、大小、摘要和签名，再由 Android 请求确认。[发布与升级](docs/releases/README.md)
 - 支持简体中文、繁體中文、English 和跟随系统。截图来自 Android 14 的界面测试；原版、Fabric、Quilt 的安装测试使用模拟响应。截图和模拟测试不代表真实账号登录或真机游戏验证。
 - 部分原生库尚未达到 16 KiB 页对齐。真机 GPU、外接鼠标和多人联机尚需验证。Terracotta 多人联机功能仅限中国大陆地区使用。
 - 工单公开可见。请先遮盖联系方式、账号、设备码、令牌、私人路径和服务器地址，勿上传完整日志、设置文件或存档。
