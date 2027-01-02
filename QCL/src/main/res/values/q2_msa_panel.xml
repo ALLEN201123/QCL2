@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2m_launch">Sign in to Microsoft</string>
+    <string name="q2m_safety">Check that the app is Quanta Craft Launcher 2. Never share this code.</string>
+    <string name="q2m_page">Open the Microsoft page here</string>
+    <string name="q2m_external">System browser</string>
+    <string name="q2m_copy">Copy code</string>
+    <string name="q2m_count">Expires in %1$s</string>
+    <string name="q2m_verify">Waiting for authorization</string>
+    <string name="q2m_later">Try again</string>
+    <string name="q2m_webfail">Unable to open the secure sign-in page. Update Android System WebView, use the browser or verify the code on another device.</string>
+    <string name="q2m_ms">Microsoft authorization</string>
+    <string name="q2m_xbox">Xbox sign-in failed. Check your Xbox profile and account restrictions.</string>
+    <string name="q2m_xsts">Xbox authorization failed. Check family settings, profile and region.</string>
+    <string name="q2m_mc">Minecraft Services did not accept the Xbox session. Check the service and app access.</string>
+    <string name="q2m_profile">Could not read your Minecraft Java profile.</string>
+    <string name="q2m_confirm">Check the application name before continuing.</string>
+</resources>

@@ -89,12 +89,106 @@ public final class UpdateJSON {
         }
     }
 
+    // GitHub's "latest" endpoint omits previews; consume only this project's exact
+    // release pages and asset paths. The selected build still passes the schema-2
+    // channel policy and the installer verifies its digest, package and signer.
+    static final int RELEASE_LIMIT=384*1024;
+    private static final String PROJECT="https://github.com/ALLEN201123/QCL2/releases/";
+    private static final java.util.regex.Pattern TAG=java.util.regex.Pattern.compile(
+            "qcl2-(?:(alpha|beta)-)?([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,4})");
+    private static final java.util.regex.Pattern HEADER=java.util.regex.Pattern.compile(
+            "(?m)^\\*\\*Quanta Craft Launcher 2\\*\\* · `com\\.qcl\\.launcher\\.v2` · versionCode ([1-9][0-9]{0,9})(?: · Pre-release)?[ \\t]*$");
+
+    private static boolean flag(JsonObject o,String name) throws IOException {
+        JsonElement e=o.get(name);
+        if(e==null || !e.isJsonPrimitive() || !e.getAsJsonPrimitive().isBoolean())
+            throw new IOException("Missing "+name);
+        return e.getAsBoolean();
+    }
+
+    private static JsonObject release(JsonObject row,String abi) throws IOException {
+        if(flag(row,"draft"))return null;
+        String tag=field(row,"tag_name");
+        java.util.regex.Matcher version=TAG.matcher(tag);
+        if(!version.matches() || !(PROJECT+"tag/"+tag).equals(field(row,"html_url")))return null;
+        String channel=version.group(1);
+        if(flag(row,"prerelease")!=(channel!=null))return null;
+        String label=(channel==null?"":"alpha".equals(channel)?"Alpha ":"Beta ")+version.group(2);
+        String body=field(row,"body");
+        java.util.regex.Matcher header=HEADER.matcher(body);
+        if(!header.find())return null;
+        int code=Integer.parseInt(header.group(1));
+        if(header.find())return null;
+        String expected="QCL2-"+label.replace(' ','-')+"-"+abi+".apk";
+        JsonArray assets=row.getAsJsonArray("assets");
+        if(assets==null || assets.size()>48)return null;
+        JsonObject artifact=null;
+        for(JsonElement element:assets){
+            JsonObject file=element.getAsJsonObject();
+            if(!expected.equals(field(file,"name")))continue;
+            if(artifact!=null || !"uploaded".equals(field(file,"state")) ||
+                    !(PROJECT+"download/"+tag+"/"+expected).equals(field(file,"browser_download_url")))return null;
+            String hash=field(file,"digest");
+            int size=number(file,"size");
+            if(!hash.matches("sha256:[0-9a-f]{64}") || size>LauncherVersion.MAX_BYTES)return null;
+            artifact=new JsonObject();
+            artifact.addProperty("bytes",size);
+            artifact.addProperty("sha256",hash.substring(7));
+        }
+        if(artifact==null)return null;
+        JsonObject files=new JsonObject();
+        files.add(abi,artifact);
+        JsonObject item=new JsonObject();
+        item.addProperty("versionCode",code);
+        item.addProperty("versionName",label);
+        item.addProperty("channel",channel==null?"stable":channel);
+        item.add("artifacts",files);
+        // Plain text only. Never parse release prose for URLs or installation instructions.
+        String notes=PROJECT+"tag/"+tag;
+        for(String line:body.split("\\r?\\n",128)){
+            if(line.startsWith("QCL2: ") && line.length()<=420 && !line.matches(".*[\\p{Cc}\\p{Cf}].*")){
+                notes=line.substring(6).trim();break;
+            }
+        }
+        item.addProperty("notes",notes);
+        return item;
+    }
+
+    static Selection releases(InputStream in,String installed,String arch,int code,String current)
+            throws IOException {
+        String raw=read(in,RELEASE_LIMIT);
+        String abi="all".equals(arch)?"universal":arch;
+        try {
+            JsonArray rows=JsonParser.parseString(raw).getAsJsonArray();
+            if(rows.size()>5)throw new IOException("Too many releases");
+            JsonArray list=new JsonArray();
+            for(JsonElement row:rows){
+                try {
+                    JsonObject item=release(row.getAsJsonObject(),abi);
+                    if(item!=null)list.add(item);
+                } catch(IOException | RuntimeException incomplete){
+                    // One incomplete or unrelated release must not hide other valid builds.
+                }
+            }
+            if(list.size()==0)throw new IOException("No applicable GitHub releases");
+            JsonObject feed=new JsonObject();
+            feed.addProperty("schema",2);
+            feed.addProperty("packageName",APPLICATION);
+            feed.add("releases",list);
+            return inspect(feed.toString(),installed,arch,code,current);
+        } catch(RuntimeException bad){throw new IOException("Invalid GitHub releases",bad);}
+    }
+
     static String read(InputStream in) throws IOException {
+        return read(in,LIMIT);
+    }
+
+    private static String read(InputStream in,int limit) throws IOException {
         ByteArrayOutputStream out=new ByteArrayOutputStream();
         byte[] b=new byte[4096];
         int n;
         while ((n=in.read(b))!=-1) {
-            if(n==0 || n>LIMIT-out.size()) throw new IOException("Oversized feed");
+            if(n==0 || n>limit-out.size()) throw new IOException("Oversized feed");
             out.write(b,0,n);
         }
         return new String(out.toByteArray(),StandardCharsets.UTF_8);

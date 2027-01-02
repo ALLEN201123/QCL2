@@ -40,14 +40,14 @@
             <ImageView android:id="@+id/setting_icon" android:importantForAccessibility="no" android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/flow_i_steps" android:backgroundTint="@color/flow_tab_label" android:duplicateParentState="true"/>
         </LinearLayout>
     <View android:layout_width="1dp" android:layout_height="21dp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:background="#45DCEBEC"/>
-    <LinearLayout android:id="@+id/start_ui_account" style="@style/Q2Tap" android:contentDescription="@string/q2_account" android:paddingStart="7dp" android:paddingEnd="7dp">
+    <LinearLayout android:id="@+id/start_ui_account" style="@style/Q2Tap" android:background="@drawable/q2_identity_plate" android:contentDescription="@string/q2_account" android:paddingStart="7dp" android:paddingEnd="7dp">
         <FrameLayout android:id="@+id/avatar_plate" android:padding="3dp" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/q2_face">
             <ImageView android:id="@+id/account_skin_face" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:src="@drawable/ic_steve"/>
             <ImageView android:id="@+id/account_skin_hat" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no"/>
         </FrameLayout>
         <LinearLayout android:id="@+id/q2_identity" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:paddingEnd="4dp">
-            <TextView android:id="@+id/account_name_text" style="@style/Q2Caption" android:textSize="12sp" android:text="@string/qcl_no_account" android:maxWidth="98dp"/>
-            <TextView android:id="@+id/account_state_text" style="@style/Q2Caption" android:textSize="10sp" android:text="@string/qcl_add_account" android:textColor="#9DF9D9" android:maxWidth="98dp"/>
+            <TextView android:id="@+id/account_name_text" style="@style/Q2Caption" android:textSize="13sp" android:textColor="#FFFFFF" android:text="@string/qcl_no_account" android:maxWidth="98dp"/>
+            <TextView android:id="@+id/account_state_text" style="@style/Q2Caption" android:textSize="11sp" android:text="@string/qcl_add_account" android:textColor="#A3FFE1" android:maxWidth="98dp"/>
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

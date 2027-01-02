@@ -12,6 +12,10 @@ TESTS={
     'launcher.download.game.CatalogTest':['launcher/download/game/VersionCatalog','launcher/download/game/VersionManifest','launcher/download/game/VersionKind'],
     'update.UpdateTest':['update/UpdateJSON','update/LauncherVersion'],
     'auth.microsoft.DeviceTest':['auth/microsoft/MsaDeviceCode','auth/microsoft/XboxSession'],
+    'auth.microsoft.RetryTest':[],
+    'launcher.dialogs.account.PageTest':['launcher/dialogs/account/MicrosoftPages'],
+    'launcher.server.ServerCheck':['launcher/server/ServerInstallTask','launcher/server/ServerProperties'],
+    'launcher.starling.CatalogChecks':['launcher/starling/'+n for n in ('StarlingTrust','StarlingCatalog','StarlingNetwork','StarlingZip')],
     'launcher.setting.RuntimeTest':['launcher/setting/RuntimeProbe'],
     'utils.io.DownloadTest':['launcher/list/install/DownloadTaskListBean','launcher/download/game/InstallPaths','utils/io/DownloadBatch','utils/io/VerifiedDownload'],
 }
@@ -30,10 +34,12 @@ def classic(gson):
         root=Path(folder)
         cp=os.pathsep.join([str(root),str(gson.resolve()),*(str(jar) for jar in jars)])
         subprocess.run([executable('javac'),'-J-Xmx144m','-encoding','UTF-8','-proc:none','--release','8',
-                        '-cp',cp,'-d',root,*sources,tests/'GL11.java',tests/'ClassicSmoke.java',tests/'HumanMotionTest.java',
+                        '-cp',cp,'-d',root,*sources,tests/'GL11.java',tests/'ClassicSmoke.java',tests/'HistoryTest.java',tests/'HumanMotionTest.java',
                         tests/'DomainRoutes.java'],check=True)
         subprocess.run([executable('java'),'-Xmx112m','-ea','-Dfile.encoding=UTF-8','-cp',cp,
                         'com.qcl.launcher.localization.ClassicSmoke',root,tests/'clients.tsv',jars[0]],check=True)
+        subprocess.run([executable('java'),'-Xmx96m','-ea','-Dfile.encoding=UTF-8','-cp',cp,
+                        'com.qcl.launcher.localization.HistoryTest',root,tests/'clients.tsv'],check=True)
         subprocess.run([executable('java'),'-Xmx48m','-ea','-cp',cp,
                         'dev.qcl2.zh.HumanMotionTest'],check=True)
         # The agent requires an ASCII directory without spaces; set TMPDIR/TEMP if needed.
@@ -54,11 +60,12 @@ def main():
         p.error('Supply --gson pointing to the unmodified Gson 2.10.1 jar used to build QCL 2.')
     classic(gson)
     if args.classic_only:return
+    subprocess.run([sys.executable,'-B',HERE/'alpha_tests/contrast.py'],check=True)
     subprocess.run([sys.executable,'-B',HERE/'verify_input.py',*args.apk],check=True)
     subprocess.run([sys.executable,'-B',HERE/'renderer/verify_gl4es.py',*args.apk],check=True)
     sources=[JAVA/(name+'.java') for names in TESTS.values() for name in names]
     fixtures=[HERE/'alpha_tests'/(cls.split('.')[-1]+'.java') for cls in TESTS]
-    fixtures.append(HERE/'alpha_tests/FeedTest.java')
+    fixtures += [HERE/'alpha_tests'/f for f in ('FeedTest.java','Log.java','ServerProcess.java')]
     with tempfile.TemporaryDirectory(prefix='qcl2-test-') as temp:
         root=Path(temp)
         cp=os.pathsep.join([str(root),str(gson.resolve())])

@@ -124,8 +124,55 @@ final class WorldSession implements Application.ActivityLifecycleCallbacks {
             ui.post(()->{if(dialog!=null)dialog.error(why);});
         }
     }
+    // Use the existing single-threaded queue. Library management must not signal "ready"
+    // or change the active game request, even when invoked in the middle of a save.
+    private final class Manager implements WorldPanel.Library {
+        private final Job job;
+        Manager(Job job){this.job=job;}
+        private boolean live(){
+            return active==job&&!job.pending&&!closed&&!job.has("aborted")&&!job.has("failed");
+        }
+        private void failed(Exception e){
+            int why=explain(e);
+            ui.post(()->{if(!closed&&dialog!=null)dialog.error(why);});
+        }
+        private void list(int message){
+            if(!live())return;
+            try{
+                List<WorldStore.Entry> latest=worlds.list(false);
+                ui.post(()->{if(!closed&&dialog!=null)dialog.updated(latest,message);});
+            }catch(Exception error){
+                if(message==0)failed(error);
+                else {job.cancel();complete(job,R.string.q2_lib_updated);}
+            }
+        }
+        @Override public void refresh(){send(()->list(0));}
+        @Override public void inspect(WorldStore.Entry entry,WorldPanel.Action op){
+            send(()->{
+                if(!live())return;
+                try{
+                    WorldStore.Choice c=worlds.inspect(entry);
+                    if(live())ui.post(()->{if(!closed&&dialog!=null)dialog.review(c,op);});
+                }catch(Exception error){failed(error);}
+            });
+        }
+        @Override public void change(WorldStore.Choice c,WorldPanel.Action op,String as){
+            send(()->{
+                if(!live())return;
+                try{
+                    switch(op){
+                        case RESTORE:
+                            worlds.restore(c,as);list(R.string.q2_lib_restored);break;
+                        case REMOVE:
+                            worlds.remove(c);list(c.entry.historical?R.string.q2_lib_purged:R.string.q2_lib_moved);break;
+                        default:throw new IOException("Unknown library action");
+                    }
+                }catch(Exception error){failed(error);}
+            });
+        }
+    }
     private void offer(Job job)throws IOException{
-        List<WorldStore.Entry> rows=worlds.list(job.saving);
+        List<WorldStore.Entry> rows=worlds.list(false); // history is visible in both modes
         ui.post(()->{
             Activity a=owner;
             if(closed||!resumed||a==null||a.isFinishing()||a.isDestroyed()||job.has("aborted")||job.has("failed")){
@@ -134,7 +181,8 @@ final class WorldSession implements Application.ActivityLifecycleCallbacks {
             try{
                 dialog=new WorldPanel(a,worlds,job.saving,rows,
                     (entry,name)->send(()->choose(job,entry,name)),
-                    ()->send(()->{if(active==job&&!job.pending){job.cancel();complete(job,0);}}));
+                    ()->send(()->{if(active==job&&!job.pending){job.cancel();complete(job,0);}}),
+                    new Manager(job));
                 dialog.show();
                 send(()->{
                     if(active==job)try{job.signal("shown");}

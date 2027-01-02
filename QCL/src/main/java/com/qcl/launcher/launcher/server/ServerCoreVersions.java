@@ -256,8 +256,8 @@ public final class ServerCoreVersions {
             throws IOException {
         List<DownloadSource> sources = new ArrayList<>();
         // 国内先走 BMCLAPI：piston-meta 直连在移动网络下经常几十秒超时
-        sources.add(DownloadSource.of("BMCLAPI 镜像", BMCLAPI + "/mc/game/version_manifest_v2.json"));
         sources.add(DownloadSource.of("Mojang 官方", MOJANG_MANIFEST));
+        sources.add(DownloadSource.of("BMCLAPI 镜像", BMCLAPI + "/mc/game/version_manifest_v2.json"));
         String json = MultiSourceDownload.fetchText(sources, cancelled);
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
         JsonArray versions = root.getAsJsonArray("versions");
@@ -284,7 +284,7 @@ public final class ServerCoreVersions {
             final boolean isRelease = "release".equals(type);
             final boolean isAncient = "old_beta".equals(type) || "old_alpha".equals(type);
             final boolean isSnapshot = "snapshot".equals(type);
-            if (isRelease || isAncient || (isSnapshot && includeSnapshots)) {
+            if (isRelease || (includeSnapshots && (isSnapshot || isAncient))) {
                 out.add(id);
             }
         }

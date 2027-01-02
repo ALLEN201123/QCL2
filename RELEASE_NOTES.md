@@ -1,8 +1,8 @@
-# QCL 2 · Alpha 1.0.7 测试版
+# QCL 2 · Alpha 1.0.8 测试版
 
-[全部版本与可用附件](https://github.com/ALLEN201123/QCL2/releases) · [上一版 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6)
+[全部版本与可用附件](https://github.com/ALLEN201123/QCL2/releases) · [上一版 1.0.7](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.7)
 
-**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 8
+**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 9
 
 > **非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，与二者无关联。**
 >
@@ -10,41 +10,45 @@
 >
 > 由 [ALLEN201123](https://github.com/ALLEN201123) 独立维护、发布并负责 · [联系维护者（公开工单）](https://github.com/ALLEN201123/QCL2/issues/new/choose) · [English](README_EN.md)
 
-## 选择渲染器与检查更新
+QCL2: 保存及载入页新增历史存档、恢复与逐条删除；修复文字对比度和本机开服；支持应用内微软登录、Starling 入口与发布页更新检查。Back up worlds before updating. Android 7: arm or x86 only.
 
-- **长按「启动游戏」选择渲染器。** 横屏左侧选驱动，右侧看兼容范围、依赖和设备上是否有对应的库。窄屏点入详情。先预览，按「应用」才保存；关闭或取消不写设置。
-- **区分单个版本和全局设置。** 首次指定渲染器会提示是否启用该版本的独立设置。改回「跟随全局」只让渲染器跟随全局，不会重置该版本的内存、Java 或按键。Android 7 固定使用 Holy-GL4ES。
-- **不再按目录首字母判断远古版。** 优先读实例里的游戏版本。缺少渲染库不能应用，超出建议范围会要求确认。切换版本或刷新页面不再把未编辑的值写进配置。
-- **检查更新显示已安装的版本。** 远端清单比本机旧时会重试备用入口；如果仍没有本机版本，会说明清单尚未收录，不把过期版本当作最新版。1.0.6 的中文、选档、音效、人类动作组件及原生渲染和输入库保持不变。
+## 本版变化
 
-**建议的复测顺序：** 长按启动 → 选一项 → 取消，确认没有改设置。重新打开 → 选好后应用 → 在版本设置核对。若想取消独立选择，使用「跟随全局」再应用。只想更改默认渲染器时，请从全局设置进入。
+- **存档可找回。** 在支持手动选档的 25 个 Classic 和 19 个 Indev 版本（含 `in-20100223`），保存和载入面板都有「历史存档」和逐条「删除」。删除当前存档先移入历史，覆盖也会保留原文件。可以直接载入旧进度、恢复为新文件，或确认后永久删除选中的那一份。
+- **修复文字与背景同色。** 账户名、列表及输入框跟随所在面板配色；切换日夜主题或更换背景后，动态加载的文字也会检查对比度。
+- **本机开服。** 修复生成 `server.properties` 失败的问题。创建页可重试、取消并查看下载进度。首次启动服务器前需自行阅读并确认 EULA。
+- **应用内 Microsoft 登录。** 在同一窗口查看设备码和微软授权页。可手动选择系统浏览器或使用另一台设备；只在微软页面完成自己发起的授权。
+- **Starling · Rust。** 在首页或工具面板选择中文正式版、中文测试版或上游原版，核验安装包后由系统安装。可打开、诊断、导入文件或查看目录。需 Android 8+；它是独立应用，不共享 QCL 账户和存档。
+- **检查更新。** 新版会读取 GitHub Releases（含预发布）和兼容清单。旧客户端仍依赖旧入口；若仍见 1.0.0，请从发布附件选择同架构 APK 覆盖安装。
 
 ### 安装包 / APK selection
 
-先备份存档。请选与当前安装包架构相同的签名 APK 覆盖安装。**Android 7 只选 32 位 ARM 或 x86，不要选通用包。** 测试快照和发布页不是手机更新清单。
+先备份存档。请选与当前安装包架构相同的签名 APK 覆盖安装。**Android 7 只选 32 位 ARM 或 x86，不要选通用包。** 
 
 Choose one signed APK with the same ABI as your current installation. Android 7 requires the 32-bit ARM or x86 build, not Universal.
 
 | 架构 | APK 文件名 | 最低系统 |
 | --- | --- | --- |
-| 32 位 Intel | `QCL2-Alpha-1.0.7-x86.apk` | Android 7.0 |
-| 32 位 ARM | `QCL2-Alpha-1.0.7-arm.apk` | Android 7.0 |
-| 64 位 ARM | `QCL2-Alpha-1.0.7-arm64.apk` | Android 8.0 |
-| 64 位 Intel | `QCL2-Alpha-1.0.7-x86_64.apk` | Android 8.0 |
-| 通用 | `QCL2-Alpha-1.0.7-universal.apk` | Android 8.0 |
+| 32 位 Intel | `QCL2-Alpha-1.0.8-x86.apk` | Android 7.0 |
+| 32 位 ARM | `QCL2-Alpha-1.0.8-arm.apk` | Android 7.0 |
+| 64 位 ARM | `QCL2-Alpha-1.0.8-arm64.apk` | Android 8.0 |
+| 64 位 Intel | `QCL2-Alpha-1.0.8-x86_64.apk` | Android 8.0 |
+| 通用 | `QCL2-Alpha-1.0.8-universal.apk` | Android 8.0 |
 
 ### Changes
 
-- **Long-press Play to choose a renderer.** Browse on the left and check library availability and compatibility on the right. Narrow screens open a detail view. Preview first, then tap Apply. Closing or cancelling discards the edits.
-- **Keep settings separate.** Enabling an override requires confirmation. Following the global renderer again leaves per-version RAM, Java and controls intact. Android 7 keeps using Holy-GL4ES.
-- **Custom folder names no longer decide the game era.** The picker reads game metadata first. Missing libraries block Apply; recommendations are advisory. Opening settings or switching instances no longer writes unedited values.
-- **The update check identifies the installed build.** It retries a stale index via a second endpoint and distinguishes an unlisted build from an up-to-date one. The 1.0.6 text, save, audio and human-motion components and native input and renderer libraries are unchanged.
+- **World history.** Save and Load have per-world Delete and History controls for 25 Classic and 19 Indev clients through `in-20100223`. Deleting a current save moves it to history. Overwriting keeps a copy. Load an older version directly, restore it under a new name, or permanently delete one selected copy after confirmation.
+- **Readable text.** Account names, list rows and input fields use the panel palette. Late-loading rows check contrast when switching themes or backgrounds.
+- **Local servers.** Fixed a failure writing `server.properties`. Creation shows download progress and can be cancelled or retried. Review the EULA before starting a server for the first time.
+- **Microsoft sign-in.** The device code and Microsoft-hosted page appear side by side. A system browser or a second device remains optional. Only confirm requests you initiated.
+- **Starling · Rust.** Choose a Chinese stable, Chinese beta or upstream build from Home or Tools. QCL verifies the package before opening the system installer. Launch it, open diagnostics, import a file or view game files. Requires Android 8+. Accounts and worlds are separate.
+- **Updates.** QCL checks GitHub Releases, including previews, and its compatibility index. Older builds still rely on the index. If they show 1.0.0, install the matching signed APK from the release over the current app.
 
 ### 验证范围 / Test coverage
 
-离线测试使用 Android 7.0、7.1、8.0 和 14 对应的测试环境，覆盖小屏、大字体、三种语言、取消、保存、配置冲突、更新包检查和旧版组件回归。可用标记表示找到了库文件，不代表具体 GPU 一定支持。尚未验证各型号真机上的游戏画面、帧率或真实账号登录。
+离线检查覆盖 Android 7.0、7.1、8.0、14 的兼容逻辑和安装包。虚拟机已测试存档面板、微软授权页显示与取消、原版服务端创建和 Starling 上游版进入首次设置。存档测试使用独立测试数据，不代表所有旧版游戏都已实际运行。未用真实账号完成登录，未验证外网联机或 Starling 进世界游玩。
 
-Tests cover small screens, large fonts, three languages, persistence, conflicts and offline APK verification. Finding a library does not prove GPU compatibility. Gameplay, frame rates and live sign-in on physical devices remain unverified.
+Offline checks cover Android 7.0, 7.1, 8 and 14 compatibility. Emulator checks include the world picker with generated fixtures, Microsoft page display and cancellation, vanilla server creation, and upstream Starling setup. Full account sign-in, public multiplayer and in-world Starling play remain unverified.
 
 ## 安装前：登录与许可
 
@@ -62,7 +66,7 @@ The maintainer reports that the QCL 2 App ID is allowlisted. Public client flows
 
 [报告问题](https://github.com/ALLEN201123/QCL2/issues/new?template=bug_report.md) 时请注明机型、Android 版本、APK 架构和复现步骤。工单公开可见，切勿附上邮箱、密码、设备码、令牌、账号文件、完整日志或私人存档。
 
-对应源码 / Source ZIP：`QCL2-Alpha-1.0.7-source.zip` · SHA-256：`SHA256SUMS.txt`
+对应源码 / Source ZIP：`QCL2-Alpha-1.0.8-source.zip` · SHA-256：`SHA256SUMS.txt`
 
 APK 签名证书 SHA-256 / APK signing certificate SHA-256：
 
@@ -70,4 +74,4 @@ APK 签名证书 SHA-256 / APK signing certificate SHA-256：
 2c319796bc0bb73bf1e4b67b909226ebf828d14adffc05c36a93d6cabe91473b
 ```
 
-**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6) · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)
+**[全部版本（含预发布）](https://github.com/ALLEN201123/QCL2/releases)** · [Alpha 1.0.7](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.7) · [Alpha 1.0.6](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.6) · [Alpha 1.0.5](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.5) · [Alpha 1.0.4](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.4) · [Alpha 1.0.3](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.3) · [Alpha 1.0.2](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.2) · [Alpha 1.0.1](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.1) · [Alpha 1.0.0](https://github.com/ALLEN201123/QCL2/releases/tag/qcl2-alpha-1.0.0)

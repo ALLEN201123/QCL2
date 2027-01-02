@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="q2_msa_title">Microsoft 正版登入</string>
-    <string name="q2_msa_info">此測試包未內建微軟應用程式 ID。開發者可填寫自己已獲准使用的公用用戶端 ID。不要填寫密碼、金鑰或他人提供的 ID。登入將在系統瀏覽器中進行。</string>
+    <string name="q2_msa_info">此測試包未內建微軟應用程式 ID。開發者可填寫自己已獲准使用的公用用戶端 ID。不要填寫密碼、金鑰或他人提供的 ID。微軟登入頁面預設在啟動器內開啟。</string>
     <string name="q2_msa_id">公用應用程式 ID（UUID）</string>
     <string name="q2_msa_bad_id">請輸入有效的公用應用程式 ID。</string>
     <string name="q2_msa_continue">繼續</string>

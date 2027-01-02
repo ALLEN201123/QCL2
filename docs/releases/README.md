@@ -4,7 +4,8 @@
 
 ## 哪个版本会收到提示
 
-- 只接受 `com.qcl.launcher.v2` 的 schema 2 清单。主地址为 [main 分支原始文件](https://raw.githubusercontent.com/ALLEN201123/QCL2/main/docs/releases/qcl2_version.json)。从 1.0.7 起，读取失败或首个响应没有可用升级时，会再通过 GitHub Contents API 读取同一文件。1.0.0 至 1.0.6 对有效的旧清单不会自动重试；需确保主入口同步。没有借用一代或 CE 服务器。
+- **1.0.8 起**先读取[本仓库最近五条公开发布](https://api.github.com/repos/ALLEN201123/QCL2/releases?per_page=5)，再检查兼容索引，取可用升级中版本代码最高者。每个发布必须有匹配标签、预发布属性、附件名称、上传状态、规范下载路径、大小、SHA-256 和唯一身份行，例如 ``**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 9``（见[本次版本说明](../../RELEASE_NOTES.md)）。以 `QCL2: ` 开头的不超过 420 字符的纯文本行用作更新简述；没有时显示该版本链接。草稿不会被选中。不要在核验完成前公开草稿。
+- **兼容索引**只接受 `com.qcl.launcher.v2` 的 schema 2 清单。主地址为 [main 分支原始文件](https://raw.githubusercontent.com/ALLEN201123/QCL2/main/docs/releases/qcl2_version.json)。从 1.0.7 起，读取失败或首个响应没有可用升级时，会再通过 GitHub Contents API 读取同一文件。1.0.0 至 1.0.6 对有效的旧清单不会自动重试；需确保主入口同步。没有借用一代或 CE 服务器。
 - Alpha 接收 Alpha、Beta 及稳定版；Beta 接收 Beta 和稳定版；稳定版只接收稳定版。选兼容通道中有当前架构文件、且 `versionCode` 大于本机的最高版本。`all` 对应 `universal`。跳过只影响启动时检查，不影响手动检查。
 - 下载地址由客户端根据仓库、版本和架构拼出，清单不接受外部下载地址。下载时核对字节数与 SHA-256，安装前核对包名、版本和当前安装签名，最后交给 Android 确认。断网和清单无效不代表“已经是最新版”。
 - 公开版本证书 SHA-256：`2c319796bc0bb73bf1e4b67b909226ebf828d14adffc05c36a93d6cabe91473b`。这是**证书指纹**，每个 APK 自身的 SHA-256 都不同。
@@ -75,4 +76,4 @@ python -B -X utf8 tools/qcl2_release.py live
 
 7. 用上一公开版实测一次手动检查、跳过、重试和覆盖安装，确认数据还在；再用新版确认不会重复提示。首发没有更早的同签名公开版，不能以模拟升级代替真机覆盖测试。
 
-遇到问题：未公开的草稿不要推送索引。若索引已发出，先对该索引提交做正常的回退提交，停止新增提示；已经更新的用户不会被自动降级。修复包必须提高 `versionCode` 并使用新标签。不要替换已有 APK、移动标签或强推历史。GitHub 匿名 API 可能限流，等待恢复后复核，不要把访问令牌写进应用。
+遇到问题：未公开的草稿不要推送索引。对于已发布的问题包，只回退旧清单不能阻止 1.0.8 及以后直接发现该发布。应同时核对仓库中的公开状态并尽快发布更高版本的修正；已经更新的用户不会被自动降级。修复包必须提高 `versionCode` 并使用新标签。不要替换已有 APK、移动标签或强推历史。GitHub 匿名 API 可能限流，等待恢复后复核，不要把访问令牌写进应用。

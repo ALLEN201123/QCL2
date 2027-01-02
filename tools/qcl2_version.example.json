@@ -3,30 +3,30 @@
   "packageName": "com.qcl.launcher.v2",
   "releases": [
     {
-      "versionCode": 8,
-      "versionName": "Alpha 1.0.7",
+      "versionCode": 9,
+      "versionName": "Alpha 1.0.8",
       "channel": "alpha",
-      "notes": "长按“启动游戏”可预览渲染器，点“应用”才保存。修复自定义实例误判、刷新设置误写和过期更新清单的提示。Android 7 固定使用 Holy-GL4ES，请选 32 位 ARM 或 x86 包。更新前请备份存档。\n\nLong-press Play to preview a renderer. Apply to save. Fixes custom instance detection, unintended settings writes and misleading messages for older update indexes. Android 7 uses Holy-GL4ES and requires 32-bit ARM or x86. Back up worlds first.",
+      "notes": "保存和载入页新增历史存档、恢复和逐条删除。改善多处文字对比度，修复本机开服。新增内置微软授权页、Starling 入口和 GitHub 更新检查。请先备份存档，Android 7 请选择 32 位 ARM 或 x86 包。\n\nWorld history, restore and per-save deletion, improved text contrast, local server creation, in-app Microsoft authorization, Starling and GitHub update checks. Back up worlds first. Use arm or x86 on Android 7.",
       "artifacts": {
         "arm64": {
-          "bytes": 201843494,
-          "sha256": "c29396dda74c0720b0e8d1d63152aba47f9b0323f8419635db76988eb8000e3a"
+          "bytes": 201979055,
+          "sha256": "020ec72fb96117906b29be0d965d2ec5ff8ae8740474787b4f07374c751cd312"
         },
         "arm": {
-          "bytes": 193795251,
-          "sha256": "2286367991e565ce814fabf393847f8f586c2356e8bf6c72e743beb415127db9"
+          "bytes": 193930812,
+          "sha256": "c030614225e2ab507d0a7b0a2f32e6813b04510a1d5a100a9f1ce6c7f70fb1f5"
         },
         "x86_64": {
-          "bytes": 206275104,
-          "sha256": "96d082ce21ea199121b468c635aad76e9da35f37ce6efa16580d6d4a8f03a8a7"
+          "bytes": 206410665,
+          "sha256": "ff0b446a29319179b611d9df4dc2a016d03c8962e3e56ae2ebcbf24ff04f8eb8"
         },
         "x86": {
-          "bytes": 187543936,
-          "sha256": "866f260553b5eebe0d77ee47d697474902c96e7cb1648c5cd9bab14f1457b08a"
+          "bytes": 187679497,
+          "sha256": "d56d8e95f4b4bfde4c3f3aaeb7eec4332c73c1b4327942b96c0117aadc369eae"
         },
         "universal": {
-          "bytes": 420441133,
-          "sha256": "874bf03f4dffa713a1e7482fa9f774715d49d133575d406cdd88f944d9b00d51"
+          "bytes": 420580790,
+          "sha256": "02c9500aea5f29be4865222b38775ac676d17b1f1b244f77fb09094ac1ed59bd"
         }
       }
     }

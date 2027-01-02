@@ -14,6 +14,42 @@ public class UpdateTest {
     static LauncherVersion pick(String raw)throws IOException{
         return UpdateJSON.select(raw,UpdateJSON.APPLICATION,"arm64",1,"Alpha 1.0.0");
     }
+    private static UpdateJSON.Selection fromReleases(String raw,String arch,int code,String label)
+            throws IOException {
+        return UpdateJSON.releases(new ByteArrayInputStream(raw.getBytes(StandardCharsets.UTF_8)),
+                UpdateJSON.APPLICATION,arch,code,label);
+    }
+    private static void github(String sha)throws Exception{
+        String base="https://github.com/ALLEN201123/QCL2/releases/";
+        String tag="qcl2-alpha-1.2.3",file="QCL2-Alpha-1.2.3-arm64.apk";
+        String asset="{\"name\":\""+file+"\",\"state\":\"uploaded\",\"size\":4,\"digest\":\"sha256:"+sha+
+                "\",\"browser_download_url\":\""+base+"download/"+tag+"/"+file+"\"}";
+        String row="{\"draft\":false,\"prerelease\":true,\"tag_name\":\""+tag+"\",\"html_url\":\""+
+                base+"tag/"+tag+"\",\"body\":\"# Update\\r\\n**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 12\\r\\nQCL2: Test release\\n\",\"assets\":["+asset+"]}";
+        String data="["+row+"]";
+        LauncherVersion v=fromReleases(data,"arm64",9,"Alpha 1.0.8").offer;
+        ok(v.versionCode==12 && v.url().equals(base+"download/"+tag+"/"+file));
+        ok(v.abi.equals("arm64") && v.bytes==4 && v.sha256.equals(sha) && v.notes.equals("Test release"));
+        ok(fromReleases(data,"arm64",12,"Alpha 1.2.3").includesInstalled);
+        ok(fromReleases(data,"arm64",12,"Alpha 1.2.3").offer==null);
+        ok(fromReleases(data,"arm64",13,"Alpha 1.2.4").offer==null);
+        ok(fromReleases(data,"arm64",9,"1.0.8").offer==null);
+        ok(fromReleases(data,"arm64",9,"Beta 1.0.8").offer==null);
+        ok(fromReleases(data.replace("arm64","universal"),"all",9,"Alpha 1.0.8").offer.abi.equals("universal"));
+        ok(fromReleases("[null,{},"+row+"]","arm64",1,"Alpha 1.0.0").offer.versionCode==12);
+        String newer=row.replace("1.2.3","1.2.4").replace("versionCode 12","versionCode 13");
+        ok(fromReleases("["+newer+","+row+"]","arm64",1,"Alpha 1.0.0").offer.versionCode==13);
+        ok(fromReleases("["+row+","+newer+"]","arm64",1,"Alpha 1.0.0").offer.versionCode==13);
+        String[] invalid={data.replace("false","true"),data.replace("true","false"),data.replace("\"draft\":false","\"draft\":\"false\""),
+            data.replace("com.qcl.launcher.v2","com.qcl.launcher"),data.replace("versionCode 12","versionCode 12.3"),
+            data.replace("versionCode 12","versionCode 12\\n**Quanta Craft Launcher 2** · `com.qcl.launcher.v2` · versionCode 13"),
+            data.replace("versionCode 12","versionCode 2147483648"),data.replace("download/","download/../"),
+            data.replace("tag/","tag/bad/"),data.replace("QCL2-Alpha-","QCL-Alpha-"),data.replace("github.com","github.com.example.org"),
+            data.replace("uploaded","open"),data.replace("sha256:","sha1:"),data.replace(sha,"BAD"),data.replace("size\":4","size\":0"),
+            data.replace("size\":4","size\":900000000"),data.replace(asset,asset+","+asset),data.replace("arm64","x86"),
+            data.replace("qcl2-alpha-","qcl2-beta-"),"{}", "[]", "invalid", new String(new char[UpdateJSON.RELEASE_LIMIT+1])};
+        for(String value:invalid)bad(()->fromReleases(value,"arm64",2,"Alpha 1.0.0"));
+    }
     public static void main(String[] args)throws Exception{
         byte[] bytes="QCL2".getBytes(StandardCharsets.UTF_8);
         String sha=LauncherVersion.hex(MessageDigest.getInstance("SHA-256").digest(bytes));
@@ -82,6 +118,7 @@ public class UpdateTest {
         for(int size:new int[]{2,4,5}) bad(()->v.copy(new ByteArrayInputStream(new byte[size]),out,()->false,i->{}));
         bad(()->v.copy(new ByteArrayInputStream(bytes),out,()->true,i->{}));
         ok(UpdateJSON.read(new ByteArrayInputStream(data.getBytes(StandardCharsets.UTF_8))).equals(data));
+        github(sha);
         System.out.println("PASS "+count+" update checks: package, schema, version, channels, arch, redirects, lengths, SHA-256, cancellation");
     }
 }

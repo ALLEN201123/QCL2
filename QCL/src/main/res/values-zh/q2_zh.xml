@@ -49,7 +49,7 @@
     <string name="q2_w_saved">世界已保存</string>
     <string name="q2_w_saved_backup">世界已保存，旧档已备份</string>
     <string name="q2_w_bad_name">请输入有效的世界名称，不要用路径符号。</string>
-    <string name="q2_w_exists">已有同名存档。换个名称，或返回列表选择覆盖。</string>
+    <string name="q2_w_exists">已有同名存档，请换个名称。</string>
     <string name="q2_w_changed">存档已变化，请退出面板后重新选择。</string>
     <string name="q2_w_foreign">存档版本或来源不匹配。Classic 只接受本机同版本保存的文件。</string>
     <string name="q2_w_space">空间不足，请先腾出存储空间。</string>

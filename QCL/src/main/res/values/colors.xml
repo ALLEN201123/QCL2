@@ -49,7 +49,7 @@
     <color name="qcl_hairline">#222B5664</color>
     <color name="qcl_surface">#F7EAF2F3</color>
     <color name="qcl_field">#E6F0F2</color>
-    <color name="qcl_pressed">#ACDED5</color>
+    <color name="qcl_pressed">#BFE7DD</color>
     <color name="qcl_selected">#C0EEE2</color>
     <color name="qcl_detail">#435E6B</color>
     <color name="qcl_on_ink">#EFF9F8</color>
@@ -64,11 +64,11 @@
     <color name="flow_rail">#F9FDFE</color>
     <color name="flow_chosen_edge">#5F16886F</color>
     <color name="flow_line">#D4E4E7</color>
-    <color name="flow_muted">#466971</color>
+    <color name="flow_muted">#415F6C</color>
     <color name="flow_selected_text">#004C41</color>
     <color name="flow_banner">#DFEEEF</color>
     <color name="flow_banner_end">#DAF5EA</color>
-    <color name="flow_warm">#905200</color>
+    <color name="flow_warm">#844F00</color>
     <color name="flow_warning">#FFF2CD</color>
     <color name="flow_well">#E9F5F4</color>
     <color name="flow_switch">#006A58</color>

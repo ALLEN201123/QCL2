@@ -125,14 +125,15 @@ public final class LiquidGlass {
 
     /** Keep custom color hints, but never let an accent invert the text/background contrast. */
     public static int cardColor(View view, int selected) {
-        int base = view.getContext().getColor(R.color.qcl_card);
+        PanelColors colors = PanelColors.of(view.getContext());
+        int base = colors.card;
         int requested = ColorUtils.compositeColors(selected, base);
-        int detail = view.getContext().getColor(R.color.qcl_detail);
-        int link = view.getContext().getColor(R.color.colorLinkBlue);
-        int body = view.getContext().getColor(R.color.colorPureBlack);
+        int detail = colors.detail, link = colors.link, body = colors.body;
         for (int i = 0; i < 10; i++) {
             int c = ColorUtils.blendARGB(requested, base, i / 10f);
-            if (ColorUtils.calculateContrast(detail, c) >= 4.5 &&
+            // Leave room for the underlying photograph and the glass highlight.
+            if ((colors.dark ? DeckColor.luminance(c) <= .031 : DeckColor.luminance(c) >= .84)
+                    && ColorUtils.calculateContrast(detail, c) >= 4.5 &&
                     ColorUtils.calculateContrast(link, c) >= 4.5 &&
                     ColorUtils.calculateContrast(body, c) >= 4.5) return c;
         }
@@ -239,12 +240,15 @@ public final class LiquidGlass {
         private float[] vertices;
         private float radius;
         int base;
+        private final int pressedFill;
         int alpha = 255;
         Lens(View owner, Pool pool, Drawable bg, boolean bar, boolean scene, boolean preview, boolean rail) {
             this.target = owner;
             this.preview = preview;
             this.rail = rail;
-            this.dark = bar || PanelColors.of(owner.getContext()).dark;
+            PanelColors palette = PanelColors.of(owner.getContext());
+            this.dark = bar || palette.dark;
+            this.pressedFill = bar ? 0xff164541 : palette.pressed;
             this.pool = pool;
             this.original = bg;
             this.bar = bar;
@@ -273,7 +277,7 @@ public final class LiquidGlass {
             lastW = -1;
             if (vertices == null) vertices = new float[(X+1)*(Y+1)*2];
             shimmer = new LinearGradient(b.left, b.top, b.right, b.bottom,
-                    dark ? new int[]{0x2583DFF1,0x01000000,0x0920D2AE,0x215792E6}
+                    dark ? new int[]{0x1283DFF1,0x01000000,0x0920D2AE,0x1E5792E6}
                          : new int[]{0x8AFFFFFF,0x36FFFFFF,0x195AEFCD,0x29ACDEFF},
                     new float[]{0,.30f,.67f,1}, Shader.TileMode.CLAMP);
             edge = new LinearGradient(b.left, b.top, b.left+w*.28f, b.bottom,
@@ -327,9 +331,9 @@ public final class LiquidGlass {
             }
             paint.setColor(base);
             // Tune light and dark coverage separately to preserve the contrast of secondary text.
-            int coverage = texture == null ? 250 : bar ? 196 : preview ? (dark ? 184 : 217) :
-                    dark ? (scene ? 202 : rail ? 217 : 224) : (scene ? 222 : rail ? 233 : 237);
-            if (pressed) paint.setColor(0xff245962);
+            int coverage = pressed ? 255 : texture == null ? 250 : bar ? 229 : preview ? (dark ? 236 : 245) :
+                    dark ? (scene ? 214 : rail ? 221 : 230) : (scene ? 238 : rail ? 233 : 237);
+            if (pressed) paint.setColor(pressedFill);
             paint.setAlpha(alpha * coverage / 255);
             canvas.drawRoundRect(box, radius, radius, paint);
             paint.setShader(shimmer);
