@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2m_launch">微软账号登录</string>
+    <string name="q2m_safety">请核对应用名为 Quanta Craft Launcher 2，不要把代码发给别人。</string>
+    <string name="q2m_page">在此打开微软页面</string>
+    <string name="q2m_external">系统浏览器</string>
+    <string name="q2m_copy">复制代码</string>
+    <string name="q2m_count">剩余 %1$s</string>
+    <string name="q2m_verify">等待微软授权</string>
+    <string name="q2m_later">重新登录</string>
+    <string name="q2m_webfail">内置授权页无法打开。请更新 Android System WebView、改用浏览器或在另一台设备输入代码。</string>
+    <string name="q2m_ms">微软授权</string>
+    <string name="q2m_xbox">Xbox 登录失败，请检查 Xbox 档案及账号限制。</string>
+    <string name="q2m_xsts">Xbox 授权失败，请检查家庭设置、档案及地区限制。</string>
+    <string name="q2m_mc">Minecraft 服务未接受 Xbox 会话，请检查服务状态和应用访问权限。</string>
+    <string name="q2m_profile">无法读取 Minecraft Java 版档案。</string>
+    <string name="q2m_confirm">请在微软页面确认授权的应用名称。</string>
+</resources>

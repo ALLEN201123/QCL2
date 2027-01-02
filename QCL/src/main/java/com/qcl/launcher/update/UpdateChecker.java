@@ -14,7 +14,9 @@ import javax.net.ssl.HttpsURLConnection;
 
 /** Checks are coalesced; manual callers always get their row back, including on offline/404. */
 public final class UpdateChecker {
+    private static final String GITHUB="https://api.github.com/repos/ALLEN201123/QCL2/releases?per_page=5";
     private static final String[] FEEDS={
+        GITHUB,
         "https://raw.githubusercontent.com/ALLEN201123/QCL2/main/docs/releases/qcl2_version.json",
         "https://api.github.com/repos/ALLEN201123/QCL2/contents/docs/releases/qcl2_version.json"
     };
@@ -61,6 +63,7 @@ public final class UpdateChecker {
             PackageInfo app=activity.getPackageManager().getPackageInfo(id,0);
             String abi=activity.getString(R.string.q2_build_abi);
             for(String url:FEEDS) {
+                boolean releases=GITHUB.equals(url);
                 if(closed)return;
                 HttpsURLConnection c=null;
                 try {
@@ -69,22 +72,26 @@ public final class UpdateChecker {
                     if(closed)return;
                     c.setRequestProperty("User-Agent","QCL2-Android");
                     if ("api.github.com".equals(c.getURL().getHost())) {
-                        c.setRequestProperty("Accept","application/vnd.github.raw+json");
+                        c.setRequestProperty("Accept",releases ? "application/vnd.github+json" :
+                                "application/vnd.github.raw+json");
                     }
                     c.setConnectTimeout(4000); c.setReadTimeout(5000);
                     c.setUseCaches(false); c.setInstanceFollowRedirects(false);
                     int http=c.getResponseCode();
                     if(http==404) { missing=true;continue; }
-                    if(http!=200 || c.getContentLengthLong()>UpdateJSON.LIMIT)continue;
+                    if(http!=200 || c.getContentLengthLong()>(releases ?
+                            UpdateJSON.RELEASE_LIMIT : UpdateJSON.LIMIT))continue;
                     try(InputStream in=c.getInputStream()) {
-                        UpdateJSON.Selection selection=UpdateJSON.inspect(
-                                UpdateJSON.read(in),id,abi,app.versionCode,app.versionName);
+                        UpdateJSON.Selection selection=releases
+                                ? UpdateJSON.releases(in,id,abi,app.versionCode,app.versionName)
+                                : UpdateJSON.inspect(UpdateJSON.read(in),id,abi,app.versionCode,app.versionName);
                         readable=true;
                         listed|=selection.includesInstalled;
-                        next=selection.offer;
-                        // A cached 200 can still name an older build. Check the other
-                        // official endpoint unless we already found an upgrade.
-                        if(next!=null)break;
+                        if(selection.offer!=null && (next==null ||
+                                selection.offer.versionCode>next.versionCode)) next=selection.offer;
+                        // Direct, published releases win ties. A stale or unavailable
+                        // legacy index must never turn an available upgrade into "current".
+                        if(!releases && (selection.offer!=null || selection.includesInstalled))break;
                     }
                 } catch(IOException|RuntimeException unavailable) {
                     // Keep an earlier valid answer if the other endpoint is unavailable.

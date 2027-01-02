@@ -367,6 +367,7 @@ public final class MultiSourceDownload {
                 throw new IOException("HTTP " + code);
             }
             long total = parseContentLength(conn);
+            if (total > 512L * 1024 * 1024) throw new IOException("Server JAR too large");
             in = conn.getInputStream();
             out = new FileOutputStream(temp);
             byte[] buf = new byte[BUFFER_SIZE];
@@ -377,6 +378,7 @@ public final class MultiSourceDownload {
                 checkCancelled(cancelled);
                 out.write(buf, 0, n);
                 downloaded += n;
+                if (downloaded > 512L * 1024 * 1024) throw new IOException("Server JAR too large");
                 long now = System.currentTimeMillis();
                 if (listener != null && now - lastNotify >= PROGRESS_INTERVAL_MS) {
                     listener.onProgress(source, downloaded, total);
@@ -432,12 +434,15 @@ public final class MultiSourceDownload {
 
     private static HttpURLConnection open(String url) throws IOException {
         URL u = new URL(url);
+        if (!"https".equalsIgnoreCase(u.getProtocol()) || u.getUserInfo() != null) {
+            throw new IOException("HTTPS required");
+        }
         HttpURLConnection conn = (HttpURLConnection) u.openConnection();
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
         conn.setReadTimeout(READ_TIMEOUT_MS);
         conn.setInstanceFollowRedirects(true);
         conn.setUseCaches(false);
-        conn.setRequestProperty("User-Agent", "QuantaCraftLauncher/1.6.6 (Android) ServerCore");
+        conn.setRequestProperty("User-Agent", "QuantaCraftLauncher2/Android (https://github.com/ALLEN201123/QCL2)");
         // identity：关掉 gzip，否则 Content-Length 对不上、我们的「半截检测」会误判
         conn.setRequestProperty("Accept-Encoding", "identity");
         return conn;

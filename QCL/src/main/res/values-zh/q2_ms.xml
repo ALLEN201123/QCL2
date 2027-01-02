@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="q2_msa_title">Microsoft 正版登录</string>
-    <string name="q2_msa_info">此测试包未内置微软应用 ID。开发者可填写自己已获准使用的公共客户端 ID。不要填写密码、密钥或他人提供的 ID。登录将在系统浏览器中进行。</string>
+    <string name="q2_msa_info">此测试包未内置微软应用 ID。开发者可填写自己已获准使用的公共客户端 ID。不要填写密码、密钥或他人提供的 ID。微软登录页默认在启动器内打开。</string>
     <string name="q2_msa_id">公共应用 ID（UUID）</string>
     <string name="q2_msa_bad_id">请输入有效的公共应用 ID。</string>
     <string name="q2_msa_continue">继续</string>

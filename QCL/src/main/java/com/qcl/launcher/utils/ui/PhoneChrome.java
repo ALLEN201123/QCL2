@@ -127,6 +127,10 @@ public final class PhoneChrome {
         boolean identity = room >= 550 && scale < 1.36f;
         boolean word = room >= 496 && scale < 1.42f;
         visible(header.findViewById(R.id.q2_identity), identity);
+        // Reserve navigation space on phones but do not truncate a 16-character name on tablets.
+        android.widget.TextView player = header.findViewById(R.id.account_name_text);
+        int limit = px(room >= 890 + excess ? 205 : (room >= 655 + excess ? 151 : 98));
+        if (player != null && player.getMaxWidth() != limit) player.setMaxWidth(limit);
         visible(header.findViewById(R.id.q2_wordmark), word);
         View routes = header.findViewById(R.id.q2_routes);
         captions(routes, room >= 727 + excess);

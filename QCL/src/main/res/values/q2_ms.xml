@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="q2_msa_title">Microsoft sign-in</string>
-    <string name="q2_msa_info">This preview has no built-in Microsoft app ID. For developer testing only, enter your own approved public client ID. Never enter a password, client secret or someone else’s ID. You will sign in in your browser.</string>
+    <string name="q2_msa_info">This preview has no built-in Microsoft app ID. For developer testing only, enter your own approved public client ID. Never enter a password, client secret or someone else’s ID. The Microsoft page opens here.</string>
     <string name="q2_msa_id">Public application ID (UUID)</string>
     <string name="q2_msa_bad_id">Enter a valid public application ID.</string>
     <string name="q2_msa_continue">Continue</string>

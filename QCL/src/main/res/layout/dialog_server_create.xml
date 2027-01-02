@@ -1,137 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  ★ 1.6.6：创建服务端对话框。
-
-  分三段：服务器名称 / 服务端核心 / 游戏版本。
-  核心与版本用 Spinner 而不是自绘列表 —— QCL 的 JavaManageDialog 等已有
-  Spinner 用法，样式统一，而且不用自己处理选中态。
-
-  ★ 版本列表是异步拉的（要请求上游 API），所以版本 Spinner 在拉取完成前
-    disabled=true，并显示「加载中」。这点由 ServerCreateDialog 控制。
--->
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:maxHeight="520dp" android:overScrollMode="ifContentScrolls" android:scrollbarStyle="insideOverlay" android:fadeScrollbars="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <!-- 服务器名称 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/server_ui_name"
-            android:textSize="13sp"
-            android:textColor="?android:attr/textColorSecondary" />
-
-        <EditText
-            android:id="@+id/server_create_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:singleLine="true"
-            android:hint="@string/server_ui_name"
-            android:inputType="text"  style="@style/FlowField" android:background="@drawable/flow_field" android:textColor="@color/colorPureBlack" android:textColorHint="@color/qcl_detail" android:paddingStart="10dp" android:paddingEnd="10dp"/>
-
-        <!-- 服务端核心 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/server_ui_core"
-            android:textSize="13sp"
-            android:textColor="?android:attr/textColorSecondary" />
-
-        <Spinner
-            android:id="@+id/server_create_core"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:minHeight="48dp"  android:popupBackground="@drawable/flow_modal"/>
-
-        <!-- 游戏版本 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/server_ui_version"
-            android:textSize="13sp"
-            android:textColor="?android:attr/textColorSecondary" />
-
-        <Spinner
-            android:id="@+id/server_create_version"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:minHeight="48dp"
-            android:enabled="false"  android:popupBackground="@drawable/flow_modal"/>
-
-        <!-- ★ 1.6.6：显示快照 / 远古版 -->
-        <!--   之前只有正式版，b1.7.3 这类 old_beta/old_alpha 根本选不到，
-               快照也没有。勾上这里就都列出来。 -->
-        <CheckBox
-            android:id="@+id/server_create_show_all"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/server_ui_show_snapshots"
-            android:textSize="13sp"  android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
-
-        <!-- 正版验证开关（默认关闭 = 离线模式，局域网/朋友直连即可进入） -->
-        <CheckBox
-            android:id="@+id/server_create_online_mode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/server_ui_online_mode"
-            android:textSize="13sp"  android:textColor="@color/colorPureBlack" android:minHeight="40dp"/>
-
-        <!-- 进度/错误提示 -->
-        <!-- 内存分配（玩家自由设置堆大小） -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/server_create_mem_label"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/server_ui_memory_mb"
-                android:textSize="13sp"
-                android:textColor="?android:attr/textColorPrimary" />
-
-            <SeekBar
-                android:id="@+id/server_create_mem"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:max="57"
-                android:progress="6" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/server_ui_memory_hint"
-                android:textSize="11sp"
-                android:textColor="?android:attr/textColorSecondary" />
-        </LinearLayout>
-
-
-        <TextView
-            android:id="@+id/server_create_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textSize="12sp"
-            android:textColor="?android:attr/textColorSecondary"
-            android:visibility="gone" />
-
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/q2_tile" android:paddingStart="18dp" android:paddingEnd="18dp"
+    android:paddingTop="10dp" android:paddingBottom="12dp" android:focusableInTouchMode="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:layout_width="25dp" android:layout_height="25dp"
+            android:src="@drawable/flow_i_server" android:tint="#89F6D2" android:importantForAccessibility="no"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="@string/server_ui_new_title" android:layout_marginStart="9dp"
+            android:textColor="#F0FAFF" android:fontFamily="sans-serif-medium" android:textSize="19sp"/>
+        <Button android:id="@+id/q2h_cancel" style="@style/Q2HostAction"
+            android:minHeight="40dp" android:text="@string/q2h_cancel"/>
     </LinearLayout>
-</ScrollView>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true" android:overScrollMode="ifContentScrolls">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="top" android:orientation="horizontal" android:paddingTop="5dp">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1.08" android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp" android:orientation="vertical">
+                <TextView style="@style/Q2HostLabel" android:text="@string/server_ui_name" android:labelFor="@id/server_create_name"/>
+                <EditText android:id="@+id/server_create_name" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="46dp" android:textSize="15sp"
+                    android:textColor="#F0FAFF" android:textColorHint="#A8C3CF" android:hint="@string/q2h_name"
+                    android:background="@drawable/q2_host_well" android:imeOptions="actionDone|flagNoExtractUi"
+                    android:inputType="textCapSentences" android:paddingStart="12dp" android:paddingEnd="12dp"
+                    android:maxLength="64" android:singleLine="true" android:importantForAutofill="no"/>
+                <TextView style="@style/Q2HostLabel" android:text="@string/server_ui_core" android:labelFor="@id/server_create_core"/>
+                <Spinner android:id="@+id/server_create_core" style="@style/Q2HostSpinner"
+                    android:prompt="@string/server_ui_core"/>
+                <TextView style="@style/Q2HostLabel" android:text="@string/server_ui_version" android:labelFor="@id/server_create_version"/>
+                <Spinner android:id="@+id/server_create_version" style="@style/Q2HostSpinner"
+                    android:prompt="@string/server_ui_version"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:background="@drawable/q2_host_well" android:orientation="vertical" android:padding="11dp">
+                <TextView android:id="@+id/server_create_mem_label" style="@style/Q2HostLabel"
+                    android:textStyle="bold" android:textColor="#8CFCDC" android:labelFor="@id/server_create_mem"/>
+                <SeekBar android:id="@+id/server_create_mem" android:layout_width="match_parent"
+                    android:layout_height="44dp" android:thumbTint="#8CFCDC" android:progressTint="#66E4CA"
+                    android:progressBackgroundTint="#416673"/>
+                <CheckBox android:id="@+id/server_create_online_mode" style="@style/Q2HostCheck"
+                    android:text="@string/q2h_online" android:checked="true"/>
+                <TextView android:id="@+id/q2h_security" style="@style/Q2HostLabel"
+                    android:visibility="gone" android:textColor="#FFCF99" android:text="@string/q2h_offline"/>
+                <CheckBox android:id="@+id/server_create_show_all" style="@style/Q2HostCheck"
+                    android:text="@string/q2h_full"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <ProgressBar android:id="@+id/q2h_meter" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="8dp" android:visibility="gone"
+        android:progressTint="#89F6D2" android:indeterminateTint="#89F6D2" android:max="1000"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/server_create_status" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#C8E4E5"
+            android:accessibilityLiveRegion="polite" android:ellipsize="end" android:maxLines="2"/>
+        <Button android:id="@+id/q2h_retry" style="@style/Q2HostAction" android:visibility="gone" android:text="@string/q2h_retry"/>
+        <Button android:id="@+id/q2h_create" style="@style/Q2HostAction" android:background="@drawable/q2_launch"
+            android:minWidth="116dp" android:textStyle="bold" android:textColor="#0D3035" android:text="@string/server_ui_create"/>
+    </LinearLayout>
+</LinearLayout>

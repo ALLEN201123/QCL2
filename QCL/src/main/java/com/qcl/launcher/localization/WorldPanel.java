@@ -30,8 +30,15 @@ final class WorldPanel {
     private static final int PAGE=20;
     private final Activity a;
     private final WorldStore store;
-    private final List<WorldStore.Entry> current,history;
-    private final SimpleDateFormat date=new SimpleDateFormat("yyyy-MM-dd HH:mm",Locale.ROOT);
+    enum Action { REMOVE, RESTORE }
+    interface Library {
+        void refresh();
+        void inspect(WorldStore.Entry entry,Action op);
+        void change(WorldStore.Choice choice,Action op,String as);
+    }
+    private final Library library;
+    private List<WorldStore.Entry> current,history;
+    private final SimpleDateFormat date=new SimpleDateFormat("yyyy-MM-dd HH:mm:ss",Locale.ROOT);
     private final boolean saving;
     private final BiConsumer<WorldStore.Entry,String> submit;
     private final Runnable cancel;
@@ -43,13 +50,10 @@ final class WorldPanel {
     private boolean closed,busy,detail,backups;
     private int page,index,returnPage;
     WorldPanel(Activity activity,WorldStore store,boolean saving,List<WorldStore.Entry> entries,
-            BiConsumer<WorldStore.Entry,String> submit,Runnable cancel){
+            BiConsumer<WorldStore.Entry,String> submit,Runnable cancel,Library library){
         this.a=activity;this.store=store;this.saving=saving;
-        // WorldStore supplies current saves first, then backups, each newest first.
-        int cut=entries.size();
-        while(cut>0&&entries.get(cut-1).historical)cut--;
-        current=entries.subList(0,cut);
-        history=entries.subList(cut,entries.size());
+        this.library=library;
+        rows(entries);
         this.submit=submit;this.cancel=cancel;
         window=new Dialog(a){
             @Override public void onBackPressed(){back();}
@@ -82,6 +86,12 @@ final class WorldPanel {
         window.setContentView(panel);
         listing();
     }
+    private void rows(List<WorldStore.Entry> entries){
+        // Never hold two subList views while modifying their backing collection.
+        current=new java.util.ArrayList<>();
+        history=new java.util.ArrayList<>();
+        for(WorldStore.Entry e:entries)(e.historical?history:current).add(e);
+    }
     private int dp(int value){return Math.round(value*a.getResources().getDisplayMetrics().density);}
     private String s(int res){return a.getString(res);}
     private LinearLayout.LayoutParams flex(){return new LinearLayout.LayoutParams(0,WRAP_CONTENT,1f);}
@@ -108,11 +118,13 @@ final class WorldPanel {
     }
     private void button(int res,boolean main,Runnable action){
         TextView v=text(s(res),14,main?0xff072a31:INK,main);
-        v.setPadding(dp(14),dp(6),dp(14),dp(6));v.setGravity(Gravity.CENTER);v.setMaxLines(2);
+        v.setPadding(dp(8),dp(6),dp(8),dp(6));v.setGravity(Gravity.CENTER);v.setMaxLines(3);
         v.setBackgroundResource(main?R.drawable.q2_launch:R.drawable.q2_tab);
         ready(v,action);
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(WRAP_CONTENT,WRAP_CONTENT);
-        lp.leftMargin=dp(6);footer.addView(v,lp);
+        lp.width=0;lp.weight=main?1.35f:1f;
+        if(footer.getChildCount()!=0)lp.leftMargin=dp(6);
+        footer.addView(v,lp);
     }
     private void reset(int heading,boolean picked){
         detail=picked;title.setText(heading);
@@ -122,26 +134,55 @@ final class WorldPanel {
     private String info(WorldStore.Entry e){
         return date.format(new Date(e.modified))+"  ·  "+Formatter.formatShortFileSize(a,e.bytes);
     }
+    private void lock(){
+        hideKeys();busy=true;window.setCancelable(false);
+        error.setText(R.string.q2_lib_working);error.setTextColor(SUB);error.setVisibility(View.VISIBLE);
+    }
+    private void unlock(){
+        busy=false;window.setCancelable(true);error.setVisibility(View.GONE);
+    }
+    private TextView control(LinearLayout group,String label,int ink,int bg,Runnable action){
+        TextView t=text(label,14,ink,true);
+        t.setGravity(Gravity.CENTER);t.setMaxLines(3);
+        t.setPadding(dp(8),dp(3),dp(8),dp(3));t.setBackground(round(bg));
+        ready(t,action);
+        LinearLayout.LayoutParams params=flex();
+        if(group.getChildCount()>0)params.leftMargin=dp(6);
+        group.addView(t,params);return t;
+    }
     private void listing(){
-        reset(backups?R.string.q2_w_history:saving?R.string.q2_w_save:R.string.q2_w_load,false);
+        reset(backups?R.string.q2_lib_title:saving?R.string.q2_w_save:R.string.q2_w_load,false);
         index=0;
         List<WorldStore.Entry> entries=backups?history:current;
+        page=Math.min(page,Math.max(0,(entries.size()-1)/PAGE));
+        LinearLayout actions=row();
+        if(!backups){
+            control(actions,a.getString(R.string.q2_lib_history,history.size()),ACCENT,0xff164542,()->{
+                backups=true;returnPage=page;page=0;listing();
+            });
+        }
+        control(actions,s(R.string.q2_lib_refresh),INK,0xff1e404d,()->{lock();library.refresh();});
+        body.addView(actions,MATCH_PARENT,WRAP_CONTENT);
         if(entries.isEmpty()){
-            hint(s(saving?R.string.q2_w_first:R.string.q2_w_empty),INK).setTextSize(16);
-            hint(a.getString(R.string.q2_w_location,store.ext),SUB);
+            hint(s(backups?R.string.q2_lib_empty:saving?R.string.q2_w_first:R.string.q2_w_empty),INK).setTextSize(16);
+            if(backups)hint(s(R.string.q2_lib_purpose),SUB);
+            else hint(a.getString(R.string.q2_w_location,store.ext),SUB);
         }else{
             int start=page*PAGE,end=Math.min(entries.size(),start+PAGE);
             int description=backups?R.string.q2_w_history_count:saving?R.string.q2_w_save_count:R.string.q2_w_count;
-            hint(a.getString(description,entries.size()),SUB);
+            hint(backups&&saving?s(R.string.q2_lib_help):a.getString(description,entries.size()),SUB);
+            if(entries.size()>PAGE){
+                LinearLayout selector=row();
+                if(page>0)control(selector,s(R.string.q2_w_prev),ACCENT,0xff1e404d,()->{page--;listing();});
+                TextView location=text(a.getString(R.string.q2_lib_position,page+1,(entries.size()+PAGE-1)/PAGE),13,SUB,false);
+                location.setGravity(Gravity.CENTER);selector.addView(location,flex());
+                if(end<entries.size())control(selector,s(R.string.q2_w_next),ACCENT,0xff1e404d,()->{page++;listing();});
+                body.addView(selector,MATCH_PARENT,WRAP_CONTENT);
+            }
             for(int i=start;i<end;i++)entry(entries.get(i));
-            if(page>0)button(R.string.q2_w_prev,false,()->{page--;listing();});
-            if(end<entries.size())button(R.string.q2_w_next,false,()->{page++;listing();});
         }
         button(backups?R.string.q2_w_back:R.string.q2_cancel,false,this::back);
-        if(saving)button(R.string.q2_w_new,true,()->confirm(null));
-        else if(!backups&&!history.isEmpty())button(R.string.q2_w_history,true,()->{
-            backups=true;returnPage=page;page=0;listing();
-        });
+        if(!backups&&saving)button(R.string.q2_w_new,true,()->confirm(null));
     }
     private void entry(WorldStore.Entry e){
         LinearLayout v=row();v.setBackgroundResource(R.drawable.q2_tab);
@@ -155,12 +196,54 @@ final class WorldPanel {
         TextView meta=text(info(e),12,SUB,false);meta.setMaxLines(2);
         copy.addView(name,MATCH_PARENT,WRAP_CONTENT);copy.addView(meta,MATCH_PARENT,WRAP_CONTENT);
         v.addView(copy,flex());v.addView(icon(R.drawable.q2_chevron,SUB),dp(17),dp(17));
-        v.setContentDescription(a.getString(saving?R.string.q2_w_replace_name:R.string.q2_w_load_name,e.title())+", "+info(e));
-        ready(v,()->confirm(e));body.addView(v,MATCH_PARENT,WRAP_CONTENT);
+        boolean restore=saving&&e.historical;
+        int action=restore?R.string.q2_lib_restore_name:saving?R.string.q2_w_replace_name:R.string.q2_w_load_name;
+        v.setContentDescription(a.getString(action,e.title())+", "+info(e));
+        ready(v,()->{if(restore)inspect(e,Action.RESTORE);else confirm(e);});
+        LinearLayout line=row();
+        line.setPadding(0,dp(3),0,dp(3));line.addView(v,flex());
+        TextView delete=control(line,s(R.string.q2_lib_remove),0xffffc9cc,0xff482c38,()->inspect(e,Action.REMOVE));
+        delete.setContentDescription(a.getString(R.string.q2_lib_remove_a11y,e.title(),info(e)));
+        LinearLayout.LayoutParams lp=(LinearLayout.LayoutParams)delete.getLayoutParams();
+        lp.width=WRAP_CONTENT;lp.weight=0;delete.setMinWidth(dp(61));delete.setMaxWidth(dp(98));
+        body.addView(line,MATCH_PARENT,WRAP_CONTENT);
     }
-    private void confirm(WorldStore.Entry e){
-        reset(e==null?R.string.q2_w_new:saving?R.string.q2_w_replace:R.string.q2_w_load,true);
-        if(e==null){
+    private void inspect(WorldStore.Entry e,Action op){
+        lock();
+        library.inspect(e,op);
+    }
+    void review(WorldStore.Choice choice,Action op){
+        if(closed)return;
+        unlock();WorldStore.Entry e=choice.entry;
+        boolean restore=op==Action.RESTORE;
+        reset(restore?R.string.q2_lib_restore_title:e.historical?R.string.q2_lib_purge_title:R.string.q2_lib_remove_title,true);
+        TextView name=hint(e.title(),INK);name.setTextSize(19);name.setTypeface(Typeface.DEFAULT_BOLD);
+        hint(info(e),SUB);
+        hint(e.file,SUB);
+        if(restore){
+            askName(e.title());
+            hint(s(R.string.q2_lib_restore_hint),ACCENT);
+        }else hint(s(e.historical?R.string.q2_lib_purge_hint:R.string.q2_lib_remove_hint),DANGER);
+        button(R.string.q2_w_back,false,this::back);
+        button(restore?R.string.q2_lib_restore_ok:e.historical?R.string.q2_lib_purge_ok:R.string.q2_lib_remove_ok,true,()->{
+            String as=restore?input.getText().toString():null;
+            if(restore&&as.trim().isEmpty()){error(R.string.q2_w_bad_name);return;}
+            lock();library.change(choice,op,as);
+        });
+        if(!restore){
+            TextView remove=(TextView)footer.getChildAt(footer.getChildCount()-1);
+            remove.setBackground(round(0xff7a293b));remove.setTextColor(0xffffffff);
+            remove.setFilterTouchesWhenObscured(true);
+        }
+    }
+    void updated(List<WorldStore.Entry> latest,int message){
+        if(closed)return;
+        unlock();rows(latest);
+        if(message==R.string.q2_lib_restored){page=0;returnPage=0;backups=false;}
+        listing();
+        if(message!=0){error.setText(message);error.setTextColor(ACCENT);error.setVisibility(View.VISIBLE);}
+    }
+    private void askName(String initial){
             hint(s(R.string.q2_w_name),SUB);
             input=new EditText(a);input.setSingleLine(true);
             input.setBackground(round(0x261d807f));input.setPadding(dp(12),dp(9),dp(12),dp(9));
@@ -169,12 +252,23 @@ final class WorldPanel {
             input.setImeOptions(EditorInfo.IME_ACTION_DONE|EditorInfo.IME_FLAG_NO_EXTRACT_UI);
             input.setOnEditorActionListener((v,id,k)->{if(id==EditorInfo.IME_ACTION_DONE){hideKeys();return true;}return false;});
             body.addView(input,MATCH_PARENT,WRAP_CONTENT);
+            if(initial!=null){input.setText(initial);input.setSelection(input.length());}
+    }
+    private void confirm(WorldStore.Entry e){
+        reset(e==null?R.string.q2_w_new:saving?R.string.q2_w_replace:R.string.q2_w_load,true);
+        if(e==null){
+            askName(null);
             hint(a.getString(R.string.q2_w_extension,store.ext),SUB);
         }else{
             TextView name=hint(e.title(),INK);name.setTextSize(20);name.setTypeface(Typeface.DEFAULT_BOLD);
             name.setTextIsSelectable(true);
             hint(info(e),SUB);
-            if(e.historical)hint(s(R.string.q2_w_history),ACCENT);
+            if(e.historical){
+                hint(s(R.string.q2_lib_title),ACCENT);
+                LinearLayout more=row();
+                control(more,s(R.string.q2_lib_restore),ACCENT,0xff164542,()->inspect(e,Action.RESTORE));
+                body.addView(more,MATCH_PARENT,WRAP_CONTENT);
+            }
             hint(s(saving?R.string.q2_w_overwrite:R.string.q2_w_replace_live),saving?DANGER:ACCENT);
             if(!saving&&store.indev)hint(s(R.string.q2_w_compatible),SUB);
         }
@@ -194,7 +288,7 @@ final class WorldPanel {
     }
     void error(int res){
         if(closed)return;
-        busy=false;window.setCancelable(true);error.setText(res);error.setVisibility(View.VISIBLE);
+        unlock();error.setTextColor(DANGER);error.setText(res);error.setVisibility(View.VISIBLE);
     }
     private void back(){
         if(busy||closed)return;

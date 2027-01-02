@@ -51,6 +51,8 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
 
     /** 顶部「创建服务器」卡片。 */
     private LinearLayout cardNew;
+    private ServerCreateDialog creating;
+    private int scanRevision;
 
     /** 已建服务端列表。 */
     private RecyclerView serverList;
@@ -230,6 +232,8 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
     @Override
     public void onStop() {
         super.onStop();
+        scanRevision++;
+        if (creating != null && creating.isShowing()) creating.cancel();
         if (this.serverUI != null) {
             CustomAnimationUtils.hideViewToLeft(this.serverUI, this.activity, this.context, true);
         }
@@ -242,6 +246,7 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
      * 所以 UI 操作统一 post 回主线程 —— 与 QCL 里 {@code activity.runOnUiThread} 的用法一致。
      */
     public void refresh() {
+        final int revision = ++scanRevision;
         final MainActivity act = this.activity;
         if (act == null) {
             return;
@@ -253,7 +258,8 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
                 act.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        applyServers(list);
+                        if (revision == scanRevision && !act.isFinishing() && !act.isDestroyed())
+                            applyServers(list);
                     }
                 });
             }
@@ -310,93 +316,45 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
         }
         final int count = this.servers.size();
         syncEmptyHint(count);
-        if (count == 0) {
-            this.selected = null;
-        } else if (this.selected == null) {
-            // 默认选第一个，玩家进页面就能直接点「启动」
-            this.selected = this.servers.get(0);
+        File previous = selected == null ? null : selected.getDir();
+        selected = count > 0 ? servers.get(0) : null;
+        for (ServerConfig entry : servers) {
+            if (entry.getDir().equals(previous)) { selected = entry; break; }
         }
-        setActionBarVisible(this.selected != null);
+        setActionBarVisible(selected != null);
+        if (adapter != null) adapter.submit(servers);
         updateButtons();
-        // ★ 1.6.6：真正渲染列表。
-        if (this.adapter != null) {
-            this.adapter.submit(this.servers);
-            // ★★★ 1.6.6：运行状态改由**端口探测**判定。
-            //
-            //   原来查 this.runtime（进程内 JVM 时代的对象），但服务端已经改成
-            //   独立子进程 exec（ServerProcessLauncher），this.runtime 永远是 null
-            //   → isRunning 恒为 false + cfg.wasRunning 为 true
-            //   → 服务端明明在跑，卡片却红字「已崩溃」。
-            //
-            //   子进程模式下唯一可靠的存活证据是「端口在监听」：
-            //   服务端起来后才 bind，退出就释放。
-            final ServerConfig runningCfg = findRunningByPort();
-            this.adapter.setRunning(runningCfg);
-        }
     }
 
-
-    /**
-     * ★ 1.6.6：探一下端口是否在监听 —— 独立子进程模式下判断服务端是否存活的**唯一可靠证据**。
-     *
-     * <p>为什么不用 pid / Process 对象：服务端跑在 {@code :server} 进程的子 shell 里，
-     * 主进程拿不到它的 Process 句柄；而 {@code cfg.wasRunning} 只是「上次退出时是否异常」的
-     * 历史标记，服务端正在跑的时候它本来就是 true，拿它当「在运行」会误报崩溃。
-     *
-     * <p>连接成功即视为在跑（服务端 accept 后立刻断开也无妨，我们只关心「有人 listen」）。
-     * 用 200ms 超时，避免列表刷新时卡 UI —— 本机 loopback 正常在 1ms 内返回。
-     */
-    static boolean isPortListening(int port) {
-        if (port <= 0 || port > 65535) {
-            return false;
-        }
-        java.net.Socket s = null;
-        try {
-            s = new java.net.Socket();
-            s.connect(new java.net.InetSocketAddress("127.0.0.1", port), 200);
-            return true;
-        } catch (Throwable ignored) {
-            return false;
-        } finally {
-            if (s != null) {
-                try {
-                    s.close();
-                } catch (Throwable ignored) {
-                }
-            }
-        }
-    }
-
-    /**
-     * 在已加载的服务端里找「端口正在监听」的那个。
-     *
-     * <p>多个服务端可能配了不同端口，逐个探；探到第一个就用它标绿。
-     */
-    private ServerConfig findRunningByPort() {
-        if (this.servers == null || this.servers.isEmpty()) {
-            return null;
-        }
-        for (ServerConfig c : this.servers) {
-            if (c != null && isPortListening(c.port)) {
-                return c;
-            }
+    // Several profiles may share the same configured port. Only the owner of the live
+    // server heartbeat can be stopped from its row. No TCP on the main thread.
+    private ServerConfig runningServer() {
+        for (ServerConfig config : servers) {
+            if (ServerListAdapter.isServerAlive(config)) return config;
         }
         return null;
     }
 
-    /** 按当前选中项与运行状态刷新三个按钮的可用性。 */
     private void updateButtons() {
         final boolean hasSel = this.selected != null;
         // ★ 同上：改为端口探测
-        final boolean running = hasSel && isPortListening(this.selected.port);
+        final ServerConfig liveServer = runningServer();
+        final boolean running = hasSel && ServerListAdapter.isServerAlive(selected);
+        if (adapter != null) adapter.select(selected);
         if (this.btnStart != null) {
-            this.btnStart.setEnabled(hasSel && !running);
+            this.btnStart.setEnabled(hasSel && liveServer == null && !deleting);
+            this.btnStart.setAlpha(btnStart.isEnabled() ? 1f : .46f);
         }
         if (this.btnStop != null) {
             this.btnStop.setEnabled(running);
+            this.btnStop.setAlpha(running ? 1f : .45f);
         }
         if (this.btnConsole != null) {
             this.btnConsole.setEnabled(hasSel);
+            if (btnDelete != null) {
+                btnDelete.setEnabled(hasSel && !running && !deleting);
+                btnDelete.setAlpha(btnDelete.isEnabled() ? 1f : .45f);
+            }
         }
     }
 
@@ -410,7 +368,10 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
      *
      * <p>★ 如果这是 Forge/NeoForge 且还没跑过安装器，先跳去装。
      */
+    private boolean deleting;
+
     private void startSelected() {
+        if (deleting) return;
         final ServerConfig cfg = this.selected;
         if (cfg == null) {
             return;
@@ -426,6 +387,20 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
         //     ① 本地 500ms 内的重复点击直接忽略
         //     ② 已经在启动中（this.starting）直接忽略
         //     ③ 该服务器已被标记为运行中（cfg.wasRunning 且未被判崩溃）时提示
+        if (runningServer() != null) {
+            showToastLater(getString(R.string.q2h_already));
+            return;
+        }
+        File jar = new File(cfg.getDir(), cfg.coreFile);
+        if ((!jar.isFile() || jar.length() == 0) &&
+                !com.qcl.launcher.launcher.server.ServerInstallerRunner.isInstalled(cfg.getDir())) {
+            showToastLater(getString(R.string.q2h_missing));
+            return;
+        }
+        if (!com.qcl.launcher.launcher.server.ServerInstallTask.hasAccepted(cfg.getDir())) {
+            firstStart(cfg);
+            return;
+        }
         final long now = System.currentTimeMillis();
         if (now - this.lastStartAttemptMs < 500L) {
             return;
@@ -444,9 +419,7 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
         if (javaHome == null) {
             this.starting = false;
             // 说清楚到底缺什么，而不是一句「需要安装 Java」
-            showToastLater(getString(R.string.server_ui_need_java)
-                    + "\n这个服务端（" + cfg.mcVersion + "）需要 Java "
-                    + needMajor + "，请到「设置 → 运行环境」安装 JRE" + needMajor);
+            showToastLater(getString(R.string.q2h_need_jre, cfg.mcVersion, needMajor));
             return;
         }
 
@@ -455,9 +428,7 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
         final int haveMajor = jreMajorVersion(javaHome);
         if (haveMajor > 0 && haveMajor < needMajor) {
             this.starting = false;
-            showToastLater("这个服务端（" + cfg.mcVersion + "）需要 Java " + needMajor
-                    + "，当前选中的是 Java " + haveMajor
-                    + "\n请到「设置 → 运行环境」安装 JRE" + needMajor + " 后再启动。");
+            showToastLater(getString(R.string.q2h_wrong_jre, cfg.mcVersion, needMajor, haveMajor));
             return;
         }
 
@@ -505,14 +476,13 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
                 //   forge-{mc}-{fv}-installer.jar / neoforge-{v}-installer.jar
                 final String installer = findInstallerJar(cfg.getDir());
                 if (installer == null) {
-                    showToastLater(getString(R.string.server_ui_download_failed,
-                            "installer jar 不在目录里，请重新创建"));
+                    showToastLater(getString(R.string.q2h_missing));
                     return;
                 }
                 intent = com.qcl.launcher.launcher.server.ServerHostActivity.installIntent(
                         this.context, cfg.getDir().getAbsolutePath(), javaHome,
                         installer, cfg.coreId, cfg.mcVersion, "");
-                showToastLater("正在运行安装器，请稍候…");
+                showToastLater(getString(R.string.q2h_installing));
             } else {
                 intent = com.qcl.launcher.launcher.server.ServerHostActivity.runIntent(
                         this.context, cfg.getDir().getAbsolutePath(), javaHome,
@@ -542,7 +512,7 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
             } catch (Throwable ignored) {
             }
         } catch (Throwable t) {
-            showToastLater(getString(R.string.server_ui_download_failed, String.valueOf(t)));
+            showToastLater(getString(R.string.q2h_error, String.valueOf(t)));
         } finally {
             // ★ 释放防重入标记（延迟一点，覆盖 Activity 启动那一瞬间）
             new Thread(new Runnable() {
@@ -619,10 +589,10 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
         cfg.markUserStopRequested();
         final boolean sent = com.qcl.launcher.launcher.server.ServerStopSignal.request(cfg.getDir());
         if (!sent) {
-            showToastLater("发不出停止请求（目录不可写）。请到控制台发送 stop。");
+            showToastLater(getString(R.string.q2h_stop_fail));
             return;
         }
-        showToastLater("正在停止服务端（存档中，请稍候）…");
+        showToastLater(getString(R.string.q2h_stopping));
 
         // 轮询结果，最多等 60 秒。★ 不在超时后强杀 —— 让玩家自己决定。
         final java.io.File dir = cfg.getDir();
@@ -643,12 +613,12 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
                             markStopped(dir);
                             return;
                         }
-                        showToastLater("停止失败：" + r);
+                        showToastLater(getString(R.string.q2h_stop_fail));
                         return;
                     }
                 }
                 // 超时：如实告知，不强杀
-                showToastLater("服务端还在存档，尚未完全退出。可以再等一会儿，或到控制台发送 stop。");
+                showToastLater(getString(R.string.q2h_saving));
             }
         }, "qcl-server-stop-wait").start();
     }
@@ -989,244 +959,38 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
      * 以后要支持代理端，单独加一个入口更清楚。
      */
     private void showCreateDialog() {
-        final List<ServerCreateDialog.CoreOption> opts =
-                new java.util.ArrayList<ServerCreateDialog.CoreOption>();
-        for (com.qcl.launcher.launcher.server.ServerCore core
-                : com.qcl.launcher.launcher.server.ServerCore.gameServers()) {
-            opts.add(new ServerCreateDialog.CoreOption(core.getId(), core.getDisplayName()));
-        }
-        if (opts.isEmpty()) {
-            return;
-        }
-        final ServerCreateDialog dlg = new ServerCreateDialog(
-                this.activity, opts, new ServerCreateDialog.Callback() {
-                    @Override
-                    public void onServerCreate(String displayName, String coreId,
-                                               String mcVersion, boolean onlineMode,
-                                               int memoryMb) {
-                        startCreate(displayName, coreId, mcVersion, onlineMode, memoryMb);
-                    }
-                });
-        dlg.show();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (creating != null && creating.isShowing()) return;
+        creating = new ServerCreateDialog(activity, serversRoot(), created -> {
+            selected = created;
+            refresh();
+            showToastLater(activity.getString(R.string.q2h_done, created.displayName));
+            if (serverList != null) serverList.scrollToPosition(0);
+        });
+        creating.setOnDismissListener(d -> { if (d == creating) creating = null; });
+        creating.show();
     }
 
-    /**
-     * 真正开始创建：建目录 → 落盘配置 → 交给下载任务。
-     *
-     * <p>★ 先落盘再下载：下载可能失败或被打断，但目录与配置已经存在，
-     * 玩家回列表能看到「未完成」的条目，重进还能续上，不会白点一次。
-     *
-     * <p>目录名用「核心 id + 时间戳」而不是显示名 ——
-     * 显示名可能带空格/斜杠/emoji，直接当目录名在部分设备上会失败。
-     */
-    private void startCreate(final String displayName, final String coreId,
-                             final String mcVersion, final boolean onlineMode,
-                             final int memoryMb) {
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                final File root = serversRoot();
-                if (!root.isDirectory() && !root.mkdirs()) {
-                    showToastLater(getString(R.string.server_ui_download_failed, "mkdirs"));
-                    return;
-                }
-                final File dir = new File(root, coreId + "-" + System.currentTimeMillis());
-                if (!dir.mkdirs()) {
-                    showToastLater(getString(R.string.server_ui_download_failed, "mkdirs"));
-                    return;
-                }
-                final ServerConfig cfg = ServerConfig.create(displayName, coreId, mcVersion, dir);
-                // ★ 1.6.6：正版验证开关（玩家在创建对话框里选）
-                cfg.onlineMode = onlineMode;
-                // ★ 1.6.7：玩家在创建对话框里选的内存（512~8192 MB）
-                if (memoryMb > 0) {
-                    cfg.maxMemoryMb = memoryMb;
-                }
-                final com.qcl.launcher.launcher.server.ServerCore core =
-                        com.qcl.launcher.launcher.server.ServerCore.fromId(coreId);
-                if (core != null) {
-                    cfg.port = core.getDefaultPort();
-                }
-                cfg.save();
-
-                // ★★★ 1.6.6：先**下载核心**，再准备文件。
-                //
-                //   ⚠️ 之前这里直接调 ServerInstallTask.run()，而那个类只检查
-                //   「核心 jar 必须在位，请先下载核心」—— 它不负责下载。
-                //   结果是：建完目录就永远卡在「核心 jar 不存在」，第一次启动必炸。
-                //
-                //   正确顺序：解析产物 → 下载 → 写 eula/properties → 回填启动参数。
-                final com.qcl.launcher.launcher.server.ServerCore coreEnum =
-                        com.qcl.launcher.launcher.server.ServerCore.fromId(coreId);
-                if (coreEnum == null) {
-                    showToastLater(getString(R.string.server_ui_download_failed,
-                            "unknown core: " + coreId));
-                    return;
-                }
-
-                showToastLater(getString(R.string.server_ui_downloading, coreId));
-
-                com.qcl.launcher.launcher.server.ServerCoreDownload.Artifact artifact = null;
-                try {
-                    artifact = com.qcl.launcher.launcher.server.ServerCoreDownload
-                            .resolveLatest(coreEnum, mcVersion, null);
-                } catch (Throwable t) {
-                    // ★★★ 1.6.6：**把真实原因打全**。
-                    //   群友截图只显示「下载失败（01）」—— 因为 String.valueOf(t)
-                    //   对某些异常只输出很短的一段，玩家看不出到底哪一步错了。
-                    //   现在：完整异常（含 message + 根 cause）+ 堆栈写进 logcat。
-                    final String detail = describeError("解析版本", t);
-                    android.util.Log.e("QCL-ServerDownload", detail, t);
-                    showToastLater(getString(R.string.server_ui_download_failed, detail));
-                    refreshLater();
-                    return;
-                }
-                if (artifact == null) {
-                    showToastLater(getString(R.string.server_ui_download_failed,
-                            "解析不到可下载产物"));
-                    refreshLater();
-                    return;
-                }
-
-                // 下载核心 jar —— ★ 走 QCL 统一的 DownloadDialog（和游戏版本/模组下载同一套）
-                //
-                //   为什么不像之前那样自己接 ProgressListener + Toast：
-                //   那样只有一行字浮在屏幕上，**跟 QCL 的下载记录完全不是一回事**
-                //   （用户明确问过「和下载游戏版本、下载模组一模一样的下载记录显示吗」）。
-                //
-                //   现在用 `DownloadDialog`：RecyclerView 任务列表、每项一条进度条、
-                //   实时网速、可取消 —— 与游戏下载页完全一致。
-                //
-                //   ★ DownloadDialog 是**异步**的（内部 AsyncTask），所以这里不能
-                //     同步等它下完；把「下载完成后接着装目录」挂到 setOnComplete。
-                final File coreFile;
-                try {
-                    final java.util.ArrayList<com.qcl.launcher.launcher.list.install.DownloadTaskListBean> tasks =
-                            new java.util.ArrayList<com.qcl.launcher.launcher.list.install.DownloadTaskListBean>();
-                    final String targetPath = new File(dir, artifact.getFileName()).getAbsolutePath();
-                    // 多源：第一个当主 URL，第二个当 fallback（DownloadTask 自带重试换源）
-                    final java.util.List<com.qcl.launcher.launcher.server.DownloadSource> srcs =
-                            artifact.getSources();
-                    if (srcs == null || srcs.isEmpty()) {
-                        showToastLater(getString(R.string.server_ui_download_failed, "没有可用下载源"));
-                        refreshLater();
-                        return;
-                    }
-                    final com.qcl.launcher.launcher.list.install.DownloadTaskListBean bean =
-                            new com.qcl.launcher.launcher.list.install.DownloadTaskListBean(
-                                    artifact.getFileName(),
-                                    srcs.get(0).getUrl(),
-                                    targetPath,
-                                    artifact.getSha1());
-                    if (srcs.size() > 1) {
-                        bean.withFallback(srcs.get(1).getUrl());
-                    }
-                    tasks.add(bean);
-
-                    final java.util.concurrent.CountDownLatch latch =
-                            new java.util.concurrent.CountDownLatch(1);
-                    final java.util.concurrent.atomic.AtomicBoolean okFlag =
-                            new java.util.concurrent.atomic.AtomicBoolean(false);
-
-                    activity.runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            final com.qcl.launcher.launcher.dialogs.DownloadDialog dlg =
-                                    new com.qcl.launcher.launcher.dialogs.DownloadDialog(
-                                            activity, activity, tasks, false);
-                            dlg.setOnComplete(new Runnable() {
-                                @Override
-                                public void run() {
-                                    okFlag.set(true);
-                                    latch.countDown();
-                                }
-                            });
-                            try {
-                                dlg.show();
-                            } catch (Throwable t) {
-                                android.util.Log.e("QCL-ServerDownload", "DownloadDialog 打不开", t);
-                                latch.countDown();
-                            }
-                        }
-                    });
-
-                    // 等下载结束（最多 10 分钟）
+    private void firstStart(ServerConfig server) {
+        new android.app.AlertDialog.Builder(activity, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle(R.string.q2h_first).setMessage(R.string.q2h_consent)
+                .setNeutralButton(R.string.q2h_agreement, (dialog, which) -> {
                     try {
-                        latch.await(10, java.util.concurrent.TimeUnit.MINUTES);
-                    } catch (InterruptedException ignored) {
+                        activity.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("https://www.minecraft.net/eula")));
+                    } catch (android.content.ActivityNotFoundException e) {
+                        showToastLater("https://www.minecraft.net/eula");
                     }
-                    coreFile = new File(targetPath);
-                    if (!okFlag.get() || !coreFile.isFile() || coreFile.length() <= 0) {
-                        showToastLater(getString(R.string.server_ui_download_failed,
-                                "下载未完成或被取消"));
-                        refreshLater();
-                        return;
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.q2h_accept, (dialog, which) -> {
+                    if (selected == null || !server.getDir().equals(selected.getDir())) return;
+                    if (com.qcl.launcher.launcher.server.ServerInstallTask.confirmStart(server.getDir())) {
+                        startSelected();
+                    } else {
+                        showToastLater(getString(R.string.q2h_eula_error));
                     }
-                } catch (Throwable t) {
-                    final String detail = describeError("下载核心", t);
-                    android.util.Log.e("QCL-ServerDownload", detail, t);
-                    showToastLater(getString(R.string.server_ui_download_failed, detail));
-                    refreshLater();
-                    return;
-                }
-                if (coreFile == null || !coreFile.isFile() || coreFile.length() <= 0) {
-                    showToastLater(getString(R.string.server_ui_download_failed, "下载结果为空"));
-                    refreshLater();
-                    return;
-                }
-
-                // 把真实文件名写回配置（可能不是 server.jar）
-                cfg.coreFile = coreFile.getName();
-                cfg.save();
-
-                // ★ 现在才轮到「准备文件 + 建目录」
-                final com.qcl.launcher.launcher.server.ServerInstallTask task =
-                        new com.qcl.launcher.launcher.server.ServerInstallTask(
-                                dir.getAbsolutePath(), cfg.coreFile);
-                try {
-                    task.setCoreId(coreId);
-                    task.setPort(cfg.port);
-                    task.setMaxHeapMb(cfg.maxMemoryMb);
-                    task.setAcceptEula(true);
-                    // ★ 1.6.6：把 MC 版本传下去 —— 决定要不要开 RCON
-                    //   （1.9 以前的服务端没有 RCON）。
-                    task.setMcVersion(mcVersion);
-                } catch (Throwable ignored) {
-                }
-                try {
-                    // run() 内部会：建目录结构 → 写 eula.txt → 写 server.properties
-                    //   → 解析并下载核心 → 回填启动参数到配置。
-                    task.run(new com.qcl.launcher.launcher.server.ServerInstallTask.Listener() {
-                        @Override
-                        public void onStage(String stage) {
-                            // 阶段名是中文，可直接显示。这里只打日志，
-                            // 详细进度条留到接上 ServerListAdapter 时再做。
-                            android.util.Log.i("QCLServer", "install stage: " + stage);
-                        }
-
-                        @Override
-                        public void onDone(boolean ok, String message) {
-                            if (!ok) {
-                                showToastLater(getString(R.string.server_ui_download_failed,
-                                        message == null ? "install" : message));
-                            }
-                            final MainActivity a = ServerUI.this.activity;
-                            if (a != null) {
-                                a.runOnUiThread(new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        refresh();
-                                    }
-                                });
-                            }
-                        }
-                    });
-                } catch (Throwable t) {
-                    showToastLater(getString(R.string.server_ui_download_failed,
-                            String.valueOf(t)));
-                }
-            }
-        }, "qcl-server-create").start();
+                }).show();
     }
 
     private String getString(int resId, Object... args) {
@@ -1249,67 +1013,6 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
                         android.widget.Toast.LENGTH_SHORT).show();
             }
         });
-    }
-
-    /** 回主线程刷新列表。 */
-    private void refreshLater() {
-        final MainActivity act = this.activity;
-        if (act == null) {
-            return;
-        }
-        act.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                refresh();
-            }
-        });
-    }
-
-    /** 字节数转人读文本（下载进度用）。 */
-    private static String bytesToText(long b) {
-        if (b < 1024L) {
-            return b + " B";
-        }
-        if (b < 1024L * 1024L) {
-            return String.format(java.util.Locale.ROOT, "%.1f KB", b / 1024.0);
-        }
-        return String.format(java.util.Locale.ROOT, "%.1f MB", b / 1048576.0);
-    }
-
-    /**
-     * ★ 1.6.6：把异常整理成**给人看的完整说明**。
-     *
-     * <p>为什么需要它：群友截图里只显示「下载失败（01）」—— 因为
-     * {@code String.valueOf(t)} 对某些异常只吐出很短一段（甚至只有类名缩写），
-     * 玩家和我们都看不出是哪一步错的。
-     *
-     * <p>现在输出：{@code 阶段: 异常类型: message ← 根cause类型: 根message}。
-     *
-     * @param stage 出错阶段（如「下载核心」）
-     * @param t     异常
-     */
-    private static String describeError(String stage, Throwable t) {
-        if (t == null) {
-            return stage + ": 未知错误";
-        }
-        final StringBuilder sb = new StringBuilder(stage).append(": ");
-        sb.append(t.getClass().getSimpleName());
-        final String msg = t.getMessage();
-        if (msg != null && !msg.isEmpty()) {
-            sb.append(" - ").append(msg);
-        }
-        // 一路找根因（多源下载会把「每个源各为什么失败」包在里面）
-        Throwable cause = t.getCause();
-        int depth = 0;
-        while (cause != null && cause != t && depth++ < 5) {
-            sb.append("  ← ").append(cause.getClass().getSimpleName());
-            final String cm = cause.getMessage();
-            if (cm != null && !cm.isEmpty()) {
-                sb.append(": ").append(cm);
-            }
-            cause = cause.getCause();
-        }
-        return sb.toString();
     }
 
     @Override
@@ -1412,12 +1115,12 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
     private void confirmDeleteSelected() {
         final ServerConfig cfg = this.selected;
         if (cfg == null || cfg.getDir() == null) {
-            showToastLater("请先在列表里选择一个服务器");
+            showToastLater(getString(R.string.q2h_pick));
             return;
         }
-        // 运行中不许删
-        if (this.runtime != null && this.runtime.isRunning()) {
-            showToastLater("服务端正在运行，请先点「停止」再删除。");
+        // A server in the separate host process is tracked by the per-folder heartbeat.
+        if (starting || deleting || ServerListAdapter.isServerAlive(cfg) || (runtime != null && runtime.isRunning())) {
+            showToastLater(getString(R.string.q2h_already));
             return;
         }
 
@@ -1426,10 +1129,10 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
                 ? cfg.coreId : cfg.displayName;
 
         final android.app.AlertDialog.Builder b =
-                new android.app.AlertDialog.Builder(this.activity);
+                new android.app.AlertDialog.Builder(this.activity, android.R.style.Theme_Material_Dialog_Alert);
         b.setTitle(getString(R.string.server_ui_delete));
         b.setMessage(shownName + "\n\n" + getString(R.string.server_ui_delete_confirm)
-                + "\n\n目录：" + dir.getAbsolutePath());
+                + "\n\n" + getString(R.string.q2h_folder, dir.getAbsolutePath()));
         b.setNegativeButton(android.R.string.cancel, null);
         b.setPositiveButton(getString(R.string.server_ui_delete),
                 new android.content.DialogInterface.OnClickListener() {
@@ -1443,32 +1146,37 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
 
     /** 真正执行删除（后台线程，删完回主线程刷新）。 */
     private void doDelete(final ServerConfig cfg, final java.io.File dir) {
+        if (deleting || starting || selected == null || !dir.equals(selected.getDir())) return;
+        deleting = true;
+        updateButtons();
+        final File root = serversRoot();
         new Thread(new Runnable() {
             @Override
             public void run() {
-                boolean ok;
-                String err = null;
+                boolean ok = false;
                 try {
-                    ok = deleteRecursively(dir);
-                } catch (Throwable t) {
-                    ok = false;
-                    err = String.valueOf(t);
-                }
+                    ok = root.equals(dir.getParentFile()) && dir.getCanonicalFile().getParentFile().equals(root.getCanonicalFile())
+                            && new File(dir, ServerConfig.FILE_NAME).isFile() && !ServerListAdapter.isServerAlive(cfg)
+                            && deleteRecursively(dir);
+                } catch (java.io.IOException | SecurityException ignored) {}
                 final boolean success = ok;
-                final String failure = err;
                 activity.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
+                        deleting = false;
+                        if (activity.isFinishing() || activity.isDestroyed()) return;
+                        if (success && selected != null && !dir.equals(selected.getDir())) {
+                            refresh();
+                            return;
+                        }
                         if (success) {
-                            // 清选中态 + 从列表移除 + 刷新
                             selected = null;
                             setActionBarVisible(false);
                             refresh();
-                            showToastLater("已删除服务器「" + (cfg.displayName == null
-                                    || cfg.displayName.isEmpty() ? cfg.coreId : cfg.displayName) + "」");
+                            showToastLater(getString(R.string.q2h_deleted,
+                                    cfg.displayName == null || cfg.displayName.isEmpty() ? cfg.coreId : cfg.displayName));
                         } else {
-                            showToastLater("删除失败：" + (failure == null
-                                    ? "部分文件删不掉（可能被占用）" : failure));
+                            showToastLater(getString(R.string.q2h_delete_fail));
                             refresh();
                         }
                     }
@@ -1485,26 +1193,22 @@ public class ServerUI extends BaseUI implements View.OnClickListener {
      *
      * @return 目标是否已不存在
      */
+    // Never walk a link in an imported server folder or mod-owned subdirectory.
     static boolean deleteRecursively(java.io.File f) {
-        if (f == null) {
-            return true;
-        }
-        if (!f.exists()) {
-            return true;
+        if (f == null) return false;
+        try {
+            if (android.system.OsConstants.S_ISLNK(android.system.Os.lstat(f.getAbsolutePath()).st_mode))
+                return f.delete();
+        } catch (android.system.ErrnoException error) {
+            return error.errno == android.system.OsConstants.ENOENT;
         }
         if (f.isDirectory()) {
-            final java.io.File[] kids = f.listFiles();
-            if (kids != null) {
-                for (java.io.File k : kids) {
-                    if (k != null) {
-                        deleteRecursively(k);
-                    }
-                }
+            File[] kids = f.listFiles();
+            if (kids == null) return false;
+            for (File child : kids) {
+                if (!deleteRecursively(child)) return false;
             }
         }
-        // 删除失败（被占用）也不抛，交给外层看最终 exists()
-        //noinspection ResultOfMethodCallIgnored
-        f.delete();
-        return !f.exists();
+        return f.delete();
     }
 }

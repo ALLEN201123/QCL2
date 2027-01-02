@@ -684,7 +684,7 @@ public class ServerHostActivity extends Activity {
      */
     private boolean stopViaRcon(File dir) {
         try {
-            final ServerProperties props = new ServerProperties(dir);
+            final ServerProperties props = ServerProperties.forDirectory(dir);
             props.load();
             if (!props.getBoolean(ServerProperties.KEY_ENABLE_RCON, false)) {
                 appendLog("server.properties 里 enable-rcon 不是 true，跳过 RCON");

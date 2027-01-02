@@ -176,7 +176,9 @@ public final class ServerCoreDownload {
     /** 解析「该 MC 版本下的最新构建」。 */
     public static Artifact resolveLatest(ServerCore core, String mcVersion, AtomicBoolean cancelled)
             throws IOException {
-        String latest = ServerCoreVersions.latestCoreVersion(core, mcVersion);
+        List<String> versions = ServerCoreVersions.fetchCoreVersions(core, mcVersion, false, cancelled);
+        if (versions.isEmpty()) throw new IOException(core.getDisplayName() + " · " + mcVersion + " 暂无稳定构建");
+        String latest = versions.get(0);
         return resolve(core, mcVersion, latest, cancelled);
     }
 
@@ -232,12 +234,24 @@ public final class ServerCoreDownload {
         if (!dir.exists() && !dir.mkdirs() && !dir.exists()) {
             throw new IOException("无法创建目录：" + dir);
         }
-        File target = new File(dir, artifact.getFileName());
+        String name = artifact.getFileName();
+        if (name == null || !name.matches("[A-Za-z0-9][A-Za-z0-9_+.~-]{0,179}[.]jar"))
+            throw new IOException("Invalid server filename");
+        File target = new File(dir, name);
+        if (!target.getCanonicalFile().getParentFile().equals(dir.getCanonicalFile()))
+            throw new IOException("Invalid folder");
         MultiSourceDownload.ContentValidator validator = MultiSourceDownload.all(
-                MultiSourceDownload.zipMagic(),
-                MultiSourceDownload.minSize(1024L),
+                MultiSourceDownload.zipMagic(), MultiSourceDownload.minSize(1024L),
                 artifact.getSha256().isEmpty() ? null : MultiSourceDownload.sha256(artifact.getSha256()),
-                artifact.getSha1().isEmpty() ? null : MultiSourceDownload.sha1(artifact.getSha1()));
+                artifact.getSha1().isEmpty() ? null : MultiSourceDownload.sha1(artifact.getSha1()),
+                file -> {
+                    if (artifact.getSize() > 0 && file.length() != artifact.getSize())
+                        throw new IOException("Incomplete server JAR");
+                    try (java.util.zip.ZipFile archive = new java.util.zip.ZipFile(file)) {
+                        if (archive.getEntry("META-INF/MANIFEST.MF") == null)
+                            throw new IOException("Not a server JAR");
+                    }
+                });
         return MultiSourceDownload.download(artifact.getSources(), target, validator, listener, cancelled);
     }
 
@@ -254,13 +268,21 @@ public final class ServerCoreDownload {
      * BMCLAPI 两段都镜像（{@code /mc/game/version_manifest_v2.json} 与 {@code /v1/objects/<sha1>/server.jar}），
      * 国内优先镜像、官方兜底。
      */
+    private static String mojangPath(String url, String official) throws IOException {
+        for (String base : new String[]{official, BMCLAPI}) {
+            if (url.startsWith(base + "/") && !url.contains("..") && !url.contains("?") && !url.contains("#"))
+                return url.substring(base.length());
+        }
+        throw new IOException("Unknown Mojang server source");
+    }
+
     private static Artifact resolveVanilla(String mcVersion, AtomicBoolean cancelled) throws IOException {
         if (mcVersion.isEmpty()) {
             throw new IllegalArgumentException("原版需要指定 MC 版本");
         }
         List<DownloadSource> manifestSources = asList(
-                DownloadSource.of("BMCLAPI 镜像", BMCLAPI + "/mc/game/version_manifest_v2.json"),
-                DownloadSource.of("Mojang 官方", MOJANG_MANIFEST));
+                DownloadSource.of("Mojang 官方", MOJANG_MANIFEST),
+                DownloadSource.of("BMCLAPI 镜像", BMCLAPI + "/mc/game/version_manifest_v2.json"));
         String manifest = MultiSourceDownload.fetchText(manifestSources, cancelled);
         String versionJsonUrl = null;
         JsonArray versions = JsonParser.parseString(manifest).getAsJsonObject().getAsJsonArray("versions");
@@ -275,9 +297,10 @@ public final class ServerCoreDownload {
             throw new IOException("Mojang 版本清单里没有 " + mcVersion);
         }
         // BMCLAPI 镜像 version json：把域名前缀换掉即可（实测 /v1/packages/<sha1>/<ver>.json 200）
-        List<DownloadSource> jsonSources = new ArrayList<>();
-        jsonSources.add(DownloadSource.of("BMCLAPI 镜像", versionJsonUrl.replace("https://piston-meta.mojang.com", BMCLAPI)));
-        jsonSources.add(DownloadSource.of("Mojang 官方", versionJsonUrl));
+        String versionJsonUrlPath = mojangPath(versionJsonUrl, "https://piston-meta.mojang.com");
+        List<DownloadSource> jsonSources = asList(
+                DownloadSource.of("Mojang 官方", "https://piston-meta.mojang.com" + versionJsonUrlPath),
+                DownloadSource.of("BMCLAPI 镜像", BMCLAPI + versionJsonUrlPath));
 
         String versionJson = MultiSourceDownload.fetchText(jsonSources, cancelled);
         JsonObject downloads = JsonParser.parseString(versionJson).getAsJsonObject().getAsJsonObject("downloads");
@@ -292,9 +315,11 @@ public final class ServerCoreDownload {
             throw new IOException(mcVersion + " 的服务端下载地址为空");
         }
 
-        List<DownloadSource> sources = new ArrayList<>();
-        sources.add(DownloadSource.of("BMCLAPI 镜像", url.replace("https://piston-data.mojang.com", BMCLAPI)));
-        sources.add(DownloadSource.of("Mojang 官方", url));
+        if (!sha1.matches("[a-fA-F0-9]{40}") || size <= 0) throw new IOException("Missing server checksum");
+        String urlPath = mojangPath(url, "https://piston-data.mojang.com");
+        List<DownloadSource> sources = asList(
+                DownloadSource.of("Mojang 官方", "https://piston-data.mojang.com" + urlPath),
+                DownloadSource.of("BMCLAPI 镜像", BMCLAPI + urlPath));
         return new Artifact(ServerCore.VANILLA, ArtifactKind.SERVER_JAR, mcVersion, "", "server.jar",
                 sources, "", sha1, "", size, "");
     }

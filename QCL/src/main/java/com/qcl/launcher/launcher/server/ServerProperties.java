@@ -139,6 +139,11 @@ public final class ServerProperties {
         this(new File(serverDir, "server.properties"));
     }
 
+    /** A File constructor takes the file, NOT the server root. Use this for directory callers. */
+    public static ServerProperties forDirectory(File directory) {
+        return new ServerProperties(new File(directory, "server.properties"));
+    }
+
     public File getFile() {
         return this.file;
     }

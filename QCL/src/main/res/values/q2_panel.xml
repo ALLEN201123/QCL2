@@ -3,6 +3,7 @@
     <item type="id" name="q2_glass_pool"/>
     <item type="id" name="q2_glass_scene"/>
     <item type="id" name="q2_glass_card"/>
+    <item name="q2_preference_ink" type="id"/>
     <item name="q2_panel_colors" type="id"/>
     <style name="QclPanelEdit" parent="Widget.AppCompat.EditText">
         <item name="android:textColor">@color/colorPureBlack</item>

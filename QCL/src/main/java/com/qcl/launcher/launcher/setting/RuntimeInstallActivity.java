@@ -48,6 +48,9 @@ public class RuntimeInstallActivity extends AppCompatActivity {
         super.onCreate(savedState);
         AppManifest.initializeManifest(this);
         setContentView(R.layout.activity_runtime_install);
+        findViewById(R.id.q2_rust_boot).setOnClickListener(v->{
+            if(alive() && !busy && !entered)com.qcl.launcher.launcher.starling.StarlingHub.open(this);
+        });
         primary=findViewById(R.id.qcl_runtime_install);
         local=findViewById(R.id.q2_app_storage);
         title=findViewById(R.id.q2_boot_title);

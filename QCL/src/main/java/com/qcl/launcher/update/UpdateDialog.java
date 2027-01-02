@@ -132,7 +132,7 @@ final class UpdateDialog {
         if(showing())panel.dismiss();
         try{
             Uri uri=FileProvider.getUriForFile(a,a.getPackageName()+".filepicker.provider",file);
-            Intent i=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
+            Intent i=new Intent(Intent.ACTION_INSTALL_PACKAGE).setDataAndType(uri,"application/vnd.android.package-archive")
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             a.startActivity(i);
         } catch(RuntimeException e){file.delete();fail();}

@@ -159,6 +159,9 @@ implements View.OnClickListener, com.afollestad.appthemeengine.customizers.ATETa
                 } catch (Throwable ignored) {
                 }
                 MainActivity.this.startDynamicBackgroundIfNeeded();
+                com.qcl.launcher.utils.ui.FontColorUtils.apply(MainActivity.this,
+                        com.qcl.launcher.utils.ui.FontColorUtils.parse(MainActivity.this.launcherSetting.fontColor));
+                getWindow().getDecorView().post(MainActivity.this::checkPalette);
                 com.qcl.launcher.utils.ui.LiquidGlass.apply(MainActivity.this,
                         MainActivity.this.launcherSetting.liquidGlass);
                 // ★ 1.5.0：这里原来是 MainActivity.this.applyUiTheme();（草方块主题引擎）。
@@ -187,30 +190,6 @@ implements View.OnClickListener, com.afollestad.appthemeengine.customizers.ATETa
                 com.qcl.launcher.utils.LangSelfTest.run();
             }
         } catch (Throwable ignored) {
-        }
-        // ★★★★★ 2026-10-16：记下「本次创建时生效的夜间模式位」。
-        //   onConfigurationChanged 只在**真的变化**时才 recreate()，
-        //   重建后这里会重新记录新值 ⇒ 不会无限重建。
-        try {
-            this.lastAppliedUiMode = getResources().getConfiguration().uiMode
-                    & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
-        } catch (Throwable ignored) {
-            this.lastAppliedUiMode = -1;
-        }
-        // ★★★★★ 2026-10-09（用户：「随时间变化的壁纸不准确，下午了还是晚上的壁纸」
-        //   +「主题色也全部改一下」）：把**配色主题**也按现实时间钉住。
-        //   必须在 setContentView 之前设，否则 values-night 会先按系统深色模式加载一遍。
-        //
-        //   ★★ 但**不能只信本地时钟**：实测 MuMu 上设备时钟整整慢 8 小时（epoch 差 28927s），
-        //   本地时钟会把晚上 8 点判成中午 12 点。所以：
-        //     ① 先异步取网络时间（后台线程，不阻塞启动、也不会 NetworkOnMainThread）
-        //     ② 拿到了就按它定色，没拿到才退回本地时钟
-        //   （取回后若判定与初值不同，DynamicBackground.applyAutoDayNight 会再校正一次。）
-        try {
-            com.qcl.launcher.launcher.uis.main.DynamicBackground.refreshHourAsync(null);
-            com.qcl.launcher.launcher.uis.main.DynamicBackground.applyRealTimeNightMode(this);
-        } catch (Throwable ignoreTheme) {
-            // 设不了就按系统来，不能因此崩
         }
         super.onCreate(bundle);
         // ★★★★★ 2026-10-11（用户实测「下载页里的模组一个中文也没有，只有一堆英文原名」）：
@@ -687,7 +666,15 @@ implements View.OnClickListener, com.afollestad.appthemeengine.customizers.ATETa
     }
 
     protected void attachBaseContext(Context base) {
-        super.attachBaseContext(LocaleUtils.setLanguage(base));
+        // Set both the delegate and resource night qualifier before any views or dialogs inflate.
+        // The language override intentionally does not carry the system night flag.
+        boolean day = DynamicBackground.isDaytimeNow();
+        Configuration palette = new Configuration();
+        palette.uiMode = day ? Configuration.UI_MODE_NIGHT_NO : Configuration.UI_MODE_NIGHT_YES;
+        getDelegate().setLocalNightMode(day
+                ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+                : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES);
+        super.attachBaseContext(LocaleUtils.setLanguage(base).createConfigurationContext(palette));
     }
 
     public void onConfigurationChanged(Configuration newConfig) {
@@ -715,7 +702,10 @@ implements View.OnClickListener, com.afollestad.appthemeengine.customizers.ATETa
             int newMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             if (PhoneLayout.changed(lastAppliedUiMode, newMode)) {
                 this.lastAppliedUiMode = newMode;
-                recreate();
+                if (!paletteRestart && !isFinishing() && !isDestroyed()) {
+                    paletteRestart = true;
+                    recreate();
+                }
                 return;
             }
         } catch (Throwable ignored) {
@@ -778,8 +768,24 @@ implements View.OnClickListener, com.afollestad.appthemeengine.customizers.ATETa
         }
     }
 
+    private boolean paletteRestart;
+    private void checkPalette() {
+        // Do not re-theme a live view tree or interrupt a dialog/unfinished editor.
+        if (paletteRestart || isFinishing() || isDestroyed() || !hasWindowFocus()
+                || !isLoaded || uiManager == null || uiManager.currentUI != uiManager.mainUI
+                || !getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return;
+        int desired = DynamicBackground.isDaytimeNow()
+                ? Configuration.UI_MODE_NIGHT_NO : Configuration.UI_MODE_NIGHT_YES;
+        if (PhoneLayout.changed(lastAppliedUiMode, desired)) {
+            paletteRestart = true;
+            recreate();
+        }
+    }
+
     protected void onPostResume() {
         super.onPostResume();
+        getWindow().getDecorView().post(this::checkPalette);
+        DynamicBackground.refreshHourAsync(this::checkPalette);
         if (Build.VERSION.SDK_INT >= 28 && this.launcherSetting != null) {
             this.getWindow().getAttributes().layoutInDisplayCutoutMode = this.launcherSetting.fullscreen ? 1 : 2;
         }

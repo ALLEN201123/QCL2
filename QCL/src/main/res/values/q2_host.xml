@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2h_here">Host on this device</string>
+    <string name="q2h_hint">Keep QCL open while hosting</string>
+    <string name="q2h_none">No servers yet. Create one to choose a core, version and memory limit.</string>
+    <string name="q2h_full">Show experimental versions</string>
+    <string name="q2h_ready">%1$d versions available</string>
+    <string name="q2h_required">Enter a server name</string>
+    <string name="q2h_failed">Could not load versions. Retry or choose another core.</string>
+    <string name="q2h_versions">Loading versions…</string>
+    <string name="q2h_prepare">Writing server files…</string>
+    <string name="q2h_resolve">Finding a server download…</string>
+    <string name="q2h_retry">Retry</string>
+    <string name="q2h_cancel">Cancel</string>
+    <string name="q2h_progress">%1$s · %2$s</string>
+    <string name="q2h_error">Could not create the server. %1$s</string>
+    <string name="q2h_done">Created %1$s</string>
+    <string name="q2h_mem">Memory · %1$d MB</string>
+    <string name="q2h_online">Verify player accounts</string>
+    <string name="q2h_offline">Players will not be authenticated. Only use this on a trusted network.</string>
+    <string name="q2h_name">My server</string>
+    <string name="q2h_explain">Details</string>
+    <string name="q2h_first">Before first launch</string>
+    <string name="q2h_consent">To start this server, review the Minecraft EULA. Choose Agree and start only if you accept it.</string>
+    <string name="q2h_agreement">Read EULA</string>
+    <string name="q2h_accept">Agree and start</string>
+    <string name="q2h_eula_error">Could not save the decision. The server was not started.</string>
+    <string name="q2h_missing">The core is missing. Create a new server; existing worlds will not be deleted.</string>
+    <string name="q2h_copy">Copy error</string>
+    <string name="q2h_already">A server is already running. Stop it first.</string>
+    <string name="q2h_vanilla">Vanilla</string>
+    <string name="q2h_need_jre">Minecraft %1$s requires Java %2$d. Install it in Settings → Runtimes.</string>
+    <string name="q2h_wrong_jre">Minecraft %1$s requires Java %2$d, not Java %3$d. Check Settings → Runtimes.</string>
+    <string name="q2h_installing">Running the server installer…</string>
+    <string name="q2h_stop_fail">Could not request shutdown. Type stop in the server console.</string>
+    <string name="q2h_stopping">Saving the world before stopping…</string>
+    <string name="q2h_saving">Still saving. Wait or type stop in the console.</string>
+    <string name="q2h_pick">Select a server first.</string>
+    <string name="q2h_folder">Folder: %1$s</string>
+    <string name="q2h_deleted">Deleted %1$s</string>
+    <string name="q2h_delete_fail">Could not delete this server. Check that it is stopped and its files are writable.</string>
+    <string name="q2h_log">Crash log ›</string>
+    <string name="q2h_copy_tip">Tap to copy</string>
+    <string name="q2h_copied">Server address copied</string>
+</resources>

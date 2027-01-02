@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="q2_lib_history">歷史存檔 (%1$d)</string>
+    <string name="q2_lib_title">歷史存檔</string>
+    <string name="q2_lib_empty">暫無歷史存檔</string>
+    <string name="q2_lib_purpose">覆蓋或刪除目前存檔時，原存檔會保留在這裡，可單獨還原成新檔案。</string>
+    <string name="q2_lib_help">選取一份歷史存檔以還原，歷史檔案不能直接覆蓋。</string>
+    <string name="q2_lib_remove">刪除</string>
+    <string name="q2_lib_remove_a11y">刪除 %1$s，%2$s</string>
+    <string name="q2_lib_restore">還原為…</string>
+    <string name="q2_lib_restore_name">將 %1$s 還原為新存檔</string>
+    <string name="q2_lib_restore_title">還原歷史存檔</string>
+    <string name="q2_lib_restore_hint">請輸入未使用的名稱。保留原歷史檔案，不改變正在遊玩的世界。</string>
+    <string name="q2_lib_restore_ok">確認還原</string>
+    <string name="q2_lib_remove_title">刪除這個存檔？</string>
+    <string name="q2_lib_remove_hint">將此存檔移入歷史存檔，可在歷史清單中還原。正在遊玩的世界不會改變。</string>
+    <string name="q2_lib_remove_ok">確認移入歷史</string>
+    <string name="q2_lib_purge_title">永久刪除這份歷史存檔？</string>
+    <string name="q2_lib_purge_hint">此操作無法復原。僅刪除這份歷史存檔，保留同名的目前存檔和其他歷史副本。</string>
+    <string name="q2_lib_purge_ok">永久刪除</string>
+    <string name="q2_lib_moved">已移入歷史存檔</string>
+    <string name="q2_lib_purged">已刪除選取的歷史存檔</string>
+    <string name="q2_lib_restored">已還原到目前存檔清單</string>
+    <string name="q2_lib_refresh">重新整理</string>
+    <string name="q2_lib_working">正在核對所選存檔…</string>
+    <string name="q2_lib_updated">操作已成功，重新開啟清單可重新整理內容。</string>
+    <string name="q2_lib_position">第 %1$d / %2$d 頁</string>
+</resources>

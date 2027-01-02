@@ -55,7 +55,7 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
     private OnViewCrashLog crashListener;
 
     /** 当前正在运行的那个（用来显示「运行中」），可为 null。 */
-    private ServerConfig running;
+    private ServerConfig selected;
 
     public ServerListAdapter(OnItemClick listener) {
         this.clickListener = listener;
@@ -88,10 +88,14 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
         notifyDataSetChanged();
     }
 
-    /** 标记哪个在运行（传 null 表示都不在跑）。 */
-    public void setRunning(ServerConfig cfg) {
-        this.running = cfg;
-        notifyDataSetChanged();
+    /** 标识当前选中的服务器。 */
+    public void select(ServerConfig cfg) {
+        if (selected == cfg) return;
+        ServerConfig previous = selected;
+        selected = cfg;
+        int oldIndex = items.indexOf(previous), index = items.indexOf(cfg);
+        if (oldIndex >= 0) notifyItemChanged(oldIndex);
+        if (index >= 0) notifyItemChanged(index);
     }
 
     @NonNull
@@ -146,12 +150,14 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
         card.setBackground(makeCardBackground(ctx));
 
         final TextView title = new TextView(ctx);
-        title.setTextSize(15);
+        title.setTextSize(16);
+        title.setTextColor(0xfff2fffd);
         title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD);
         content.addView(title, matchWrap());
 
         final TextView sub = new TextView(ctx);
-        sub.setTextSize(12);
+        sub.setTextSize(13);
+        sub.setTextColor(0xffb7d5de);
         sub.setPadding(0, dp(ctx, 2), 0, 0);
         content.addView(sub, matchWrap());
 
@@ -176,7 +182,7 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
         tunnelAddr.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                final CharSequence txt = ((TextView) v).getText();
+                final CharSequence txt = (CharSequence) v.getTag();
                 if (txt == null || txt.length() == 0) {
                     return;
                 }
@@ -184,8 +190,8 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
                     final android.content.ClipboardManager cm =
                             (android.content.ClipboardManager) v.getContext()
                                     .getSystemService(Context.CLIPBOARD_SERVICE);
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("QCL 穿透地址", txt));
-                    android.widget.Toast.makeText(v.getContext(), "已复制：" + txt,
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("QCL", txt));
+                    android.widget.Toast.makeText(v.getContext(), R.string.q2h_copied,
                             android.widget.Toast.LENGTH_SHORT).show();
                 } catch (Throwable ignored) {
                 }
@@ -203,7 +209,7 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
         //   「一行小字链接」的观感。
         final TextView crashButton = new TextView(ctx);
         crashButton.setTextSize(12);
-        crashButton.setText("查看崩溃日志 ›");
+        crashButton.setText(R.string.q2h_log);
         crashButton.setTextColor(crashButton.getContext().getColor(R.color.q2_failure));
         crashButton.setPadding(0, dp(ctx, 6), 0, 0);
         crashButton.setVisibility(View.GONE);
@@ -270,6 +276,12 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
         try {
             final android.widget.FrameLayout card = (android.widget.FrameLayout) holder.itemView;
             applyCardLook(card.getContext(), card, holder.bgImage, cfg);
+            card.setSelected(cfg == selected);
+            android.graphics.drawable.GradientDrawable ring = new android.graphics.drawable.GradientDrawable();
+            ring.setColor(android.graphics.Color.TRANSPARENT);
+            ring.setStroke(dp(card.getContext(), 1), cfg == selected ? 0xff83f7d3 : 0x405ec3bd);
+            ring.setCornerRadius(dp(card.getContext(), 10));
+            card.setForeground(ring);
         } catch (Throwable ignored) {
         }
 
@@ -298,7 +310,8 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
 
         // 核心名 + 版本。核心 id 转成人类可读名（fromId 未知时退回原始 id）
         final ServerCore core = ServerCore.fromId(cfg.coreId);
-        final String coreName = core == null ? cfg.coreId : core.getDisplayName();
+        final String coreName = core == null ? cfg.coreId : core == ServerCore.VANILLA
+                ? holder.sub.getContext().getString(R.string.q2h_vanilla) : core.getDisplayName();
         holder.sub.setText(coreName + " · " + cfg.mcVersion + " · :" + cfg.port);
 
         // ★★★ 1.6.6：状态判定 + 崩溃按钮。
@@ -330,13 +343,13 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
 
         if (isRunning) {
             holder.status.setText(R.string.server_ui_running);
-            holder.status.setTextColor(holder.status.getContext().getColor(R.color.colorLinkBlue)); // 绿
+            holder.status.setTextColor(0xff8ef3ca); // 绿
         } else if (crashed) {
             holder.status.setText(R.string.server_ui_crashed);
-            holder.status.setTextColor(holder.status.getContext().getColor(R.color.q2_failure)); // 红
+            holder.status.setTextColor(0xffffb4a4); // 红
         } else {
             holder.status.setText(R.string.server_ui_not_running);
-            holder.status.setTextColor(holder.status.getContext().getColor(R.color.qcl_detail)); // 灰
+            holder.status.setTextColor(0xffc3d9df); // 灰
         }
 
         // ★ 1.6.6：内网穿透地址常驻显示。
@@ -363,7 +376,8 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
             } catch (Throwable ignored) {
             }
             if (addrText != null && !addrText.isEmpty()) {
-                holder.tunnelAddr.setText(addrText + "\n（点击复制）");
+                holder.tunnelAddr.setTag(addrText.replace("🌐 ", ""));
+                holder.tunnelAddr.setText(addrText + "\n" + holder.tunnelAddr.getContext().getString(R.string.q2h_copy_tip));
                 holder.tunnelAddr.setVisibility(View.VISIBLE);
             } else {
                 holder.tunnelAddr.setVisibility(View.GONE);
@@ -463,7 +477,7 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
      * <p>两者任一成立就算「在跑」。宁可少报一次崩溃，也不要天天误报 ——
      * 玩家看到红字「已崩溃」但端口明明连得上，比看不到状态更伤信任。
      */
-    private static boolean isServerAlive(ServerConfig cfg) {
+    static boolean isServerAlive(ServerConfig cfg) {
         if (cfg == null || cfg.getDir() == null) {
             return false;
         }
@@ -533,9 +547,7 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
         if (alpha <= 0) {
             return makeCardBackground(ctx);
         }
-        final boolean dark = isDarkTheme(ctx);
-        int base = resolveColor(ctx, dark, R.color.qcl_nav_panel_bg,
-                dark ? 0xB3171C22 : 0xB3EDEDED);
+        int base = 0xff173c49;
         base = (base & 0x00FFFFFF) | ((alpha & 0xFF) << 24);
 
         final android.graphics.drawable.GradientDrawable dNormal =
@@ -559,23 +571,8 @@ public class ServerListAdapter extends RecyclerView.Adapter<ServerListAdapter.Ho
     }
 
     private static android.graphics.drawable.Drawable makeCardBackground(Context ctx) {
-        final boolean dark = isDarkTheme(ctx);
-
-        // ★ 1.6.6 UI 统一：底色改用全站同一套主题色 @color/qcl_nav_panel_bg
-        //   （日间 #B3EDEDED / 夜间 #B3171C22，按下态各有一档）。
-        //
-        //   原来这里硬编码 0xE62A2A2E / 0xE6FFFFFF —— 那是一套**独立于全站**的
-        //   灰色，既不跟昼夜色板同源，也比「多人联机」「账号卡片」「版本行」
-        //   的底板更实（alpha 0xE6 vs 0xB3）。同一个列表里两种灰并排，
-        //   视觉上就是「这块像塑料做的」。
-        //
-        //   视图从资源里取色，夜间模式由 values-night 自动切换，和 qcl_nav_panel_card
-        //   那条 selector 完全等价（圆角半径也对齐成 10dp）。
-        final int normal = resolveColor(ctx, dark, R.color.qcl_nav_panel_bg,
-                dark ? 0xB3171C22 : 0xB3EDEDED);
-        final int pressed = resolveColor(ctx, dark, R.color.qcl_nav_panel_bg_pressed,
-                dark ? 0xCC0B0E12 : 0xCCD8D8D8);
-
+        final int normal = 0xff173c49;
+        final int pressed = 0xff245461;
         final android.graphics.drawable.GradientDrawable dNormal =
                 new android.graphics.drawable.GradientDrawable();
         dNormal.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);

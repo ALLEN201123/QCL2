@@ -16,9 +16,19 @@
             android:layout_marginStart="34dp" android:fillViewport="true" android:overScrollMode="ifContentScrolls" android:scrollbars="none" android:layout_marginTop="5dp" android:layout_marginBottom="7dp" android:background="@drawable/flow_glass_hero" android:paddingStart="16dp" android:paddingEnd="16dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
                 android:paddingTop="7dp" android:paddingBottom="7dp" android:gravity="center_vertical|start">
-                <LinearLayout android:id="@+id/q2_eyebrow" android:layout_width="wrap_content" android:layout_height="24dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/flow_badge_dark" android:paddingStart="10dp" android:paddingEnd="10dp">
-                    <View android:layout_width="6dp" android:layout_height="6dp" android:background="@drawable/flow_star"/>
-                    <TextView style="@style/Q2Caption" android:text="JAVA EDITION" android:textSize="11dp" android:textColor="#9FF8D8" android:layout_marginStart="9dp" android:letterSpacing="0.14"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <LinearLayout android:id="@+id/q2_eyebrow" android:layout_width="wrap_content" android:layout_height="24dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/flow_badge_dark" android:paddingStart="10dp" android:paddingEnd="10dp">
+                        <View android:layout_width="6dp" android:layout_height="6dp" android:background="@drawable/flow_star"/>
+                        <TextView style="@style/Q2Caption" android:text="JAVA EDITION" android:textSize="11dp" android:textColor="#9FF8D8" android:layout_marginStart="9dp" android:letterSpacing="0.14"/>
+                    </LinearLayout>
+                    <Space android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp"/>
+                    <Button android:id="@+id/q2_rust_home" android:layout_width="wrap_content" android:layout_height="match_parent"
+                        android:text="@string/q2s_short" android:contentDescription="@string/q2s_entry"
+                        android:drawableStart="@drawable/q2_starling" android:drawablePadding="7dp"
+                        android:background="@drawable/q2_minor" android:stateListAnimator="@null"
+                        android:textColor="#E9FFF7" android:textStyle="bold" android:textAllCaps="false"
+                        android:paddingStart="14dp" android:paddingEnd="16dp" android:gravity="center"/>
                 </LinearLayout>
                 <TextView android:id="@+id/q2_title" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="Minecraft" android:textSize="47dp" android:textColor="#FFFFFF" android:includeFontPadding="false"

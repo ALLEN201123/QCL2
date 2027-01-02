@@ -157,6 +157,9 @@ public class AccountUI extends BaseUI implements View.OnClickListener {
         this.accounts.add(account);
         this.accountListAdapter.notifyDataSetChanged();
         GsonUtils.saveAccounts(this.accounts, AppManifest.ACCOUNT_DIR + "/accounts.json");
+        if (activity.uiManager != null && activity.uiManager.mainUI != null) {
+            activity.uiManager.mainUI.refreshAccount();
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -167,6 +170,9 @@ public class AccountUI extends BaseUI implements View.OnClickListener {
         this.accounts.add(account);
         this.accountListAdapter.notifyDataSetChanged();
         GsonUtils.saveAccounts(this.accounts, AppManifest.ACCOUNT_DIR + "/accounts.json");
+        if (activity.uiManager != null && activity.uiManager.mainUI != null) {
+            activity.uiManager.mainUI.refreshAccount();
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

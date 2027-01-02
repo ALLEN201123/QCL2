@@ -24,6 +24,8 @@ public final class Toolbox {
     private final MainUI home;
     public Toolbox(MainActivity activity,MainUI home){this.a=activity;this.home=home;}
     public void bind(){
+        View rust=a.findViewById(R.id.q2_rust_home);
+        if(rust!=null)rust.setOnClickListener(v->com.qcl.launcher.launcher.starling.StarlingHub.open(a));
         View migrate=a.findViewById(R.id.q2_migrate);
         if(migrate!=null)migrate.setOnClickListener(v->TransferDialog.show(a,null));
         View tools=a.findViewById(R.id.q2_open_tools);
@@ -105,6 +107,7 @@ public final class Toolbox {
     }
     public void open(){
         Sheet d=new Sheet(a,R.string.q2_more);group=null;
+        tile(d,R.drawable.q2_starling,R.string.q2s_entry,()->com.qcl.launcher.launcher.starling.StarlingHub.open(a));
         tile(d,R.drawable.q2_move,R.string.q2_migrate,()->TransferDialog.show(a,null));
         tile(d,R.drawable.q2_stack,R.string.q2_worlds,()->new LibraryTools(a).worlds());
         tile(d,R.drawable.q2_folder,R.string.q2_storage,()->new LibraryTools(a).space());
